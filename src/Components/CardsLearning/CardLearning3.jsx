@@ -1,4 +1,3 @@
-import React from "react";
 import { Typography, Card } from "@material-tailwind/react";
 
 export function CardLearning3() {
@@ -8,7 +7,7 @@ export function CardLearning3() {
             ¿Qué es la energía?
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
-            En física, nos referimos a la energía como la capacidad de un sistema o un fenómeno para llevar a cabo un trabajo determinado. La palabra energía proviene del griego "enérgos" que significa “fuerza de acción” o “fuerza de trabajo”. Es un concepto muy empleado en esta ciencia y en otras en general, con diversos sentidos y acepciones.
+            En física, nos referimos a la energía como la capacidad de un sistema o un fenómeno para llevar a cabo un trabajo determinado. La palabra energía proviene del griego &quot;enérgos&quot; que significa “fuerza de acción” o “fuerza de trabajo”. Es un concepto muy empleado en esta ciencia y en otras en general, con diversos sentidos y acepciones.
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
             Esta capacidad de realizar trabajos es clave en el interés de la física en la energía, ya que esta disciplina estudia los sistemas de la naturaleza como acciones y reacciones en las que la materia se interrelaciona y la energía es transferida de un sistema a otro, de una forma a otra.

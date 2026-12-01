@@ -1,4 +1,3 @@
-import React from "react";
 import { Typography, Card } from "@material-tailwind/react";
 
 export function CardLearningLeyOhm() {
@@ -35,7 +34,7 @@ export function CardLearningLeyOhm() {
             V = 2 A * 5 Ω = 10 V
           </Typography>
           <Typography color="gray" className="text-right">
-            Fuente: HyperPhysics. (n.d.). Ohm's Law. Retrieved from http://hyperphysics.phy-astr.gsu.edu/hbase/electric/ohmlaw.html
+            Fuente: HyperPhysics. (n.d.). Ohm&apos;s Law. Retrieved from http://hyperphysics.phy-astr.gsu.edu/hbase/electric/ohmlaw.html
           </Typography>
         </Card>
   );

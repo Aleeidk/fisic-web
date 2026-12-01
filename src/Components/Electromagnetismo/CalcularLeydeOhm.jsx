@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   leyDeOhm: {
@@ -27,7 +28,8 @@ const unitOptions = {
   resistencia: ["Ω"],
 };
 
-export function CalcularLeydeOhm({ agregarAHistorial, historial }) {
+export function CalcularLeydeOhm() {
+  const { agregarAHistorial } = useOutletContext();
   const [variables, setVariables] = useState({});
   const [resultado, setResultado] = useState(null);
   const [selectedVariable, setSelectedVariable] = useState("corriente");

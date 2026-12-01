@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   gayLussac: {
@@ -38,7 +39,8 @@ const convertToKelvin = (temp, unit) => {
   return temp;
 };
 
-export function CalcularGayLussac({ agregarAHistorial, historial }) {
+export function CalcularGayLussac() {
+  const { agregarAHistorial } = useOutletContext();
   const [variables, setVariables] = useState({});
   const [resultado, setResultado] = useState(null);
   const [selectedVariable, setSelectedVariable] = useState("P2");

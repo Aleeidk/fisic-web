@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   leyTermo1: {
@@ -27,7 +28,8 @@ const unitOptions = {
   W: ["J"],
 };
 
-export function CalcularLeyTermo1({ agregarAHistorial, historial }) {
+export function CalcularLeyTermo1() {
+  const { agregarAHistorial } = useOutletContext();
   const [variables, setVariables] = useState({});
   const [resultado, setResultado] = useState(null);
   const [selectedVariable, setSelectedVariable] = useState("U");

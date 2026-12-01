@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 
 const conversionFactors = {
   atm: 101325, // 1 atm = 101325 Pa
@@ -39,7 +40,8 @@ const unitOptions = {
   V2: ["m³", "L"],
 };
 
-export function CalcularBoyle({ agregarAHistorial, historial }) {
+export function CalcularBoyle() {
+  const { agregarAHistorial } = useOutletContext();
   const [variables, setVariables] = useState({});
   const [resultado, setResultado] = useState(null);
   const [selectedVariable, setSelectedVariable] = useState("V2");
@@ -66,13 +68,11 @@ export function CalcularBoyle({ agregarAHistorial, historial }) {
     const { formula, variables: vars } = formulas.boyle;
     const valores = vars[selectedVariable].map((varName) => {
       const value = variables[varName];
-      console.log(`Value of ${varName}: ${value}`); // Log values for debugging
       const fromUnit = unitsState[varName];
       const toUnit = varName === selectedVariable ? unitsState[selectedVariable] : "Pa";
       return convertirUnidades(value, fromUnit, toUnit);
     });
 
-    console.log(`Converted values: ${valores}`); // Log converted values for debugging
 
     if (valores.some((value) => isNaN(value) || value === undefined)) {
       setResultado("Por favor, ingrese todos los valores necesarios.");

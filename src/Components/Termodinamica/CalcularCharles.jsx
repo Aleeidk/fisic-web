@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   charles: {
@@ -38,7 +39,8 @@ const convertToKelvin = (temp, unit) => {
   return temp;
 };
 
-export function CalcularCharles({ agregarAHistorial, historial }) {
+export function CalcularCharles() {
+  const { agregarAHistorial } = useOutletContext();
   const [variables, setVariables] = useState({});
   const [resultado, setResultado] = useState(null);
   const [selectedVariable, setSelectedVariable] = useState("V2");

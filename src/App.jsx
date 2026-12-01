@@ -4,8 +4,6 @@ import { Footer } from "./sections/Footer.jsx";
 import { Navegation } from "./sections/Navegation.jsx";
 import { AuthProvider } from "./Context/AuthContext.jsx";
 
-import { CommentsProvider } from './Context/CommentsContext.jsx';
-
 import PrivateRoute from './Components/PrivateRoute.jsx';
 import PublicRoute from './Components/PublicRoute.jsx';
 
@@ -62,9 +60,13 @@ const CalcularGayLussac = lazyNamed(() => import("./Components/Termodinamica/Cal
 const CalcularLeyTermo2 = lazyNamed(() => import("./Components/Termodinamica/CalcularLeyTermo2.jsx"), "CalcularLeyTermo2");
 const CalcularEntropia = lazyNamed(() => import("./Components/Termodinamica/CalcularEntropia.jsx"), "CalcularEntropia");
 
+const CalcularLeydeOhm = lazyNamed(() => import("./Components/Electromagnetismo/CalcularLeydeOhm.jsx"), "CalcularLeydeOhm");
+const CalcularPotenciaElectrica = lazyNamed(() => import("./Components/Electromagnetismo/CalcularPotenciaElectrica.jsx"), "CalcularPotenciaElectrica");
+const CalcularCampoElectrico = lazyNamed(() => import("./Components/Electromagnetismo/CalcularCampoElectrico.jsx"), "CalcularCampoElectrico");
+const CalcularPotencialElectrico = lazyNamed(() => import("./Components/Electromagnetismo/CalcularPotencialElectrico.jsx"), "CalcularPotencialElectrico");
+
 function App() {
   return (
-    <CommentsProvider>
       <AuthProvider>
         <BrowserRouter>
           <Navegation />
@@ -85,8 +87,15 @@ function App() {
               } />
               <Route path="/*" element={<NotFound />} />
               <Route path="/CalculadoraPrincipal" element={<CalculadoraPrincipal />} />
-              <Route path="/CalculadoraElectromagnetismo/*" element={<CalculadoraElectromagnetismo />} />
-              <Route path="/CalculadoraMecanica/*" element={<CalculadoraMecanica />}>
+              <Route path="/CalculadoraElectromagnetismo" element={<CalculadoraElectromagnetismo />}>
+                <Route index element={<Navigate to="PotenciaElectrica" replace />} />
+                <Route path="LeyDeOhm" element={<CalcularLeydeOhm />} />
+                <Route path="PotenciaElectrica" element={<CalcularPotenciaElectrica />} />
+                <Route path="CampoElectrico" element={<CalcularCampoElectrico />} />
+                <Route path="PotencialElectrico" element={<CalcularPotencialElectrico />} />
+              </Route>
+              <Route path="/CalculadoraMecanica" element={<CalculadoraMecanica />}>
+                <Route index element={<Navigate to="DistanciaMedia" replace />} />
                 <Route path="DistanciaMedia" element={<CalcularDistanciaMedia />} />
                 <Route path="AceleracionMedia" element={<CalcularAceleracionMedia />} />
                 <Route path="Distancia" element={<CalcularDistancia />} />
@@ -94,7 +103,8 @@ function App() {
                 <Route path="VelocidadFinal" element={<CalcularVelocidadFinal />} />
                 <Route path="VelocidadInicial" element={<CalcularVelocidadInicial />} />
               </Route>
-              <Route path="/CalculadoraTermodinamica/*" element={<CalculadoraTermodinamica />}>
+              <Route path="/CalculadoraTermodinamica" element={<CalculadoraTermodinamica />}>
+                <Route index element={<Navigate to="LeyTermo1" replace />} />
                 <Route path="LeyTermo1" element={<CalcularLeyTermo1 />} />
                 <Route path="Boyle" element={<CalcularBoyle />} />
                 <Route path="Charles" element={<CalcularCharles />} />
@@ -130,7 +140,6 @@ function App() {
           <Footer />
         </BrowserRouter>
       </AuthProvider>
-    </CommentsProvider>
   );
 }
 

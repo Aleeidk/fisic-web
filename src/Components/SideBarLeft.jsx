@@ -1,6 +1,5 @@
 // src/Components/SidebarLeft.jsx
 
-import React from "react";
 import { Typography } from "@material-tailwind/react";
 import { Link } from "react-router-dom";
 
@@ -16,7 +15,7 @@ export function SidebarLeft({ isOpen, toggleSidebar }) {
         <Typography variant="h5" color="blue-gray">
           Fisic Web
         </Typography>
-        <button className="md:hidden text-black" onClick={toggleSidebar}>
+        <button className="md:hidden text-black" onClick={toggleSidebar} aria-label="Cerrar menú">
           &times;
         </button>
       </div>

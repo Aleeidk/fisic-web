@@ -1,11 +1,7 @@
 import { useState } from "react";
-import { getAuth, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
-import { getFirestore, doc, setDoc } from "firebase/firestore";
 import { Link, useNavigate } from "react-router-dom";
-import firebaseApp, { isFirebaseConfigured } from '../../../firebase';
-
-const auth = isFirebaseConfigured ? getAuth(firebaseApp) : null;
-const db = isFirebaseConfigured ? getFirestore(firebaseApp) : null;
+import { useAuth } from "../../Context/AuthContext.jsx";
+import { container } from "../../composition/container.js";
 
 export default function Register() {
   const [formData, setFormData] = useState({
@@ -16,6 +12,8 @@ export default function Register() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { authService } = useAuth();
+  const isFirebaseConfigured = authService.isConfigured;
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -24,6 +22,14 @@ export default function Register() {
   const validateEmail = (email) => {
     const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     return re.test(String(email).toLowerCase());
+  };
+
+  const saveProfile = async (user, email) => {
+    await container.updateUserProfile.execute({
+      uid: user.uid,
+      email,
+      displayName: user.displayName || "",
+    });
   };
 
   const handleSignup = async (e) => {
@@ -43,8 +49,12 @@ export default function Register() {
       }
     }
 
-    if (!validateEmail(formData.email)) {
+    if (formData.email && !validateEmail(formData.email)) {
       currentErrors.email = 'Correo electrónico no válido';
+    }
+
+    if (formData.password && formData.password.length < 6) {
+      currentErrors.password = 'La contraseña debe tener al menos 6 caracteres';
     }
 
     if (formData.password !== formData.confirmPassword) {
@@ -60,13 +70,8 @@ export default function Register() {
     }
 
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, formData.email, formData.password);
-      const user = userCredential.user;
-      await setDoc(doc(db, "users", user.uid), {
-        email: formData.email,
-      });
-
-      localStorage.setItem("userEmail", formData.email);
+      const user = await authService.register(formData.email, formData.password);
+      await saveProfile(user, formData.email);
       navigate('/Dashboard');
     } catch (error) {
       setErrors({ general: 'Error al registrar usuario: ' + error.message });
@@ -81,15 +86,9 @@ export default function Register() {
       return;
     }
 
-    const provider = new GoogleAuthProvider();
     try {
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-      await setDoc(doc(db, "users", user.uid), {
-        email: user.email,
-      });
-
-      localStorage.setItem("userEmail", user.email);
+      const user = await authService.signInWithGoogle();
+      await saveProfile(user, user.email);
       navigate('/Dashboard');
     } catch (error) {
       setErrors({ general: 'Error al registrarse con Google: ' + error.message });
@@ -114,7 +113,7 @@ export default function Register() {
                 {field === 'confirmPassword' ? 'Confirmar Contraseña' : field.charAt(0).toUpperCase() + field.slice(1)}
               </label>
               <input
-                type={field.includes('password') ? 'password' : 'text'}
+                type={field === 'email' ? 'email' : 'password'}
                 name={field}
                 id={field}
                 value={formData[field]}
@@ -139,7 +138,7 @@ export default function Register() {
           <button onClick={handleGoogleSignup} className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-700">Registrarse con Google</button>
         </div>
         <div className="text-center mt-4">
-          <Link to="/login" className="text-blue-500 hover:underline">¿Ya tienes una cuenta? Inicia sesión</Link>
+          <Link to="/Login" className="text-blue-500 hover:underline">¿Ya tienes una cuenta? Inicia sesión</Link>
         </div>
       </div>
     </div>

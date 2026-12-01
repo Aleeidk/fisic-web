@@ -1,99 +1,167 @@
-  import React, { useState } from 'react';
-  import { auth } from '../../../firebase';
-  import { signOut } from 'firebase/auth';  
-  import { useNavigate } from 'react-router-dom';
-  import '../../index.css';
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../Context/AuthContext.jsx";
+import { useProfile } from "../../presentation/hooks/useProfile.js";
+import { useHistory } from "../../presentation/hooks/useHistory.js";
+import "../../index.css";
 
-  const Dashboard = () => {
-    const navigate = useNavigate();
-    const userEmail = localStorage.getItem('userEmail');
-    const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+const Dashboard = () => {
+  const navigate = useNavigate();
+  const { currentUser, authService } = useAuth();
+  const { profile, loading, saving, updateDisplayName } = useProfile();
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [displayName, setDisplayName] = useState("");
+  const [saveStatus, setSaveStatus] = useState("");
 
-    const handleLogout = async () => {
-      try {
-        localStorage.removeItem("userEmail");
-        await signOut(auth);
-        navigate('/Principal');
-        window.location.href = "/Principal";
-      } catch (error) {
-        console.error('Error al cerrar sesión:', error);
-      }
-    };
+  const mecanica = useHistory("mecanica");
+  const electromagnetismo = useHistory("electromagnetismo");
+  const termodinamica = useHistory("termodinamica");
 
-    const toggleEditModal = () => {
-      setIsEditModalOpen(!isEditModalOpen);
-    };
+  const userEmail = currentUser?.email || profile?.email || "";
 
-    return (
-      
-        <div className="p-8  w-full max-w-8xl">
-          <div className="flex justify-between items-center mb-6">
-            <h1 className="text-3xl font-bold">Dashboard</h1>
-            <button
-              onClick={handleLogout}
-              className="bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300"
-            >
-              Cerrar Sesión
-            </button>
-          </div>
+  const recentCalculations = useMemo(() => {
+    const all = [
+      ...mecanica.history,
+      ...electromagnetismo.history,
+      ...termodinamica.history,
+    ];
 
-          <div className="flex flex-col md:flex-row md:gap-x-10">
-            <div className="md:w-1/3">
-              <div className="bg-white p-4 rounded-lg shadow-md">
-                <div className="flex flex-col items-center">
-                  <img className="w-24 h-24 rounded-full" src={`https://api.dicebear.com/7.x/initials/svg?seed=${userEmail}`} alt="User Avatar" />
-                  <h2 className="text-xl font-bold mt-4">{userEmail}</h2>
-                  <button onClick={toggleEditModal} className="mt-4 px-4 py-2 bg-blue-500 text-white rounded-lg">Editar Perfil</button>
-                </div>
-              </div>
-            </div>
-            <div className="md:w-2/3 mt-6 md:mt-0">
-              <div className="bg-white p-4 rounded-lg shadow-md mb-4">
-                <h2 className="text-xl font-bold mb-2">Cursos en Proceso</h2>
-                {/* Aquí puedes mapear una lista de cursos en proceso */}
-                <p>No hay cursos en proceso actualmente.</p>
-              </div>
-              <div className="bg-white p-4 rounded-lg shadow-md">
-                <h2 className="text-xl font-bold mb-2">Cursos Finalizados</h2>
-                {/* Aquí puedes mapear una lista de cursos finalizados */}
-                <p>No hay cursos finalizados actualmente.</p>
-              </div>
-            </div>
-          </div>
+    return all
+      .slice()
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .slice(0, 8);
+  }, [mecanica.history, electromagnetismo.history, termodinamica.history]);
 
-          {isEditModalOpen && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
-              <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md relative">
-                <h2 className="text-xl font-bold mb-4">Editar Perfil</h2>
-                <button className="absolute top-2 right-2 text-gray-500" onClick={toggleEditModal}>Cerrar</button>
-                <form>
-                  <div className="mb-4">
-                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="name">
-                      Nombre y Apellido
-                    </label>
-                    <input
-                      className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none"
-                      type="text"
-                      id="name"
-                      value=""
-                    />
-                  </div>
-                  <div className="mb-4">
-                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="photo">
-                      Foto de Perfil
-                    </label>
-                    <input className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none" type="file" id="photo" />
-                  </div>
-                  <div className="flex justify-end">
-                    <button type="button" className="px-4 py-2 bg-blue-500 text-white rounded-lg">Guardar Cambios</button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          )}
-        </div>
+  useEffect(() => {
+    if (profile) {
+      setDisplayName(profile.displayName || currentUser?.displayName || "");
+    }
+  }, [profile, currentUser]);
 
-    );
+  const handleLogout = async () => {
+    await authService.signOut();
+    navigate("/Principal");
   };
 
-  export default Dashboard;
+  const toggleEditModal = () => {
+    setSaveStatus("");
+    setIsEditModalOpen(!isEditModalOpen);
+  };
+
+  const handleSaveProfile = async (event) => {
+    event.preventDefault();
+    const result = await updateDisplayName(displayName.trim());
+
+    if (result.ok) {
+      setSaveStatus("Perfil actualizado.");
+      setIsEditModalOpen(false);
+    } else {
+      setSaveStatus(
+        result.error?.message || "No se pudo guardar el perfil. Intenta de nuevo."
+      );
+    }
+  };
+
+  return (
+    <div className="p-8 w-full max-w-8xl">
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-3xl font-bold">Dashboard</h1>
+        <button
+          onClick={handleLogout}
+          className="bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition duration-300"
+        >
+          Cerrar Sesión
+        </button>
+      </div>
+
+      <div className="flex flex-col md:flex-row md:gap-x-10">
+        <div className="md:w-1/3">
+          <div className="bg-white p-4 rounded-lg shadow-md">
+            <div className="flex flex-col items-center">
+              <img
+                className="w-24 h-24 rounded-full"
+                src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
+                  displayName || userEmail || "usuario"
+                )}`}
+                alt={`Avatar de ${displayName || userEmail || "usuario"}`}
+              />
+              <h2 className="text-xl font-bold mt-4 text-center">
+                {displayName || userEmail}
+              </h2>
+              {userEmail && <p className="text-sm text-gray-500">{userEmail}</p>}
+              <button
+                onClick={toggleEditModal}
+                className="mt-4 px-4 py-2 bg-blue-500 text-white rounded-lg"
+              >
+                Editar Perfil
+              </button>
+              {saveStatus && <p className="mt-2 text-sm text-gray-700">{saveStatus}</p>}
+            </div>
+          </div>
+        </div>
+        <div className="md:w-2/3 mt-6 md:mt-0">
+          <div className="bg-white p-4 rounded-lg shadow-md">
+            <h2 className="text-xl font-bold mb-2">Mis cálculos recientes</h2>
+            {loading ? (
+              <p className="text-gray-600">Cargando historial...</p>
+            ) : recentCalculations.length === 0 ? (
+              <p className="text-gray-600">Aún no hay cálculos.</p>
+            ) : (
+              <ul className="divide-y divide-gray-200">
+                {recentCalculations.map((record) => (
+                  <li key={`${record.calculatorId}-${record.id}`} className="py-2">
+                    <p className="font-medium text-gray-800">{record.label}</p>
+                    {record.result && (
+                      <p className="text-sm text-gray-600">Resultado: {record.result}</p>
+                    )}
+                    <p className="text-xs text-gray-400">{record.calculatorId}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {isEditModalOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+          <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md relative">
+            <h2 className="text-xl font-bold mb-4">Editar Perfil</h2>
+            <button
+              className="absolute top-2 right-2 text-gray-500"
+              onClick={toggleEditModal}
+              aria-label="Cerrar edición de perfil"
+            >
+              Cerrar
+            </button>
+            <form onSubmit={handleSaveProfile}>
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="name">
+                  Nombre y Apellido
+                </label>
+                <input
+                  className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none"
+                  type="text"
+                  id="name"
+                  value={displayName}
+                  onChange={(event) => setDisplayName(event.target.value)}
+                />
+              </div>
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="px-4 py-2 bg-blue-500 text-white rounded-lg disabled:opacity-60"
+                >
+                  {saving ? "Guardando..." : "Guardar Cambios"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Dashboard;

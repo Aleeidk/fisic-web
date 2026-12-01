@@ -1,4 +1,3 @@
-import React from "react";
 import { Typography, Card } from "@material-tailwind/react";
 
 export function CardLearning() {
@@ -7,7 +6,7 @@ export function CardLearning() {
       <div className="mx-auto max-w-screen-md py-12">
         <Card className="mb-12 overflow-hidden relative">
           <img
-            alt="nature"
+            alt="Animación de la dispersión de la luz"
             className="h-[32rem] w-full object-cover object-center"
             src="https://upload.wikimedia.org/wikipedia/commons/f/f5/Light_dispersion_conceptual_waves.gif"
           />

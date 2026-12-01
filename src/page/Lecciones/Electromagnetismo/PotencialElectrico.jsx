@@ -1,27 +1,25 @@
-import React, { useState } from "react";
-import { Card } from "@material-tailwind/react";
-import ReactPlayer from "react-player";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearningPotencialElectrico } from "../../../Components/CardsLearning/CardLearningPotencialElectrico";
 import { Sidebar } from "../../../sections/Sidebar";
 
 export function PotencialElectrico() {
   const [showText, setShowText] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const navigate = useNavigate();
 
   const handleLearnMoreClick = () => {
     setShowText(!showText); // Toggle the state
   };
 
   const handleCalculatorClick = () => {
-    window.location.href = "/CalculadoraElectromagnetismo"; 
+    navigate("/CalculadoraElectromagnetismo"); 
   };
 
   const toggleSidebar = () => {
     setSidebarOpen(!sidebarOpen);
   };
-
-  const googleDriveVideoUrl =
-    `https://www.googleapis.com/drive/v3/files/1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s?alt=media&key=${import.meta.env.VITE_GOOGLE_DRIVE_API_KEY}`;
 
   return (
     <div className="flex flex-col md:flex-row py-5 px-2 md:px-4">
@@ -30,23 +28,14 @@ export function PotencialElectrico() {
         <div className="mx-auto max-w-screen-xl w-full px-2 md:px-4">
           <div className="flex justify-between mt-4">
             <button
+              aria-label="Abrir menú"
               onClick={toggleSidebar}
               className="md:hidden bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out"
             >
               &#9776;
             </button>
           </div>
-          <Card className="w-full overflow-hidden shadow-none bg-black mb-4 mt-2">
-            <div className="relative" style={{ paddingTop: "56.25%" /* 16:9 Aspect Ratio */ }}>
-              <ReactPlayer
-                className="absolute top-0 left-0"
-                url={googleDriveVideoUrl}
-                controls
-                width="100%"
-                height="100%"
-              />
-            </div>
-          </Card>
+          <LessonVideo fileId="1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s" />
           <div className="flex justify-end mt-2 space-x-4">
             <button
               onClick={handleLearnMoreClick}

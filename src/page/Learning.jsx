@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Breadcrumb } from "../Components/Breadcrums";
 import { CardLearning } from "../Components/CardsLearning/CardLearning";
 import { Sidebar } from "../sections/Sidebar";
@@ -16,6 +16,7 @@ export function Learning() {
       <div className={`flex flex-col justify-center h-max w-full ${sidebarOpen ? 'md:ml-64' : 'md:ml-16'} transition-margin duration-300 ease-in-out`}>
         <div className="flex justify-between mt-4">
           <button
+            aria-label="Abrir menú"
             onClick={toggleSidebar}
             className="md:hidden bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out"
           >

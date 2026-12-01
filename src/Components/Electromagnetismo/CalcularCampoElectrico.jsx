@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   campoElectrico: {
@@ -27,7 +28,8 @@ const unitOptions = {
   campo: ["N/C"],
 };
 
-export function CalcularCampoElectrico({ agregarAHistorial, historial }) {
+export function CalcularCampoElectrico() {
+  const { agregarAHistorial } = useOutletContext();
   const [variables, setVariables] = useState({});
   const [resultado, setResultado] = useState(null);
   const [selectedVariable, setSelectedVariable] = useState("campo");

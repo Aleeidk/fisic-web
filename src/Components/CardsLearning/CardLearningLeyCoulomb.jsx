@@ -1,4 +1,3 @@
-import React from "react";
 import { Typography, Card } from "@material-tailwind/react";
 
 export function CardLearningLeyCoulomb() {

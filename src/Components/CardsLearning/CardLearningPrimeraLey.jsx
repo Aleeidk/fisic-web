@@ -1,4 +1,3 @@
-import React from "react";
 import { Card, CardBody, Typography } from "@material-tailwind/react";
 
 export function CardLearningPrimeraLey() {

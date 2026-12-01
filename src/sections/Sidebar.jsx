@@ -1,39 +1,29 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   Typography,
   List,
   ListItem,
   ListItemPrefix,
-  ListItemSuffix,
   Accordion,
   AccordionHeader,
   AccordionBody,
-  Chip,
 } from "@material-tailwind/react";
 import { ChevronRightIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 import { UserCircleIcon, InboxIcon, PowerIcon } from "@heroicons/react/24/solid";
-import { auth } from '../../firebase';
-import { signOut } from 'firebase/auth';  
-import { useNavigate } from 'react-router-dom';
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from "../Context/AuthContext.jsx";
 
 
 export function Sidebar({ className, isOpen, toggleSidebar }) {
-  const [open, setOpen] = React.useState(0);
+  const [open, setOpen] = useState(0);
   const navigate = useNavigate();
-  const userEmail = localStorage.getItem('userEmail');
+  const { currentUser, authService } = useAuth();
   const handleOpen = (value) => {
     setOpen(open === value ? 0 : value);
   };
   const handleLogout = async () => {
-    try {
-      localStorage.removeItem("userEmail");
-      await signOut(auth);
-      navigate('/Principal');
-      window.location.href = "/Principal";
-    } catch (error) {
-      console.error('Error al cerrar sesión:', error);
-    }
+    await authService.signOut();
+    navigate('/Principal');
   };
   return (
     <div
@@ -45,7 +35,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
         <Typography variant="h5" color="blue-gray">
           <Link to="/Aprendizaje">Fisic Web</Link>
         </Typography>
-        <button className="md:hidden text-black" onClick={toggleSidebar}>
+        <button className="md:hidden text-black" onClick={toggleSidebar} aria-label="Cerrar menú lateral">
           &times;
         </button>
       </div>
@@ -149,12 +139,6 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                 </ListItemPrefix>
                 <Link to="/TerceraLeyDeLaTermodinamica">Tercera Ley de la Termodinámica</Link>
               </ListItem>
-              <ListItem>
-                <ListItemPrefix>
-                  <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
-                </ListItemPrefix>
-                <Link to="/LeyCeroTermodinámica">Ley Cero de la Termodinámica</Link>
-              </ListItem>
             </List>
           </AccordionBody>
         </Accordion>
@@ -254,21 +238,31 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
           <ListItemPrefix>
             <InboxIcon className="h-5 w-5" />
           </ListItemPrefix>
-          <Link to="/comentarios">Comentarios</Link>
-          
+          <Link to="/Comentarios">Comentarios</Link>
         </ListItem>
-        <ListItem>
-          <ListItemPrefix>
-            <UserCircleIcon className="h-5 w-5" />
-          </ListItemPrefix>
-          <Link to="/Dashboard">Perfil</Link>
-        </ListItem>
-        <ListItem>
-          <ListItemPrefix>
-            <PowerIcon className="h-5 w-5" />
-          </ListItemPrefix>
-          <button onClick={handleLogout}>LogOut</button>
-        </ListItem>
+        {currentUser ? (
+          <>
+            <ListItem>
+              <ListItemPrefix>
+                <UserCircleIcon className="h-5 w-5" />
+              </ListItemPrefix>
+              <Link to="/Dashboard">Perfil</Link>
+            </ListItem>
+            <ListItem>
+              <ListItemPrefix>
+                <PowerIcon className="h-5 w-5" />
+              </ListItemPrefix>
+              <button onClick={handleLogout}>LogOut</button>
+            </ListItem>
+          </>
+        ) : (
+          <ListItem>
+            <ListItemPrefix>
+              <UserCircleIcon className="h-5 w-5" />
+            </ListItemPrefix>
+            <Link to="/Login">Iniciar sesión</Link>
+          </ListItem>
+        )}
       </List>
     </div>
   );

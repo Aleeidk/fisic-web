@@ -1,4 +1,3 @@
-import React from "react";
 import { Typography, List, ListItem } from "@material-tailwind/react";
 
 export function SidebarRightElectro({ onSelectFormula, isOpen, toggleSidebar }) {
@@ -14,7 +13,7 @@ export function SidebarRightElectro({ onSelectFormula, isOpen, toggleSidebar }) 
           <Typography variant="h5" color="blue-gray">
             Fórmulas de Electromagnetismo
           </Typography>
-          <button className="md:hidden text-black" onClick={toggleSidebar}>
+          <button className="md:hidden text-black" onClick={toggleSidebar} aria-label="Cerrar menú">
             &times;
           </button>
         </div>

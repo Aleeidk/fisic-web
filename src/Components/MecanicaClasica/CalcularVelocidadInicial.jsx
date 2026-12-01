@@ -1,5 +1,6 @@
 // src/Components/MecanicaClasica/CalcularVelocidadInicial.jsx
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   velocidadInicial: {
@@ -16,7 +17,8 @@ const unitOptions = {
   tiempo: ["s", "h"],
 };
 
-export function CalcularVelocidadInicial({ agregarHistorial }) {
+export function CalcularVelocidadInicial() {
+  const { agregarHistorial } = useOutletContext();
   const [variables, setVariables] = useState({});
   const [resultado, setResultado] = useState(null);
   const [selectedVariable, setSelectedVariable] = useState("velocidadInicial");
@@ -26,10 +28,6 @@ export function CalcularVelocidadInicial({ agregarHistorial }) {
     tiempo: "s",
   });
 
-  useEffect(() => {
-    console.log("Selected Variable:", selectedVariable);
-    console.log("Formula Data:", formulas[selectedVariable]);
-  }, [selectedVariable]);
 
   const handleChange = (e, variable) => {
     setVariables({ ...variables, [variable]: parseFloat(e.target.value) });
@@ -42,14 +40,12 @@ export function CalcularVelocidadInicial({ agregarHistorial }) {
   const calcular = () => {
     const formulaData = formulas[selectedVariable];
     if (!formulaData) {
-      console.error("No formula data found for", selectedVariable);
       setResultado("Error: Fórmula no encontrada");
       return;
     }
 
     const { formula, variables: vars } = formulaData;
     if (!Array.isArray(vars)) {
-      console.error("Variables is not an array:", vars);
       setResultado("Error: Configuración de variables incorrecta");
       return;
     }
@@ -90,8 +86,8 @@ export function CalcularVelocidadInicial({ agregarHistorial }) {
         </div>
 
         {vars.map((variable) => (
-          <div key={variable} className="mb-4 flex items-center">
-            <div className="w-2/3">
+          <div key={variable} className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="w-full min-w-0 sm:flex-1">
               <label htmlFor={variable} className="block mb-1">
                 {variable} ({unitsState[variable]}):
               </label>
@@ -104,7 +100,7 @@ export function CalcularVelocidadInicial({ agregarHistorial }) {
                 className="w-full p-2 border rounded"
               />
             </div>
-            <div className="w-1/3 pl-4">
+            <div className="w-full sm:w-32 sm:pl-4">
               <select
                 onChange={(e) => handleUnitChange(e, variable)}
                 value={unitsState[variable]}
@@ -141,7 +137,7 @@ export function CalcularVelocidadInicial({ agregarHistorial }) {
         </div>
         <div className="p-4 bg-white rounded shadow">
           <h3 className="font-bold text-center">Ejemplo:</h3>
-          <pre className="whitespace-pre-wrap">{formulaData.example}</pre>
+          <pre className="whitespace-pre-wrap text-left font-sans">{formulaData.example}</pre>
         </div>
       </div>
     </div>

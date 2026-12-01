@@ -1,5 +1,6 @@
 // src/Components/MecanicaClasica/CalcularDistancia.jsx
-import React, { useState } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   distancia: {
@@ -28,7 +29,8 @@ const unitOptions = {
   velocidad: ["m/s", "km/h", "ft/s", "mi/h"],
 };
 
-export function CalcularDistancia({ agregarHistorial }) {
+export function CalcularDistancia() {
+  const { agregarHistorial } = useOutletContext();
   const [variables, setVariables] = useState({});
   const [resultado, setResultado] = useState(null);
   const [selectedVariable, setSelectedVariable] = useState("distancia");
@@ -79,8 +81,8 @@ export function CalcularDistancia({ agregarHistorial }) {
 
         {vars[selectedVariable] &&
           vars[selectedVariable].map((variable) => (
-            <div key={variable} className="mb-4 flex items-center">
-              <div className="w-2/3">
+            <div key={variable} className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center">
+              <div className="w-full min-w-0 sm:flex-1">
                 <label htmlFor={variable} className="block mb-1">
                   {variable} ({unitsState[variable]}):
                 </label>
@@ -93,7 +95,7 @@ export function CalcularDistancia({ agregarHistorial }) {
                   className="w-full p-2 border rounded"
                 />
               </div>
-              <div className="w-1/3 pl-4">
+              <div className="w-full sm:w-32 sm:pl-4">
                 <select
                   onChange={(e) => handleUnitChange(e, variable)}
                   value={unitsState[variable]}
@@ -130,7 +132,7 @@ export function CalcularDistancia({ agregarHistorial }) {
         </div>
         <div className="p-4 bg-white rounded shadow">
           <h3 className="font-bold text-center">Ejemplo:</h3>
-          <pre className="whitespace-pre-wrap">{example[selectedVariable]}</pre>
+          <pre className="whitespace-pre-wrap text-left font-sans">{example[selectedVariable]}</pre>
         </div>
       </div>
     </div>

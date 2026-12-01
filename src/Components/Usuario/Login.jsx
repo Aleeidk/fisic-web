@@ -1,19 +1,18 @@
 import { useState } from 'react';
 import { Link, useNavigate } from "react-router-dom";
-import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
-import firebaseApp, { isFirebaseConfigured } from '../../../firebase';
+import { useAuth } from "../../Context/AuthContext.jsx";
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
-  const [loginSuccess, setLoginSuccess] = useState(false);
   const navigate = useNavigate();
-  const auth = isFirebaseConfigured ? getAuth(firebaseApp) : null;
+  const { authService } = useAuth();
+  const isFirebaseConfigured = authService.isConfigured;
 
   const handleSignin = async (e) => {
     e.preventDefault();
-    setError(null);  // Limpiar errores previos
+    setError(null);
 
     if (!isFirebaseConfigured) {
       setError('Autenticación no configurada. Define las variables de entorno de Firebase.');
@@ -21,32 +20,26 @@ function Login() {
     }
 
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
-      console.log("Usuario logueado:", user);
-
-      localStorage.setItem("userEmail", email);
-
-      setLoginSuccess(true);
-      setTimeout(() => {
-        setLoginSuccess(false);
-        navigate('/Dashboard');
-      }, 2000);
-
-    } catch (error) {
-      handleAuthError(error);
+      await authService.signIn(email, password);
+      navigate('/Dashboard');
+    } catch (authError) {
+      handleAuthError(authError);
     }
   };
 
-  const handleAuthError = (error) => {
-    if (error.code === "auth/user-not-found") {
-      setError("Usuario no encontrado. Intenta registrarte.");
-    } else if (error.code === "auth/wrong-password") {
-      setError("Contraseña incorrecta. Intenta de nuevo.");
-    } else if (error.code === "auth/invalid-email") {
+  const handleAuthError = (authError) => {
+    if (
+      authError.code === "auth/invalid-credential" ||
+      authError.code === "auth/wrong-password" ||
+      authError.code === "auth/user-not-found"
+    ) {
+      setError("Correo o contraseña incorrectos");
+    } else if (authError.code === "auth/invalid-email") {
       setError("Correo electrónico inválido. Intenta de nuevo.");
+    } else if (authError.code === "auth/too-many-requests") {
+      setError("Demasiados intentos. Espera un momento e inténtalo de nuevo.");
     } else {
-      setError("Error al iniciar sesión. Intenta de nuevo.");
+      setError(authError.message || "Error al iniciar sesión. Intenta de nuevo.");
     }
   };
 
@@ -56,19 +49,11 @@ function Login() {
       return;
     }
 
-    const provider = new GoogleAuthProvider();
     try {
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-      console.log("Usuario logueado con Google:", user);
-      localStorage.setItem("userEmail", user.email);
-      setLoginSuccess(true);
-      setTimeout(() => {
-        setLoginSuccess(false);
-        navigate('/Dashboard');
-      }, 2000);
-    } catch (error) {
-      setError("Error al autenticar con Google: " + error.message);
+      await authService.signInWithGoogle();
+      navigate('/Dashboard');
+    } catch (authError) {
+      setError("Error al autenticar con Google: " + authError.message);
     }
   };
 
@@ -83,9 +68,6 @@ function Login() {
           </div>
         )}
         <form className="space-y-6" onSubmit={handleSignin}>
-          {loginSuccess && (
-            <div className="text-green-500 text-center">¡Inicio de sesión exitoso!</div>
-          )}
           {error && (
             <div className="text-red-500 text-center">{error}</div>
           )}

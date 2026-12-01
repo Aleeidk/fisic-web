@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   potencialElectrico: {
@@ -27,7 +28,8 @@ const unitOptions = {
   potencial: ["V"],
 };
 
-export function CalcularPotencialElectrico({ agregarAHistorial, historial }) {
+export function CalcularPotencialElectrico() {
+  const { agregarAHistorial } = useOutletContext();
   const [variables, setVariables] = useState({});
   const [resultado, setResultado] = useState(null);
   const [selectedVariable, setSelectedVariable] = useState("potencial");

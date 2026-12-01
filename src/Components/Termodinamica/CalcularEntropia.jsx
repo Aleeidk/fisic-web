@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   entropia: {
@@ -34,7 +35,8 @@ const convertToKelvin = (temp, unit) => {
   return temp;
 };
 
-export function CalcularEntropia({ agregarAHistorial, historial }) {
+export function CalcularEntropia() {
+  const { agregarAHistorial } = useOutletContext();
   const [variables, setVariables] = useState({});
   const [resultado, setResultado] = useState(null);
   const [selectedVariable, setSelectedVariable] = useState("S");
