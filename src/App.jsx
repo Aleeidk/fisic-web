@@ -1,0 +1,137 @@
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Footer } from "./sections/Footer.jsx";
+import { Navegation } from "./sections/Navegation.jsx";
+import { AuthProvider } from "./Context/AuthContext.jsx";
+
+import { CommentsProvider } from './Context/CommentsContext.jsx';
+
+import PrivateRoute from './Components/PrivateRoute.jsx';
+import PublicRoute from './Components/PublicRoute.jsx';
+
+const lazyNamed = (loader, name) =>
+  lazy(() => loader().then((module) => ({ default: module[name] })));
+
+const Home = lazyNamed(() => import("./page/Home.jsx"), "Home");
+const Feedback = lazyNamed(() => import("./page/Feedback.jsx"), "Feedback");
+const NotFound = lazyNamed(() => import("./page/NotFound.jsx"), "NotFound");
+const Learning = lazyNamed(() => import("./page/Learning.jsx"), "Learning");
+
+const CalculadoraPrincipal = lazyNamed(() => import("./page/Calculadoras/CalculadoraPrincipal.jsx"), "CalculadoraPrincipal");
+const CalculadoraMecanica = lazyNamed(() => import("./page/Calculadoras/CalculadoraMecanica.jsx"), "CalculadoraMecanica");
+const CalculadoraElectromagnetismo = lazyNamed(() => import("./page/Calculadoras/CalculadoraElectromagnetismo.jsx"), "CalculadoraElectromagnetismo");
+const CalculadoraTermodinamica = lazyNamed(() => import("./page/Calculadoras/CalculadoraTermodinamica.jsx"), "CalculadoraTermodinamica");
+
+const Cinematica = lazyNamed(() => import("./page/Lecciones/Mecanica/Cinematica.jsx"), "Cinematica");
+const Dinamica = lazyNamed(() => import("./page/Lecciones/Mecanica/Dinamica.jsx"), "Dinamica");
+const EnergiayTrabajo = lazyNamed(() => import("./page/Lecciones/Mecanica/EnergiayTrabajo.jsx"), "EnergiayTrabajo");
+
+const ConceptosFundamentales = lazyNamed(() => import("./page/Lecciones/Termodinamica/ConceptosFundamentales.jsx"), "ConceptosFundamentales");
+const PrimeraLeyDeLaTermodinamica = lazyNamed(() => import("./page/Lecciones/Termodinamica/PrimeraLeyDeLaTermodinamica.jsx"), "PrimeraLeyDeLaTermodinamica");
+const SegundaLeyDeLaTermodinamica = lazyNamed(() => import("./page/Lecciones/Termodinamica/SegundaLeyDeLaTermodinamica.jsx"), "SegundaLeyDeLaTermodinamica");
+const TerceraLeyDeLaTermodinamica = lazyNamed(() => import("./page/Lecciones/Termodinamica/TerceraLeyDeLaTermodinamica.jsx"), "TerceraLeyDeLaTermodinamica");
+
+const Medicina = lazyNamed(() => import("./page/Lecciones/Aplicaciones/Medicina.jsx"), "Medicina");
+const Tecnologia = lazyNamed(() => import("./page/Lecciones/Aplicaciones/Tecnologia.jsx"), "Tecnologia");
+
+const CargaElectrica = lazyNamed(() => import("./page/Lecciones/Electromagnetismo/CargaElectrica.jsx"), "CargaElectrica");
+const LeydeCoulomb = lazyNamed(() => import("./page/Lecciones/Electromagnetismo/LeydeCoulomb.jsx"), "LeydeCoulomb");
+const LeyDeOhm = lazyNamed(() => import("./page/Lecciones/Electromagnetismo/LeyDeOhm.jsx"), "LeyDeOhm");
+const PotencialElectrico = lazyNamed(() => import("./page/Lecciones/Electromagnetismo/PotencialElectrico.jsx"), "PotencialElectrico");
+
+const Login = lazy(() => import("./Components/Usuario/Login.jsx"));
+const Register = lazy(() => import("./Components/Usuario/Register.jsx"));
+const Dashboard = lazy(() => import('./Components/Usuario/Dashboard.jsx'));
+
+const AboutUs = lazyNamed(() => import("./Components/AboutUs/AboutUs.jsx"), "AboutUs");
+const PrivacyPolicy = lazyNamed(() => import("./Components/PrivacyPolicy/PrivacyPolicy.jsx"), "PrivacyPolicy");
+const TermsAndConditions = lazyNamed(() => import("./Components/TermsAndConditions/TermsAndConditions.jsx"), "TermsAndConditions");
+const Contact = lazyNamed(() => import("./Components/Contact/Contact.jsx"), "Contact");
+
+const CalcularAceleracionMedia = lazyNamed(() => import("./Components/MecanicaClasica/CalcularAceleracionMedia.jsx"), "CalcularAceleracionMedia");
+const CalcularDistancia = lazyNamed(() => import("./Components/MecanicaClasica/CalcularDistancia.jsx"), "CalcularDistancia");
+const CalcularDistanciaMedia = lazyNamed(() => import("./Components/MecanicaClasica/CalcularDistanciaMedia.jsx"), "CalcularDistanciaMedia");
+const CalcularTiempo = lazyNamed(() => import("./Components/MecanicaClasica/CalcularTiempo.jsx"), "CalcularTiempo");
+const CalcularVelocidadFinal = lazyNamed(() => import("./Components/MecanicaClasica/CalcularVelocidadFinal.jsx"), "CalcularVelocidadFinal");
+const CalcularVelocidadInicial = lazyNamed(() => import("./Components/MecanicaClasica/CalcularVelocidadInicial.jsx"), "CalcularVelocidadInicial");
+
+const CalcularLeyTermo1 = lazyNamed(() => import("./Components/Termodinamica/CalcularLeyTermo1.jsx"), "CalcularLeyTermo1");
+const CalcularBoyle = lazyNamed(() => import("./Components/Termodinamica/CalcularBoyle.jsx"), "CalcularBoyle");
+const CalcularCharles = lazyNamed(() => import("./Components/Termodinamica/CalcularCharles.jsx"), "CalcularCharles");
+const CalcularGayLussac = lazyNamed(() => import("./Components/Termodinamica/CalcularGayLussac.jsx"), "CalcularGayLussac");
+const CalcularLeyTermo2 = lazyNamed(() => import("./Components/Termodinamica/CalcularLeyTermo2.jsx"), "CalcularLeyTermo2");
+const CalcularEntropia = lazyNamed(() => import("./Components/Termodinamica/CalcularEntropia.jsx"), "CalcularEntropia");
+
+function App() {
+  return (
+    <CommentsProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Navegation />
+          <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Cargando...</div>}>
+            <Routes>
+              <Route path="/" element={<Navigate to="/Principal" />} />
+              <Route path="/Principal" element={<Home />} />
+              <Route path="/Aprendizaje" element={<Learning />} />
+              <Route path="/Login" element={
+                <PublicRoute>
+                  <Login />
+                </PublicRoute>
+              } />
+              <Route path="/register" element={
+                <PublicRoute>
+                  <Register />
+                </PublicRoute>
+              } />
+              <Route path="/*" element={<NotFound />} />
+              <Route path="/CalculadoraPrincipal" element={<CalculadoraPrincipal />} />
+              <Route path="/CalculadoraElectromagnetismo/*" element={<CalculadoraElectromagnetismo />} />
+              <Route path="/CalculadoraMecanica/*" element={<CalculadoraMecanica />}>
+                <Route path="DistanciaMedia" element={<CalcularDistanciaMedia />} />
+                <Route path="AceleracionMedia" element={<CalcularAceleracionMedia />} />
+                <Route path="Distancia" element={<CalcularDistancia />} />
+                <Route path="Tiempo" element={<CalcularTiempo />} />
+                <Route path="VelocidadFinal" element={<CalcularVelocidadFinal />} />
+                <Route path="VelocidadInicial" element={<CalcularVelocidadInicial />} />
+              </Route>
+              <Route path="/CalculadoraTermodinamica/*" element={<CalculadoraTermodinamica />}>
+                <Route path="LeyTermo1" element={<CalcularLeyTermo1 />} />
+                <Route path="Boyle" element={<CalcularBoyle />} />
+                <Route path="Charles" element={<CalcularCharles />} />
+                <Route path="GayLussac" element={<CalcularGayLussac />} />
+                <Route path="LeyTermo2" element={<CalcularLeyTermo2 />} />
+                <Route path="Entropia" element={<CalcularEntropia />} />
+              </Route>
+              <Route path="/about" element={<AboutUs />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
+              <Route path="/terms" element={<TermsAndConditions />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/Dashboard" element={
+                <PrivateRoute>
+                  <Dashboard />
+                </PrivateRoute>
+              } />
+              <Route path="/Dinamica" element={<Dinamica />} />
+              <Route path="/Cinematica" element={<Cinematica />} />
+              <Route path="/EnergiayTrabajo" element={<EnergiayTrabajo />} />
+              <Route path="/ConceptoFundamentales" element={<ConceptosFundamentales />} />
+              <Route path="/PrimeraLeyDeLaTermodinamica" element={<PrimeraLeyDeLaTermodinamica />} />
+              <Route path="/SegundaLeyDeLaTermodinamica" element={<SegundaLeyDeLaTermodinamica />} />
+              <Route path="/TerceraLeyDeLaTermodinamica" element={<TerceraLeyDeLaTermodinamica />} />
+              <Route path="/AplicacionMed" element={<Medicina />} />
+              <Route path="/AplicacionTec" element={<Tecnologia />} />
+              <Route path="/CargaElectrica" element={<CargaElectrica />} />
+              <Route path="/LeydeCoulomb" element={<LeydeCoulomb />} />
+              <Route path="/LeyDeOhm" element={<LeyDeOhm />} />
+              <Route path="/PotencialElectrico" element={<PotencialElectrico />} />
+              <Route path="/Comentarios" element={<Feedback />} />
+            </Routes>
+          </Suspense>
+          <Footer />
+        </BrowserRouter>
+      </AuthProvider>
+    </CommentsProvider>
+  );
+}
+
+export default App;

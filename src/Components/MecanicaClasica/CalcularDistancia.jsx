@@ -1,0 +1,138 @@
+// src/Components/MecanicaClasica/CalcularDistancia.jsx
+import React, { useState } from "react";
+
+const formulas = {
+  distancia: {
+    formula: (v, t) => v * t,
+    variables: {
+      distancia: ["velocidad", "tiempo"],
+      velocidad: ["distancia", "tiempo"],
+      tiempo: ["distancia", "velocidad"],
+    },
+    formulaDisplay: {
+      distancia: "distancia = velocidad * tiempo",
+      velocidad: "velocidad = distancia / tiempo",
+      tiempo: "tiempo = distancia / velocidad",
+    },
+    example: {
+      distancia: "Si viajas a una velocidad de 10 m/s durante 5 segundos, ¿qué distancia recorrerás?\ndistancia = 10 m/s * 5 s = 50 m",
+      velocidad: "Si recorres 50 metros en 5 segundos, ¿cuál es tu velocidad?\nvelocidad = 50 m / 5 s = 10 m/s",
+      tiempo: "Si recorres 50 metros a una velocidad de 10 m/s, ¿cuánto tiempo tardarás?\ntiempo = 50 m / 10 m/s = 5 s",
+    },
+  },
+};
+
+const unitOptions = {
+  distancia: ["m", "km", "cm", "ft", "mi", "yd"],
+  tiempo: ["s", "h"],
+  velocidad: ["m/s", "km/h", "ft/s", "mi/h"],
+};
+
+export function CalcularDistancia({ agregarHistorial }) {
+  const [variables, setVariables] = useState({});
+  const [resultado, setResultado] = useState(null);
+  const [selectedVariable, setSelectedVariable] = useState("distancia");
+  const [unitsState, setUnitsState] = useState({
+    distancia: "m",
+    tiempo: "s",
+    velocidad: "m/s",
+  });
+
+  const handleChange = (e, variable) => {
+    setVariables({ ...variables, [variable]: parseFloat(e.target.value) });
+  };
+
+  const handleUnitChange = (e, variable) => {
+    setUnitsState({ ...unitsState, [variable]: e.target.value });
+  };
+
+  const calcular = () => {
+    const { formula, variables: vars } = formulas.distancia;
+    const valores = vars[selectedVariable].map((varName) => variables[varName]);
+    const result = formula(...valores);
+    const resultUnit = unitsState["distancia"];
+    const resultadoFinal = `${result.toFixed(2)} ${resultUnit}`;
+    setResultado(resultadoFinal);
+    agregarHistorial(`Cálculo de ${selectedVariable}: ${resultadoFinal}`);
+  };
+
+  const { variables: vars, formulaDisplay, example } = formulas.distancia;
+
+  return (
+    <div className="max-w-7xl mx-auto p-8 bg-gray-100 rounded-lg shadow-lg flex flex-col md:flex-row">
+      <div className="w-full md:w-1/2 p-4">
+        <h2 className="text-2xl font-bold mb-4 text-center">Calculadora de Distancia</h2>
+        <div className="mb-4">
+          <label className="block mb-2">Seleccione la variable a calcular:</label>
+          <select
+            onChange={(e) => setSelectedVariable(e.target.value)}
+            value={selectedVariable}
+            className="w-full mb-4 p-2 border rounded"
+          >
+            {Object.keys(vars).map((variable) => (
+              <option key={variable} value={variable}>
+                {variable}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {vars[selectedVariable] &&
+          vars[selectedVariable].map((variable) => (
+            <div key={variable} className="mb-4 flex items-center">
+              <div className="w-2/3">
+                <label htmlFor={variable} className="block mb-1">
+                  {variable} ({unitsState[variable]}):
+                </label>
+                <input
+                  type="number"
+                  id={variable}
+                  value={variables[variable] || ""}
+                  onChange={(e) => handleChange(e, variable)}
+                  placeholder={`Ingrese ${variable}`}
+                  className="w-full p-2 border rounded"
+                />
+              </div>
+              <div className="w-1/3 pl-4">
+                <select
+                  onChange={(e) => handleUnitChange(e, variable)}
+                  value={unitsState[variable]}
+                  className="w-full p-2 border rounded"
+                >
+                  {unitOptions[variable].map((unit) => (
+                    <option key={unit} value={unit}>
+                      {unit}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          ))}
+
+        <button
+          onClick={calcular}
+          className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
+        >
+          Calcular
+        </button>
+        {resultado !== null && (
+          <div className="mt-4 p-4 bg-red-200 rounded text-center">
+            <h3 className="font-bold">Resultado:</h3>
+            <p>{resultado}</p>
+          </div>
+        )}
+      </div>
+
+      <div className="w-full md:w-1/2 p-4">
+        <div className="p-4 bg-gray-200 rounded mb-4">
+          <h3 className="font-bold text-center">Fórmula:</h3>
+          <p className="text-center">{formulaDisplay[selectedVariable]}</p>
+        </div>
+        <div className="p-4 bg-white rounded shadow">
+          <h3 className="font-bold text-center">Ejemplo:</h3>
+          <pre className="whitespace-pre-wrap">{example[selectedVariable]}</pre>
+        </div>
+      </div>
+    </div>
+  );
+}

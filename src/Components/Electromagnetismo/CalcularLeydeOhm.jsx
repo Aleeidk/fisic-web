@@ -1,0 +1,138 @@
+import React, { useState } from "react";
+
+const formulas = {
+  leyDeOhm: {
+    formula: (V, R) => V / R,
+    variables: {
+      corriente: ["voltaje", "resistencia"],
+      voltaje: ["corriente", "resistencia"],
+      resistencia: ["voltaje", "corriente"],
+    },
+    formulaDisplay: {
+      corriente: "corriente = voltaje / resistencia",
+      voltaje: "voltaje = corriente * resistencia",
+      resistencia: "resistencia = voltaje / corriente",
+    },
+    example: {
+      corriente: "Si tienes un voltaje de 220V y una resistencia de 110Ω, ¿cuál es la corriente?\ncorriente = 220V / 110Ω = 2A",
+      voltaje: "Si tienes una corriente de 2A y una resistencia de 110Ω, ¿cuál es el voltaje?\nvoltaje = 2A * 110Ω = 220V",
+      resistencia: "Si tienes una corriente de 2A y un voltaje de 220V, ¿cuál es la resistencia?\nresistencia = 220V / 2A = 110Ω",
+    },
+  },
+};
+
+const unitOptions = {
+  voltaje: ["V"],
+  corriente: ["A"],
+  resistencia: ["Ω"],
+};
+
+export function CalcularLeydeOhm({ agregarAHistorial, historial }) {
+  const [variables, setVariables] = useState({});
+  const [resultado, setResultado] = useState(null);
+  const [selectedVariable, setSelectedVariable] = useState("corriente");
+  const [unitsState, setUnitsState] = useState({
+    voltaje: "V",
+    corriente: "A",
+    resistencia: "Ω",
+  });
+
+  const handleChange = (e, variable) => {
+    setVariables({ ...variables, [variable]: parseFloat(e.target.value) });
+  };
+
+  const handleUnitChange = (e, variable) => {
+    setUnitsState({ ...unitsState, [variable]: e.target.value });
+  };
+
+  const calcular = () => {
+    const { formula, variables: vars } = formulas.leyDeOhm;
+    const valores = vars[selectedVariable].map((varName) => variables[varName]);
+    const result = formula(...valores);
+    const resultUnit = unitsState[selectedVariable];
+    const formattedResult = `${result.toFixed(2)} ${resultUnit}`;
+    setResultado(formattedResult);
+    agregarAHistorial(formulas.leyDeOhm.formulaDisplay[selectedVariable], formattedResult);
+  };
+
+  const { variables: vars, formulaDisplay, example } = formulas.leyDeOhm;
+
+  return (
+    <div className="max-w-7xl mx-auto p-8 bg-gray-100 rounded-lg shadow-lg flex flex-col md:flex-row">
+      <div className="w-full md:w-1/2 p-4">
+        <h2 className="text-2xl font-bold mb-4 text-center">Calculadora de Ley de Ohm</h2>
+        <div className="mb-4">
+          <label className="block mb-2">Seleccione la variable a calcular:</label>
+          <select
+            onChange={(e) => setSelectedVariable(e.target.value)}
+            value={selectedVariable}
+            className="w-full mb-4 p-2 border rounded"
+          >
+            {Object.keys(vars).map((variable) => (
+              <option key={variable} value={variable}>
+                {variable === "corriente" ? "Corriente" : variable}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {vars[selectedVariable] &&
+          vars[selectedVariable].map((variable) => (
+            <div key={variable} className="mb-4 flex items-center">
+              <div className="w-2/3">
+                <label htmlFor={variable} className="block mb-1">
+                  {variable} ({unitsState[variable]}):
+                </label>
+                <input
+                  type="number"
+                  id={variable}
+                  value={variables[variable] || ""}
+                  onChange={(e) => handleChange(e, variable)}
+                  placeholder={`Ingrese ${variable}`}
+                  className="w-full p-2 border rounded"
+                />
+              </div>
+              <div className="w-1/3 pl-4">
+                <select
+                  onChange={(e) => handleUnitChange(e, variable)}
+                  value={unitsState[variable]}
+                  className="w-full p-2 border rounded"
+                >
+                  {unitOptions[variable].map((unit) => (
+                    <option key={unit} value={unit}>
+                      {unit}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          ))}
+
+        <button
+          onClick={calcular}
+          className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
+        >
+          Calcular
+        </button>
+        {resultado !== null && (
+          <div className="mt-4 p-4 bg-red-200 rounded text-center">
+            <h3 className="font-bold">Resultado:</h3>
+            <p>{resultado}</p>
+          </div>
+        )}
+        
+      </div>
+
+      <div className="w-full md:w-1/2 p-4">
+        <div className="p-4 bg-gray-200 rounded mb-4">
+          <h3 className="font-bold text-center">Fórmula:</h3>
+          <p className="text-center">{formulaDisplay[selectedVariable]}</p>
+        </div>
+        <div className="p-4 bg-white rounded shadow">
+          <h3 className="font-bold text-center">Ejemplo:</h3>
+          <pre className="whitespace-pre-wrap">{example[selectedVariable]}</pre>
+        </div>
+      </div>
+    </div>
+  );
+}
