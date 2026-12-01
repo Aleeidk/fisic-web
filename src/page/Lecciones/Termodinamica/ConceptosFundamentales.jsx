@@ -35,8 +35,9 @@ export function ConceptosFundamentales() {
               &#9776;
             </button>
           </div>
+          <h1 className="mb-4 text-2xl sm:text-3xl font-bold text-slate-800">Conceptos Fundamentales</h1>
           <LessonVideo fileId="1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s" />
-          <div className="flex justify-end mt-2 space-x-4">
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               onClick={handleLearnMoreClick}
               className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"

@@ -22,7 +22,7 @@ export function CalculadoraPrincipal() {
         isOpen={sidebarLeftOpen}
         toggleSidebar={toggleSidebarLeft}
       />
-      <div className="flex flex-col justify-center h-max w-full ml-2 md:ml-56 lg:ml-64 transition-margin duration-300 ease-in-out pr-4 md:pr-12 lg:pr-20">
+      <div className="flex flex-col justify-center h-max w-full px-2 md:px-4 transition-margin duration-300 ease-in-out">
         <div className="mx-auto max-w-screen-xl w-full">
           <div className="flex justify-between mt-4">
           </div>

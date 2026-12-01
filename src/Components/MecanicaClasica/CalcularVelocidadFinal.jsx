@@ -67,9 +67,9 @@ export function CalcularVelocidadFinal() {
   const vars = Array.isArray(formulaData.variables) ? formulaData.variables : [];
 
   return (
-    <div className="max-w-7xl mx-auto p-8 bg-gray-100 rounded-lg shadow-lg flex flex-col md:flex-row">
-      <div className="w-full md:w-1/2 p-4">
-        <h2 className="text-2xl font-bold mb-4 text-center">Calculadora de Velocidad Final</h2>
+    <div className="max-w-7xl mx-auto p-8 bg-gray-100 rounded-lg shadow-lg flex min-w-0 flex-col md:flex-row">
+      <div className="w-full min-w-0 md:w-1/2 p-4">
+        <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center break-words">Calculadora de Velocidad Final</h2>
         <div className="mb-4">
           <label className="block mb-2">Seleccione la variable a calcular:</label>
           <select
@@ -86,7 +86,7 @@ export function CalcularVelocidadFinal() {
         </div>
 
         {vars.map((variable) => (
-          <div key={variable} className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div key={variable} className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end">
             <div className="w-full min-w-0 sm:flex-1">
               <label htmlFor={variable} className="block mb-1">
                 {variable} ({unitsState[variable]}):
@@ -100,7 +100,7 @@ export function CalcularVelocidadFinal() {
                 className="w-full p-2 border rounded"
               />
             </div>
-            <div className="w-full sm:w-32 sm:pl-4">
+            <div className="w-full sm:w-24">
               <select
                 onChange={(e) => handleUnitChange(e, variable)}
                 value={unitsState[variable]}
@@ -118,7 +118,7 @@ export function CalcularVelocidadFinal() {
 
         <button
           onClick={calcular}
-          className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
+          className="mt-4 w-full bg-blue-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700"
         >
           Calcular
         </button>
@@ -130,14 +130,14 @@ export function CalcularVelocidadFinal() {
         )}
       </div>
 
-      <div className="w-full md:w-1/2 p-4">
+      <div className="w-full min-w-0 md:w-1/2 p-4">
         <div className="p-4 bg-gray-200 rounded mb-4">
           <h3 className="font-bold text-center">Fórmula:</h3>
           <p className="text-center">{formulaData.formulaDisplay}</p>
         </div>
         <div className="p-4 bg-white rounded shadow">
           <h3 className="font-bold text-center">Ejemplo:</h3>
-          <pre className="whitespace-pre-wrap text-left font-sans">{formulaData.example}</pre>
+          <pre className="whitespace-pre-wrap break-words max-w-full text-left font-sans">{formulaData.example}</pre>
         </div>
       </div>
     </div>

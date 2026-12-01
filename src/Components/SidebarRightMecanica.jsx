@@ -20,7 +20,7 @@ export function SidebarRightMecanica({ isOpen, toggleSidebar, onSelectFormula })
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("DistanciaMedia")}
-              className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Distancia Media
             </button>
@@ -28,7 +28,7 @@ export function SidebarRightMecanica({ isOpen, toggleSidebar, onSelectFormula })
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("AceleracionMedia")}
-              className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Aceleración Media
             </button>
@@ -36,7 +36,7 @@ export function SidebarRightMecanica({ isOpen, toggleSidebar, onSelectFormula })
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("Distancia")}
-              className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Distancia
             </button>
@@ -44,7 +44,7 @@ export function SidebarRightMecanica({ isOpen, toggleSidebar, onSelectFormula })
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("Tiempo")}
-              className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Tiempo
             </button>
@@ -52,7 +52,7 @@ export function SidebarRightMecanica({ isOpen, toggleSidebar, onSelectFormula })
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("VelocidadFinal")}
-              className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Velocidad Final
             </button>
@@ -60,7 +60,7 @@ export function SidebarRightMecanica({ isOpen, toggleSidebar, onSelectFormula })
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("VelocidadInicial")}
-              className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Velocidad Inicial
             </button>

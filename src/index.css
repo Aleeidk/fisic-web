@@ -6,10 +6,6 @@ body {
   font-family: 'Jost Variable', sans-serif;
   background-color: rgb(240, 240, 240);
 }
-.image_eisten{
- position: absolute;
-
-}
 .nav-content{
   display: flex;
   justify-content: space-between;

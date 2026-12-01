@@ -54,7 +54,7 @@ export function CalculadoraMecanica() {
         &#9776;
       </button>
       <SidebarLeft isOpen={sidebarLeftOpen} toggleSidebar={toggleSidebarLeft} />
-      <div className="flex flex-col justify-center h-max w-full md:w-auto md:flex-1 min-w-0 ml-0 md:ml-64 transition-margin duration-300 ease-in-out">
+      <div className="flex flex-col justify-center h-max w-full md:w-auto md:flex-1 min-w-0 px-2 md:px-4">
         <div className="mx-auto max-w-screen-xl w-full min-w-0">
           <div className="flex justify-between mt-4">
             <button

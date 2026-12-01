@@ -21,7 +21,7 @@ export function SidebarRightElectro({ onSelectFormula, isOpen, toggleSidebar }) 
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("LeyDeOhm")}
-              className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Ley de Ohm
             </button>
@@ -29,7 +29,7 @@ export function SidebarRightElectro({ onSelectFormula, isOpen, toggleSidebar }) 
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("PotenciaElectrica")}
-              className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Potencia Eléctrica
             </button>
@@ -37,7 +37,7 @@ export function SidebarRightElectro({ onSelectFormula, isOpen, toggleSidebar }) 
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("CampoElectrico")}
-              className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Campo Eléctrico
             </button>
@@ -45,7 +45,7 @@ export function SidebarRightElectro({ onSelectFormula, isOpen, toggleSidebar }) 
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("PotencialElectrico")}
-              className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Potencial Eléctrico
             </button>

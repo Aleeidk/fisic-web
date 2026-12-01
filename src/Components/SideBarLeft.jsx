@@ -21,19 +21,19 @@ export function SidebarLeft({ isOpen, toggleSidebar }) {
       </div>
       <div className="flex flex-col space-y-4">
         <Link to="/CalculadoraMecanica">
-          <button className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700">
-            Calculadora Mecánica
-          </button>
+            <button className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700">
+              Calculadora Mecánica
+            </button>
         </Link>
         <Link to="/CalculadoraElectromagnetismo">
-          <button className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700">
-            Calculadora Electromagnetismo
-          </button>
+            <button className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700">
+              Calculadora Electromagnetismo
+            </button>
         </Link>
         <Link to="/CalculadoraTermodinamica">
-          <button className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700">
-            Calculadora Termodinámica
-          </button>
+            <button className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700">
+              Calculadora Termodinámica
+            </button>
         </Link>
       </div>
     </div>

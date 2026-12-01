@@ -1,15 +1,16 @@
-export function CardComent({ nombre, avatar, comentario }) {
+export function CardComent({ nombre, comentario }) {
+  const seed = nombre || "usuario";
   return (
-    <article className="bg-white w-[500px] p-10 flex flex-col gap-y-10 rounded-xl shadow-lg max-xl:w-[400px] max-sm:w-[300px]">
-      <div className="flex flex-row gap-5 items-center">
+    <article className="flex h-auto w-full flex-col gap-4 rounded-xl bg-white p-6 shadow-lg">
+      <div className="flex flex-row items-center gap-4">
         <img
-          className="w-14 h-14 bg-cover bg-center rounded-full"
-          src={avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(nombre || "usuario")}`}
-          alt={`Avatar de ${nombre || "usuario"}`}
+          className="h-14 w-14 rounded-full bg-cover bg-center"
+          src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(seed)}`}
+          alt={`Avatar de ${seed}`}
         />
-        <p className="text-slate-800 text-lg font-semibold">{nombre}</p>
+        <p className="text-lg font-semibold text-slate-800">{nombre}</p>
       </div>
-      <p>{comentario}</p>
+      <p className="text-gray-700">{comentario}</p>
     </article>
   );
 }

@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Footer } from "./sections/Footer.jsx";
 import { Navegation } from "./sections/Navegation.jsx";
+import { PageSkeleton } from "./Components/PageSkeleton.jsx";
 import { AuthProvider } from "./Context/AuthContext.jsx";
 
 import PrivateRoute from './Components/PrivateRoute.jsx';
@@ -69,8 +70,10 @@ function App() {
   return (
       <AuthProvider>
         <BrowserRouter>
-          <Navegation />
-          <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Cargando...</div>}>
+          <div className="flex min-h-screen flex-col">
+            <Navegation />
+            <div className="flex flex-1 flex-col">
+          <Suspense fallback={<PageSkeleton full />}>
             <Routes>
               <Route path="/" element={<Navigate to="/Principal" />} />
               <Route path="/Principal" element={<Home />} />
@@ -137,7 +140,9 @@ function App() {
               <Route path="/Comentarios" element={<Feedback />} />
             </Routes>
           </Suspense>
-          <Footer />
+            </div>
+            <Footer />
+          </div>
         </BrowserRouter>
       </AuthProvider>
   );

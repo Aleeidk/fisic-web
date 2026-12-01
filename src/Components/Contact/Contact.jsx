@@ -41,11 +41,11 @@ const Contact = () => {
   };
 
   return (
-    <section className="w-full min-h-screen flex flex-col justify-center items-center gap-y-10 px-4">
-      <h1 className="text-center text-4xl sm:text-6xl font-bold mb-4 text-slate-800">
+    <section className="w-full flex flex-col items-center gap-y-6 px-4 py-12">
+      <h1 className="text-center text-3xl sm:text-4xl font-bold text-slate-800">
         Contáctanos
       </h1>
-      <div className="max-w-3xl w-full bg-white p-8 rounded-lg shadow-lg">
+      <div className="w-full max-w-2xl bg-white p-8 rounded-lg shadow-lg">
         <h2 className="text-2xl font-bold mb-4 text-slate-800">Información de Contacto</h2>
         {!isConfigured && (
           <p className="mb-4 bg-yellow-100 border border-yellow-400 text-yellow-800 px-4 py-3 rounded-lg text-sm">
@@ -56,7 +56,7 @@ const Contact = () => {
           <strong>Correo Electrónico:</strong> fisicweb01@gmail.com
         </p>
         <p className="text-lg text-gray-700 mb-8">
-          <strong>Número de Teléfono:</strong> 9622484154
+          <strong>Número de Teléfono:</strong> +52 (962) 248-4154
         </p>
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
@@ -69,6 +69,7 @@ const Contact = () => {
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              placeholder="Tu nombre"
               required
             />
           </div>
@@ -82,6 +83,7 @@ const Contact = () => {
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              placeholder="tu@correo.com"
               required
             />
           </div>
@@ -95,6 +97,7 @@ const Contact = () => {
               rows="5"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
+              placeholder="Escribe tu mensaje"
               required
             />
           </div>

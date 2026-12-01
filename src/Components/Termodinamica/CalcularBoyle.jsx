@@ -90,9 +90,9 @@ export function CalcularBoyle() {
   const { variables: vars, formulaDisplay, example } = formulas.boyle;
 
   return (
-    <div className="max-w-7xl mx-auto p-8 bg-gray-100 rounded-lg shadow-lg flex flex-col md:flex-row">
-      <div className="w-full md:w-1/2 p-4">
-        <h2 className="text-2xl font-bold mb-4 text-center">Calculadora de la Ley de Boyle</h2>
+    <div className="max-w-7xl mx-auto p-8 bg-gray-100 rounded-lg shadow-lg flex min-w-0 flex-col md:flex-row">
+      <div className="w-full min-w-0 md:w-1/2 p-4">
+        <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center break-words">Calculadora de la Ley de Boyle</h2>
         <div className="mb-4">
           <label className="block mb-2">Seleccione la variable a calcular:</label>
           <select
@@ -142,7 +142,7 @@ export function CalcularBoyle() {
 
         <button
           onClick={calcular}
-          className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
+          className="mt-4 w-full bg-blue-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700"
         >
           Calcular
         </button>
@@ -155,14 +155,14 @@ export function CalcularBoyle() {
       
       </div>
 
-      <div className="w-full md:w-1/2 p-4">
+      <div className="w-full min-w-0 md:w-1/2 p-4">
         <div className="p-4 bg-gray-200 rounded mb-4">
           <h3 className="font-bold text-center">Fórmula:</h3>
-          <p className="text-center">{formulaDisplay[selectedVariable]}</p>
+          <p className="text-center break-words">{formulaDisplay[selectedVariable]}</p>
         </div>
         <div className="p-4 bg-white rounded shadow">
           <h3 className="font-bold text-center">Ejemplo:</h3>
-          <pre className="whitespace-pre-wrap">{example[selectedVariable]}</pre>
+          <pre className="whitespace-pre-wrap break-words max-w-full">{example[selectedVariable]}</pre>
         </div>
       </div>
     </div>

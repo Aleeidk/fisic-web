@@ -34,8 +34,8 @@ export function Feedback() {
   };
 
   return (
-    <main className="px-2 md:px-4">
-      <h1 className="text-center text-3xl font-bold mb-4 text-slate-800 animate-flash">COMENTARIOS</h1>
+    <main className="px-2 md:px-4 pt-8">
+      <h1 className="text-center text-3xl font-bold mb-6 text-slate-800 animate-flash">COMENTARIOS</h1>
 
       <section className="max-w-3xl mx-auto mb-8 bg-white p-4 rounded-lg shadow-md">
         {currentUser ? (
@@ -79,7 +79,7 @@ export function Feedback() {
       ) : comments.length === 0 ? (
         <p className="text-center text-gray-600">Aún no hay comentarios.</p>
       ) : (
-        <section className="grid grid-cols-3 max-2xl:grid-cols-2 justify-center items-center justify-items-center max-lg:grid-cols-1 gap-y-10">
+        <section className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {comments.map((comment) => (
             <CardComent
               key={comment.id}

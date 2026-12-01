@@ -2,7 +2,7 @@
 
 export function Historial({ historial = [] }) {
   return (
-    <div className="mt-4 p-4 bg-white rounded-lg shadow-md">
+    <div className="mx-auto mt-6 max-w-3xl p-6 bg-white rounded-lg shadow-md">
       <h3 className="text-xl font-bold mb-4">Historial de Cálculos</h3>
       {historial.length === 0 ? (
         <p className="text-gray-600">Aún no hay cálculos.</p>

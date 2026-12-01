@@ -36,6 +36,7 @@ export function CargaElectrica() {
               &#9776;
             </button>
           </div>
+          <h1 className="mb-4 text-2xl sm:text-3xl font-bold text-slate-800">Carga Eléctrica</h1>
           <LessonVideo fileId="1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s" />
           <div className="flex justify-end mt-4 space-x-4">
             <button

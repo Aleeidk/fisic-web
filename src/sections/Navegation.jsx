@@ -7,7 +7,7 @@ import { useSearch } from "../presentation/hooks/useSearch.js";
 import "../index.css";
 
 export function Navegation() {
-  const { currentUser, authService } = useAuth();
+  const { currentUser, loading: authLoading, authService } = useAuth();
   const navigate = useNavigate();
   const { query, results, search, clear } = useSearch();
   const [isResultsOpen, setIsResultsOpen] = useState(false);
@@ -51,20 +51,20 @@ export function Navegation() {
 
   return (
     <nav className="nav-content w-full bg-slate-800 flex flex-wrap items-center p-3 animate-fade-in relative z-50">
-      <div className="flex flex-row w-full lg:w-1/2 items-center gap-x-10 justify-between">
-        <Link to="/Principal">
+      <div className="flex min-w-0 flex-row w-full items-center justify-between gap-x-2 sm:gap-x-4 lg:w-1/2 lg:gap-x-10">
+        <Link to="/Principal" className="shrink-0">
           <img className="w-10 h-10" src={logo} alt="Logotipo de Fisic Web" />
         </Link>
 
         <form
-          className="flex items-center w-full lg:w-auto lg:flex relative"
+          className="relative flex min-w-0 flex-1 items-center lg:w-auto lg:flex-none"
           onSubmit={handleSearchSubmit}
           role="search"
         >
           <label htmlFor="simple-search" className="sr-only">
             Buscar contenido
           </label>
-          <div className="relative w-full">
+          <div className="relative min-w-0 flex-1">
             <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
               <svg
                 className="w-4 h-4 text-gray-500 dark:text-gray-400"
@@ -93,7 +93,7 @@ export function Navegation() {
           <button
             type="submit"
             aria-label="Buscar"
-            className="p-2.5 ml-2 text-sm font-medium text-white bg-blue-600 rounded-xl border border-blue-600 hover:bg-blue-700 transition-colors duration-300"
+            className="shrink-0 p-2.5 ml-2 text-sm font-medium text-white bg-blue-600 rounded-xl border border-blue-600 hover:bg-blue-700 transition-colors duration-300"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -134,7 +134,7 @@ export function Navegation() {
         </form>
 
         <button
-          className="text-white lg:hidden menu-toggle"
+          className="shrink-0 text-white lg:hidden menu-toggle"
           onClick={toggleMenu}
           aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
         >
@@ -161,9 +161,7 @@ export function Navegation() {
           onClick={toggleMenu}
         ></div>
       )}
-      <div
-        className={`fixed transform ${isMenuOpen ? "translate-x-0" : "-translate-x-full"} transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 lg:flex lg:flex-row lg:gap-x-10 items-center w-full lg:w-auto`}
-      >
+      <div className="hidden lg:flex lg:flex-row lg:items-center lg:gap-x-10 lg:w-auto">
         <ul className="flex flex-col lg:flex-row gap-x-6 gap-y-4 items-center text-white w-full lg:w-auto p-4 menu-content">
           <li>
             <Link
@@ -198,7 +196,12 @@ export function Navegation() {
             </Link>
           </li>
         </ul>
-        {currentUser ? (
+        {authLoading ? (
+          <div
+            className="h-10 w-32 animate-pulse rounded-full bg-slate-600"
+            aria-hidden="true"
+          />
+        ) : currentUser ? (
           <div className="relative">
             <div
               className="flex items-center w-full lg:w-auto mt-4 lg:mt-0 cursor-pointer"
@@ -237,11 +240,13 @@ export function Navegation() {
         )}
       </div>
       <div
-        className={`fixed inset-y-0 left-0 bg-white shadow-lg transform ${isMenuOpen ? "translate-x-0" : "-translate-x-full"} transition-transform duration-300 ease-in-out w-2/3 max-w-xs z-40`}
+        className={`fixed inset-y-0 left-0 bg-white shadow-lg transform ${isMenuOpen ? "translate-x-0" : "-translate-x-full"} transition-transform duration-300 ease-in-out w-2/3 max-w-xs overflow-y-auto z-50`}
       >
         <div className="menu-content h-full flex flex-col p-4 space-y-4">
           <div className="flex items-center justify-between">
-            {currentUser ? (
+            {authLoading ? (
+              <div className="h-10 w-32 animate-pulse rounded bg-gray-200" aria-hidden="true" />
+            ) : currentUser ? (
               <div className="flex items-center space-x-4">
                 <img
                   className="w-10 h-10 rounded-full"
@@ -276,10 +281,12 @@ export function Navegation() {
             <Link to="/CalculadoraPrincipal" className="text-gray-700 hover:bg-gray-200 p-2 rounded">Calculadora</Link>
             <Link to="/Comentarios" className="text-gray-700 hover:bg-gray-200 p-2 rounded">Comunidad</Link>
             <Link to="/contact" className="text-gray-700 hover:bg-gray-200 p-2 rounded">Contacto</Link>
-            {currentUser ? (
+            {authLoading ? (
+              <div className="h-9 w-full animate-pulse rounded bg-gray-200" aria-hidden="true" />
+            ) : currentUser ? (
               <>
                 <Link to="/Dashboard" className="text-gray-700 hover:bg-gray-200 p-2 rounded">Perfil</Link>
-                <button className="flex py-2 px-2" onClick={handleLogout}>
+                <button className="flex items-center gap-2 py-2 px-2" onClick={handleLogout}>
                   LogOut <PowerIcon className="h-5 w-5" />
                 </button>
               </>

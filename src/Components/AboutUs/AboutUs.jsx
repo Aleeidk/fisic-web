@@ -3,11 +3,11 @@
 export function AboutUs() {
     return (
         <>
-        <section className='w-full min-h-screen flex flex-col justify-center items-center gap-y-10 px-4'>
-          <h1 className="text-center text-4xl sm:text-6xl font-bold mb-4 text-slate-800">
+        <section className='mx-auto w-full max-w-3xl flex flex-col items-center gap-y-6 px-4 py-16'>
+          <h1 className="text-center text-3xl sm:text-5xl font-bold text-slate-800">
             Acerca de Nosotros
           </h1>
-          <p className='text-center text-lg sm:text-2xl text-gray-800'>
+          <p className='text-center text-lg sm:text-xl leading-relaxed text-gray-700'>
             Bienvenido a Fisic Web. Somos un equipo de estudiantes de Ingeniería en Software
             dedicados a simplificar el aprendizaje de la física. Nuestro objetivo es proporcionar
             herramientas interactivas que ayuden a comprender conceptos complejos de manera sencilla
