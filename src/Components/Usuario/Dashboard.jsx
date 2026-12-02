@@ -63,7 +63,7 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="p-8 w-full max-w-8xl">
+    <div className="p-8 w-full max-w-7xl">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold">Dashboard</h1>
         <button
@@ -95,7 +95,7 @@ const Dashboard = () => {
               >
                 Editar Perfil
               </button>
-              {saveStatus && <p className="mt-2 text-sm text-gray-700">{saveStatus}</p>}
+              {saveStatus && <p role="status" aria-live="polite" className="mt-2 text-sm text-gray-700">{saveStatus}</p>}
             </div>
           </div>
         </div>
@@ -116,7 +116,7 @@ const Dashboard = () => {
                 {recentCalculations.map((record) => (
                   <li key={`${record.calculatorId}-${record.id}`} className="py-2">
                     <p className="font-medium text-gray-800">{record.label}</p>
-                    {record.result && (
+                    {record.result !== undefined && record.result !== null && record.result !== "" && (
                       <p className="text-sm text-gray-600">Resultado: {record.result}</p>
                     )}
                     <p className="text-xs text-gray-400">{record.calculatorId}</p>
@@ -130,8 +130,8 @@ const Dashboard = () => {
 
       {isEditModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md relative">
-            <h2 className="text-xl font-bold mb-4">Editar Perfil</h2>
+          <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md relative" role="dialog" aria-modal="true" aria-labelledby="edit-profile-title">
+            <h2 id="edit-profile-title" className="text-xl font-bold mb-4">Editar Perfil</h2>
             <button
               className="absolute top-2 right-2 text-gray-500"
               onClick={toggleEditModal}

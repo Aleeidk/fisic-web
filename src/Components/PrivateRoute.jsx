@@ -21,7 +21,7 @@ const PrivateRoute = ({ children }) => {
   }
 
   if (!currentUser) {
-    return <Navigate to="/Login" />;
+    return <Navigate to="/Login" replace />;
   }
 
   return children;

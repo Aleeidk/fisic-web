@@ -4,7 +4,7 @@ export function CardLearningPrimeraLey() {
   return (
     <Card className="mb-12 overflow-hidden relative bg-white shadow-lg rounded-lg p-6">
       <CardBody>
-        <Typography variant="h5" color="blue-gray" className="mb-2">
+        <Typography variant="h3" color="blue-gray" className="mb-2">
           Primera Ley de la Termodinámica
         </Typography>
         <Typography color="gray" className="mb-4 text-justify">
@@ -16,7 +16,7 @@ export function CardLearningPrimeraLey() {
         <Typography color="gray" className="mb-4 text-justify">
           Esta ley es fundamental para comprender cómo la energía se transfiere y transforma en procesos físicos y químicos. Tiene aplicaciones cruciales en diversas áreas, como la ingeniería, la química y la física, ayudando a diseñar motores térmicos, refrigeradores y entender reacciones químicas.
         </Typography>
-        <Typography variant="h5" color="blue-gray" className="mb-2">
+        <Typography variant="h3" color="blue-gray" className="mb-2">
           Ejemplo de la Primera Ley de la Termodinámica
         </Typography>
         <Typography color="gray" className="mb-4 text-justify">

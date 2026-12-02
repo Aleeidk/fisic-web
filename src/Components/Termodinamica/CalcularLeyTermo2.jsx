@@ -3,7 +3,12 @@ import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   leyTermo2: {
-    formula: (S, Q, T) => S + Q / T,
+    solve: {
+      dS: (S, Q, T) => S + Q / T,
+      S: (dS, Q, T) => dS - Q / T,
+      Q: (dS, S, T) => (dS - S) * T,
+      T: (dS, S, Q) => Q / (dS - S),
+    },
     variables: {
       dS: ["S", "Q", "T"],
       S: ["dS", "Q", "T"],
@@ -53,14 +58,19 @@ export function CalcularLeyTermo2() {
   };
 
   const calcular = () => {
-    const { formula, variables: vars } = formulas.leyTermo2;
-    const valores = vars[selectedVariable].map((varName) => variables[varName]);
+    const { solve, variables: vars } = formulas.leyTermo2;
+    const valores = vars[selectedVariable].map((varName) => {
+      const value = variables[varName];
+      return varName === "T" && unitsState.T === "°C" ? value + 273.15 : value;
+    });
     if (valores.some(isNaN)) {
       setResultado("Por favor, ingrese todos los valores necesarios.");
       return;
     }
-    const result = formula(...valores);
-    const formattedResult = `${result.toFixed(2)} ${unitsState[selectedVariable]}`;
+    const result = solve[selectedVariable](...valores);
+    const resultUnit = unitsState[selectedVariable];
+    const displayedValue = resultUnit === "°C" ? result - 273.15 : result;
+    const formattedResult = `${displayedValue.toFixed(2)} ${resultUnit}`;
     setResultado(formattedResult);
     agregarAHistorial(formulas.leyTermo2.formulaDisplay[selectedVariable], formattedResult);
   };
@@ -72,8 +82,9 @@ export function CalcularLeyTermo2() {
       <div className="w-full min-w-0 md:w-1/2 p-4">
         <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center break-words">Calculadora de la Segunda Ley de la Termodinámica</h2>
         <div className="mb-4">
-          <label className="block mb-2">Seleccione la variable a calcular:</label>
+          <label htmlFor="variableCalculada" className="block mb-2">Seleccione la variable a calcular:</label>
           <select
+            id="variableCalculada"
             onChange={(e) => setSelectedVariable(e.target.value)}
             value={selectedVariable}
             className="w-full mb-4 p-2 border rounded"
@@ -88,8 +99,8 @@ export function CalcularLeyTermo2() {
 
         {vars[selectedVariable] &&
           vars[selectedVariable].map((variable) => (
-            <div key={variable} className="mb-4 flex items-center">
-              <div className="w-2/3">
+            <div key={variable} className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end">
+              <div className="w-full min-w-0 sm:flex-1">
                 <label htmlFor={variable} className="block mb-1">
                   {variable} ({unitsState[variable]}):
                 </label>
@@ -102,8 +113,9 @@ export function CalcularLeyTermo2() {
                   className="w-full p-2 border rounded"
                 />
               </div>
-              <div className="w-1/3 pl-4">
+              <div className="w-full sm:w-24">
                 <select
+                  aria-label={`Unidad de ${variable}`}
                   onChange={(e) => handleUnitChange(e, variable)}
                   value={unitsState[variable]}
                   className="w-full p-2 border rounded"
@@ -125,7 +137,7 @@ export function CalcularLeyTermo2() {
           Calcular
         </button>
         {resultado !== null && (
-          <div className="mt-4 p-4 bg-green-200 rounded text-center">
+          <div className="mt-4 p-4 bg-green-200 rounded text-center" role="status" aria-live="polite">
             <h3 className="font-bold">Resultado:</h3>
             <p>{resultado}</p>
           </div>
@@ -140,7 +152,7 @@ export function CalcularLeyTermo2() {
         </div>
         <div className="p-4 bg-white rounded shadow">
           <h3 className="font-bold text-center">Ejemplo:</h3>
-          <pre className="whitespace-pre-wrap break-words max-w-full">{example[selectedVariable]}</pre>
+          <pre className="whitespace-pre-wrap break-words max-w-full text-left font-sans">{example[selectedVariable]}</pre>
         </div>
       </div>
     </div>

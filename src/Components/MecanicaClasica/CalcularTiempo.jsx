@@ -77,8 +77,9 @@ export function CalcularTiempo() {
       <div className="w-full min-w-0 md:w-1/2 p-4">
         <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center break-words">Calculadora de Tiempo</h2>
         <div className="mb-4">
-          <label className="block mb-2">Seleccione la variable a calcular:</label>
+          <label htmlFor="variableCalculada" className="block mb-2">Seleccione la variable a calcular:</label>
           <select
+            id="variableCalculada"
             onChange={(e) => setSelectedVariable(e.target.value)}
             value={selectedVariable}
             className="w-full mb-4 p-2 border rounded"
@@ -107,8 +108,9 @@ export function CalcularTiempo() {
               />
             </div>
             <div className="w-full sm:w-24">
-              <select
-                onChange={(e) => handleUnitChange(e, variable)}
+                <select
+                  aria-label={`Unidad de ${variable}`}
+                  onChange={(e) => handleUnitChange(e, variable)}
                 value={unitsState[variable]}
                 className="w-full p-2 border rounded"
               >
@@ -129,7 +131,7 @@ export function CalcularTiempo() {
           Calcular
         </button>
         {resultado !== null && (
-          <div className="mt-4 p-4 bg-green-200 rounded text-center">
+          <div className="mt-4 p-4 bg-green-200 rounded text-center" role="status" aria-live="polite">
             <h3 className="font-bold">Resultado:</h3>
             <p>{resultado}</p>
           </div>

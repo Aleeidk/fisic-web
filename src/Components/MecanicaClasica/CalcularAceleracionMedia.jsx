@@ -4,7 +4,11 @@ import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   aceleracionMedia: {
-    formula: (v, t) => v / t,
+    formula: {
+      aceleracion: (v, t) => v / t,
+      velocidad: (a, t) => a * t,
+      tiempo: (a, v) => v / a,
+    },
     variables: {
       aceleracion: ["velocidad", "tiempo"],
       velocidad: ["aceleracion", "tiempo"],
@@ -51,7 +55,11 @@ export function CalcularAceleracionMedia() {
   const calcular = () => {
     const { formula, variables: vars } = formulas.aceleracionMedia;
     const valores = vars[selectedVariable].map((varName) => variables[varName]);
-    const result = formula(...valores);
+    if (valores.some(isNaN)) {
+      setResultado("Por favor, ingrese todos los valores necesarios.");
+      return;
+    }
+    const result = formula[selectedVariable](...valores);
     const resultUnit = unitsState[selectedVariable];
     const resultadoFinal = `${result.toFixed(2)} ${resultUnit}`;
     setResultado(resultadoFinal);
@@ -65,8 +73,9 @@ export function CalcularAceleracionMedia() {
       <div className="w-full min-w-0 md:w-1/2 p-4">
         <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center break-words">Calculadora de Aceleración Media</h2>
         <div className="mb-4">
-          <label className="block mb-2">Seleccione la variable a calcular:</label>
+          <label htmlFor="variableCalculada" className="block mb-2">Seleccione la variable a calcular:</label>
           <select
+            id="variableCalculada"
             onChange={(e) => setSelectedVariable(e.target.value)}
             value={selectedVariable}
             className="w-full mb-4 p-2 border rounded"
@@ -97,6 +106,7 @@ export function CalcularAceleracionMedia() {
               </div>
               <div className="w-full sm:w-24">
                 <select
+                  aria-label={`Unidad de ${variable}`}
                   onChange={(e) => handleUnitChange(e, variable)}
                   value={unitsState[variable]}
                   className="w-full p-2 border rounded"
@@ -118,7 +128,7 @@ export function CalcularAceleracionMedia() {
           Calcular
         </button>
         {resultado !== null && (
-          <div className="mt-4 p-4 bg-red-200 rounded text-center">
+          <div className="mt-4 p-4 bg-green-200 rounded text-center" role="status" aria-live="polite">
             <h3 className="font-bold">Resultado:</h3>
             <p>{resultado}</p>
           </div>

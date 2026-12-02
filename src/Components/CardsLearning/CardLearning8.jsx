@@ -65,7 +65,7 @@ export function CardLearning8() {
             <li>F es la fuerza eléctrica.</li>
             <li>Q son las cargas.</li>
             <li>r es la distancia que las separa.</li>
-            <li>K es una constante de proporcionalidad definida como 9.109 N.m²/C².</li>
+            <li>K es una constante de proporcionalidad definida como 8.99 x 10⁹ N·m²/C².</li>
           </ul>
           <Typography variant="h4" color="blue-gray" className="mt-8">
             Fuentes

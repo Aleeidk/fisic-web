@@ -9,7 +9,7 @@ function PublicRoute({ children }) {
     return <PageSkeleton full />;
   }
 
-  return currentUser ? <Navigate to="/Dashboard" /> : children;
+  return currentUser ? <Navigate to="/Dashboard" replace /> : children;
 }
 
 export default PublicRoute;

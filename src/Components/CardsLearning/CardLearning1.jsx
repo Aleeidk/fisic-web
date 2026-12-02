@@ -49,7 +49,7 @@ export function CardLearning1() {
           <Typography color="gray" className="font-normal text-justify mb-4">
             La mayoría de los movimientos conocidos sobre la faz de la tierra son buenos ejemplos de los estudios de la cinemática. La caída de un cuerpo, por ejemplo, es un movimiento uniformemente acelerado por la fuerza de gravedad que la Tierra ejerce sobre todos los objetos. Esta fuerza es la que llamamos peso y apunta hacia el centro del planeta.
           </Typography>
-          <Typography variant="h2" color="blue-gray" className="mt-8">
+          <Typography variant="h4" color="blue-gray" className="mt-8">
             Fuentes
           </Typography>
           <a

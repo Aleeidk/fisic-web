@@ -13,13 +13,13 @@ export function CardLearning3() {
             Esta capacidad de realizar trabajos es clave en el interés de la física en la energía, ya que esta disciplina estudia los sistemas de la naturaleza como acciones y reacciones en las que la materia se interrelaciona y la energía es transferida de un sistema a otro, de una forma a otra.
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
-            De hecho, la energía se rige de acuerdo a la Segunda Ley de la Termodinámica (en la Mecánica clásica, o sea, Newtoniana), que establece que la cantidad de energía del universo es siempre estable, permanente y no puede ni ser creada ni ser destruida, únicamente ser transformada.
+            De hecho, la energía se rige de acuerdo a la Primera Ley de la Termodinámica (en la Mecánica clásica, o sea, Newtoniana), que establece que la cantidad de energía del universo es siempre estable, permanente y no puede ni ser creada ni ser destruida, únicamente ser transformada.
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
             En cambio, en la mecánica relativista, regida por la Teoría de la Relatividad de Albert Einstein, la energía y la masa tienen una relación más estrecha que define la célebre ecuación \( E = mc^2 \), es decir, la energía es igual a la masa por la velocidad de la luz al cuadrado. Así, todos los cuerpos, simplemente por estar compuestos de materia, poseen una cantidad de energía dada por la ecuación de Einstein.
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
-            Por otro lado, energía (E) y trabajo (W) son equivalentes, por lo que se miden en el mismo tipo de unidades: Joules o Julios (J), es decir, Newtons por metro (N/m).
+            Por otro lado, energía (E) y trabajo (W) son equivalentes, por lo que se miden en el mismo tipo de unidades: Joules o Julios (J), es decir, Newtons por metro (N·m).
           </Typography>
 
           <Typography variant="h4" color="blue-gray" className="mt-8">
@@ -29,7 +29,7 @@ export function CardLearning3() {
             La energía potencial se asocia con un cuerpo o sistema físico determinado en virtud de su posición o de su altura, es decir, en base a un campo de fuerzas en el cual está inmerso. Este tipo de energía puede clasificarse en:
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
-            <b>Energía potencial gravitatoria:</b> Es la energía que posee un cuerpo masivo al estar inmerso en un campo gravitatorio. Los campos gravitatorios se crean alrededor de objetos con masas muy grandes (como las masas de los planetas y el sol). Por ejemplo, un vagón de una montaña rusa posee una energía potencial máxima en su posición de máxima altura por estar inmerso en el campo gravitatorio de la Tierra. Una vez que el vagón de deja caer, pierde altura y la energía potencial es transformada en energía cinética.
+            <b>Energía potencial gravitatoria:</b> Es la energía que posee un cuerpo masivo al estar inmerso en un campo gravitatorio. Los campos gravitatorios se crean alrededor de objetos con masas muy grandes (como las masas de los planetas y el sol). Por ejemplo, un vagón de una montaña rusa posee una energía potencial máxima en su posición de máxima altura por estar inmerso en el campo gravitatorio de la Tierra. Una vez que el vagón se deja caer, pierde altura y la energía potencial es transformada en energía cinética.
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
             <b>Energía potencial electrostática:</b> En materia de electricidad también aplica el concepto de energía potencial, que puede ser convertida en otras formas de energía, como la cinética, térmica o lumínica, dada la enorme versatilidad del electromagnetismo. En este caso la energía resulta del campo de fuerzas eléctricas que producen las partículas cargadas.
@@ -45,7 +45,7 @@ export function CardLearning3() {
             La energía cinética es la energía del movimiento, y se suele designar con los signos K, T o Ec, ya que es sumamente importante para los diversos campos de la física. Un cuerpo que se desplaza a una velocidad determinada poseerá una energía cinética asociada.
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
-            La energía cinética es clave en el concepto de temperatura, de hecho la temperatura es la energía cinética de las partículas que componen una de una sustancia u objeto. La fórmula tradicional de cálculo de la energía cinética de un cuerpo que se mueve a una velocidad (v), es la siguiente: Ec = (1/2) * m * v<sup>2</sup>.
+            La energía cinética es clave en el concepto de temperatura, de hecho la temperatura es la energía cinética de las partículas que componen una sustancia u objeto. La fórmula tradicional de cálculo de la energía cinética de un cuerpo que se mueve a una velocidad (v), es la siguiente: Ec = (1/2) * m * v<sup>2</sup>.
           </Typography>
 
           <Typography variant="h4" color="blue-gray" className="mt-8">
@@ -77,7 +77,7 @@ export function CardLearning3() {
             Las flechas sobre la fuerza y el desplazamiento indican que son vectores. Esto significa que tienen una dirección asociada, lo que tiene importantes implicaciones para el trabajo realizado sobre un objeto. Si ambas direcciones son iguales, la energía del sistema aumentará, lo que significa que se ha realizado un trabajo positivo. Si las direcciones son opuestas, la energía del sistema disminuirá, dando lugar a un trabajo negativo realizado.
           </Typography>
 
-          <Typography variant="h2" color="blue-gray" className="mt-8">
+          <Typography variant="h4" color="blue-gray" className="mt-8">
             Fuentes
           </Typography>
           <a

@@ -34,7 +34,8 @@ export class LocalStorageHistoryRepository extends HistoryRepository {
 
     try {
       const raw = this.storage.getItem(key);
-      return raw ? JSON.parse(raw) : [];
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch (_error) {
       return [];
     }

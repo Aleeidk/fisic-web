@@ -12,17 +12,23 @@ export function CertificateDisplay() {
   useEffect(() => {
     if (!code) {
       setLoading(false);
+      navigate("/Principal");
       return;
     }
     const verify = container.verifyCertificate.execute({ code });
-    verify.then((result) => {
-      if (result.exists) {
-        setCertificate(result);
-      } else {
+    verify
+      .then((result) => {
+        if (result.exists) {
+          setCertificate(result);
+        } else {
+          navigate("/Principal");
+        }
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
         navigate("/Principal");
-      }
-      setLoading(false);
-    });
+      });
   }, [code, navigate]);
 
   if (loading || !certificate) {

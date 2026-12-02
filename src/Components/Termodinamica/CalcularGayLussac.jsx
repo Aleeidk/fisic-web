@@ -3,7 +3,12 @@ import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   gayLussac: {
-    formula: (P1, T1, T2) => (P1 * T2) / T1,
+    solve: {
+      P2: (P1, T1, T2) => (P1 * T2) / T1,
+      P1: (P2, T2, T1) => (P2 * T1) / T2,
+      T1: (P1, P2, T2) => (P1 * T2) / P2,
+      T2: (P1, P2, T1) => (P2 * T1) / P1,
+    },
     variables: {
       P2: ["P1", "T1", "T2"],
       P1: ["P2", "T2", "T1"],
@@ -14,13 +19,13 @@ const formulas = {
       P2: "P2 = (P1 * T2) / T1",
       P1: "P1 = (P2 * T1) / T2",
       T1: "T1 = (P1 * T2) / P2",
-      T2: "T2 = (P1 * P2) / T1",
+      T2: "T2 = (P2 * T1) / P1",
     },
     example: {
       P2: "Si un gas tiene una presión inicial de 2 atm y una temperatura inicial de 300 K, y luego la temperatura aumenta a 600 K, ¿cuál es la presión final?\nP2 = (2 atm * 600 K) / 300 K = 4 atm",
       P1: "Si un gas tiene una presión final de 4 atm y una temperatura inicial de 300 K con una temperatura final de 600 K, ¿cuál era la presión inicial?\nP1 = (4 atm * 300 K) / 600 K = 2 atm",
       T1: "Si un gas tiene una presión inicial de 2 atm y una presión final de 4 atm con una temperatura final de 600 K, ¿cuál era la temperatura inicial?\nT1 = (2 atm * 600 K) / 4 atm = 300 K",
-      T2: "Si un gas tiene una presión inicial de 2 atm y una temperatura inicial de 300 K, ¿cuál será la temperatura final si la presión final es de 4 atm?\nT2 = (2 atm * 4 atm) / 300 K = 600 K",
+      T2: "Si un gas tiene una presión inicial de 2 atm y una temperatura inicial de 300 K, ¿cuál será la temperatura final si la presión final es de 4 atm?\nT2 = (4 atm * 300 K) / 2 atm = 600 K",
     },
   },
 };
@@ -60,7 +65,7 @@ export function CalcularGayLussac() {
   };
 
   const calcular = () => {
-    const { formula, variables: vars } = formulas.gayLussac;
+    const { solve, variables: vars } = formulas.gayLussac;
     const valores = vars[selectedVariable].map((varName) => {
       const unit = unitsState[varName];
       const value = variables[varName];
@@ -72,9 +77,10 @@ export function CalcularGayLussac() {
       return;
     }
 
-    const result = formula(...valores);
+    const result = solve[selectedVariable](...valores);
     const resultUnit = unitsState[selectedVariable];
-    const formattedResult = `${result.toFixed(2)} ${resultUnit}`;
+    const displayedValue = resultUnit === "°C" ? result - 273.15 : result;
+    const formattedResult = `${displayedValue.toFixed(2)} ${resultUnit}`;
     setResultado(formattedResult);
     agregarAHistorial(formulas.gayLussac.formulaDisplay[selectedVariable], formattedResult);
   };
@@ -86,8 +92,9 @@ export function CalcularGayLussac() {
       <div className="w-full min-w-0 md:w-1/2 p-4">
         <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center break-words">Calculadora de la Ley de Gay-Lussac</h2>
         <div className="mb-4">
-          <label className="block mb-2">Seleccione la variable a calcular:</label>
+          <label htmlFor="variableCalculada" className="block mb-2">Seleccione la variable a calcular:</label>
           <select
+            id="variableCalculada"
             onChange={(e) => setSelectedVariable(e.target.value)}
             value={selectedVariable}
             className="w-full mb-4 p-2 border rounded"
@@ -102,8 +109,8 @@ export function CalcularGayLussac() {
 
         {vars[selectedVariable] &&
           vars[selectedVariable].map((variable) => (
-            <div key={variable} className="mb-4 flex items-center">
-              <div className="w-2/3">
+            <div key={variable} className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end">
+              <div className="w-full min-w-0 sm:flex-1">
                 <label htmlFor={variable} className="block mb-1">
                   {variable} ({unitsState[variable]}):
                 </label>
@@ -116,8 +123,9 @@ export function CalcularGayLussac() {
                   className="w-full p-2 border rounded"
                 />
               </div>
-              <div className="w-1/3 pl-4">
+              <div className="w-full sm:w-24">
                 <select
+                  aria-label={`Unidad de ${variable}`}
                   onChange={(e) => handleUnitChange(e, variable)}
                   value={unitsState[variable]}
                   className="w-full p-2 border rounded"
@@ -139,7 +147,7 @@ export function CalcularGayLussac() {
           Calcular
         </button>
         {resultado !== null && (
-          <div className="mt-4 p-4 bg-green-200 rounded text-center">
+          <div className="mt-4 p-4 bg-green-200 rounded text-center" role="status" aria-live="polite">
             <h3 className="font-bold">Resultado:</h3>
             <p>{resultado}</p>
           </div>
@@ -154,7 +162,7 @@ export function CalcularGayLussac() {
         </div>
         <div className="p-4 bg-white rounded shadow">
           <h3 className="font-bold text-center">Ejemplo:</h3>
-          <pre className="whitespace-pre-wrap break-words max-w-full">{example[selectedVariable]}</pre>
+          <pre className="whitespace-pre-wrap break-words max-w-full text-left font-sans">{example[selectedVariable]}</pre>
         </div>
       </div>
     </div>

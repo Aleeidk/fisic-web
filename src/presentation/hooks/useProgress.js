@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { container } from "../../composition/container.js";
 import { useAuth } from "../../Context/AuthContext.jsx";
 import { GetUserProgress } from "../../application/lesson/GetUserProgress.js";
@@ -18,6 +18,15 @@ const EMPTY_PROGRESS_DATA = {
 export function useProgress() {
   const { currentUser } = useAuth();
   const [progress, setProgress] = useState(null);
+  const requestRef = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const lessonProgressRepository = currentUser
     ? container.firestoreLessonProgressRepository
@@ -37,11 +46,12 @@ export function useProgress() {
   );
 
   const refresh = useCallback(async () => {
+    const requestId = ++requestRef.current;
     try {
       const data = await getUserProgress.execute();
-      setProgress(data);
+      if (mountedRef.current && requestId === requestRef.current) setProgress(data);
     } catch (_error) {
-      setProgress(EMPTY_PROGRESS_DATA);
+      if (mountedRef.current && requestId === requestRef.current) setProgress(EMPTY_PROGRESS_DATA);
     }
   }, [getUserProgress]);
 

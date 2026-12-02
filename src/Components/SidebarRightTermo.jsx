@@ -10,7 +10,7 @@ export function SidebarRightTermo({ onSelectFormula, isOpen, toggleSidebar }) {
         }`}
       >
         <div className="mb-2 p-4 flex justify-between items-center">
-          <Typography variant="h5" color="blue-gray">
+          <Typography variant="h5" color="blue-gray" className="break-words">
             Fórmulas de Termodinámica
           </Typography>
           <button className="md:hidden text-black" onClick={toggleSidebar} aria-label="Cerrar menú">

@@ -11,7 +11,7 @@ export function Historial({ historial = [] }) {
           {historial.map((item) => (
             <li key={item.id} className="mb-2 p-2 border-b last:border-b-0">
               {item.label}
-              {item.result && <span> — {item.result}</span>}
+              {item.result !== undefined && item.result !== null && item.result !== "" && <span> — {item.result}</span>}
             </li>
           ))}
         </ul>

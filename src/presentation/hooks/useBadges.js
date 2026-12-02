@@ -27,10 +27,15 @@ export function useBadges() {
       if (!allCompleted) continue;
 
       const badgeKey = `badge-${topic}`;
-      let badgeDate = localStorage.getItem(badgeKey);
-      if (!badgeDate) {
+      let badgeDate;
+      try {
+        badgeDate = localStorage.getItem(badgeKey);
+        if (!badgeDate) {
+          badgeDate = new Date().toISOString();
+          localStorage.setItem(badgeKey, badgeDate);
+        }
+      } catch (_error) {
         badgeDate = new Date().toISOString();
-        localStorage.setItem(badgeKey, badgeDate);
       }
       earned[topic] = {
         name: topicNames[topic],

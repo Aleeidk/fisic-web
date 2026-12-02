@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { CardComent } from "../Components/CardComent";
 import { useAuth } from "../Context/AuthContext.jsx";
 import { useComments } from "../presentation/hooks/useComments.js";
-import "../index.css";
 
 export function Feedback() {
   const { currentUser } = useAuth();
@@ -63,7 +62,7 @@ export function Feedback() {
                 {submitting ? "Enviando..." : "Publicar"}
               </button>
             </div>
-            {status && <p className="text-sm text-gray-700">{status}</p>}
+            {status && <p role="status" aria-live="polite" className="text-sm text-gray-700">{status}</p>}
           </form>
         ) : (
           <p className="text-center text-gray-700">

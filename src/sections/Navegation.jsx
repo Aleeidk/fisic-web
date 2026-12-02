@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { UserCircleIcon, PowerIcon } from "@heroicons/react/24/solid";
 import { useAuth } from "../Context/AuthContext.jsx";
 import { useSearch } from "../presentation/hooks/useSearch.js";
@@ -15,6 +15,25 @@ export function Navegation() {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
   const nameUser = currentUser?.displayName || currentUser?.email || null;
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsResultsOpen(false);
+        setIsMenuOpen(false);
+        setIsUserMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -42,8 +61,8 @@ export function Navegation() {
     setIsUserMenuOpen(false);
   };
 
-  const handleLogout = async () => {
-    await authService.signOut();
+  const handleLogout = () => {
+    authService.signOut().catch(() => {});
     setIsUserMenuOpen(false);
     setIsMenuOpen(false);
     navigate("/Principal");
@@ -59,6 +78,9 @@ export function Navegation() {
         <form
           className="relative flex min-w-0 flex-1 items-center lg:w-auto lg:flex-none"
           onSubmit={handleSearchSubmit}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setIsResultsOpen(false);
+          }}
           role="search"
         >
           <label htmlFor="simple-search" className="sr-only">
@@ -137,6 +159,8 @@ export function Navegation() {
           className="shrink-0 text-white lg:hidden menu-toggle"
           onClick={toggleMenu}
           aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -202,18 +226,26 @@ export function Navegation() {
             aria-hidden="true"
           />
         ) : currentUser ? (
-          <div className="relative">
-            <div
+          <div
+            className="relative"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setIsUserMenuOpen(false);
+            }}
+          >
+            <button
+              type="button"
               className="flex items-center w-full lg:w-auto mt-4 lg:mt-0 cursor-pointer"
               onClick={toggleUserMenu}
+              aria-expanded={isUserMenuOpen}
+              aria-haspopup="menu"
             >
-              <p className="text-white">{nameUser}</p>
+              <p className="text-white truncate max-w-[10rem] lg:max-w-none">{nameUser}</p>
               <img
                 className="w-10 h-10 rounded-full ml-4"
                 src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(nameUser || "usuario")}`}
                 alt={`Avatar de ${nameUser}`}
               />
-            </div>
+            </button>
             {isUserMenuOpen && (
               <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
                 <Link
@@ -234,13 +266,14 @@ export function Navegation() {
             )}
           </div>
         ) : (
-          <Link to="/Login">
-            <button className="text-white">Iniciar sesión</button>
-          </Link>
+          <Link to="/Login" className="text-white">Iniciar sesión</Link>
         )}
       </div>
       <div
-        className={`fixed inset-y-0 left-0 bg-white shadow-lg transform ${isMenuOpen ? "translate-x-0" : "-translate-x-full"} transition-transform duration-300 ease-in-out w-2/3 max-w-xs overflow-y-auto z-50`}
+        id="mobile-menu"
+        aria-hidden={!isMenuOpen}
+        inert={!isMenuOpen ? "" : undefined}
+        className={`lg:hidden fixed inset-y-0 left-0 bg-white shadow-lg transform ${isMenuOpen ? "translate-x-0" : "-translate-x-full"} transition-transform duration-300 ease-in-out w-2/3 max-w-xs overflow-y-auto z-50`}
       >
         <div className="menu-content h-full flex flex-col p-4 space-y-4">
           <div className="flex items-center justify-between">
@@ -253,7 +286,7 @@ export function Navegation() {
                   src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(nameUser || "usuario")}`}
                   alt={`Avatar de ${nameUser}`}
                 />
-                <p className="text-gray-900 font-medium">{nameUser}</p>
+                <p className="text-gray-900 font-medium truncate">{nameUser}</p>
               </div>
             ) : (
               <p className="text-gray-900 font-medium">Fisic Web</p>
@@ -287,7 +320,7 @@ export function Navegation() {
               <>
                 <Link to="/Dashboard" className="text-gray-700 hover:bg-gray-200 p-2 rounded">Perfil</Link>
                 <button className="flex items-center gap-2 py-2 px-2" onClick={handleLogout}>
-                  LogOut <PowerIcon className="h-5 w-5" />
+                  LogOut <PowerIcon className="h-5 w-5" aria-hidden="true" />
                 </button>
               </>
             ) : (

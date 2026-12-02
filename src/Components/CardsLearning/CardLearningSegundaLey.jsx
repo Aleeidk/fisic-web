@@ -4,7 +4,7 @@ export function CardLearningSegundaLey() {
   return (
     <Card className="mb-12 overflow-hidden relative bg-white shadow-lg rounded-lg p-6">
       <CardBody>
-        <Typography variant="h5" color="blue-gray" className="mb-2">
+        <Typography variant="h3" color="blue-gray" className="mb-2">
           Segunda Ley de la Termodinámica
         </Typography>
         <Typography color="gray" className="mb-4 text-justify">
@@ -16,7 +16,7 @@ export function CardLearningSegundaLey() {
         <Typography color="gray" className="mb-4 text-justify">
           La Segunda Ley de la Termodinámica es crucial para entender el comportamiento de los sistemas termodinámicos, la dirección de las reacciones químicas y la eficiencia de los motores térmicos.
         </Typography>
-        <Typography variant="h5" color="blue-gray" className="mb-2">
+        <Typography variant="h3" color="blue-gray" className="mb-2">
           Ejemplo de la Segunda Ley de la Termodinámica
         </Typography>
         <Typography color="gray" className="mb-4 text-justify">

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { container } from "../../composition/container.js";
 
 export function useComments() {
@@ -6,17 +6,29 @@ export function useComments() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const requestRef = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const refresh = useCallback(async () => {
+    const requestId = ++requestRef.current;
     setLoading(true);
     try {
       const data = await container.getComments.execute();
-      setComments(data);
-      setError(null);
+      if (mountedRef.current && requestId === requestRef.current) {
+        setComments(data);
+        setError(null);
+      }
     } catch (err) {
-      setError(err);
+      if (mountedRef.current && requestId === requestRef.current) setError(err);
     } finally {
-      setLoading(false);
+      if (mountedRef.current && requestId === requestRef.current) setLoading(false);
     }
   }, []);
 

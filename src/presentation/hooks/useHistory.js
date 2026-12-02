@@ -1,17 +1,27 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { container } from "../../composition/container.js";
 
 export function useHistory(calculatorId) {
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(true);
+  const requestRef = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const refresh = useCallback(async () => {
+    const requestId = ++requestRef.current;
     setLoading(true);
     try {
       const data = await container.getCalculationHistory.execute(calculatorId);
-      setHistory(data);
+      if (mountedRef.current && requestId === requestRef.current) setHistory(data);
     } finally {
-      setLoading(false);
+      if (mountedRef.current && requestId === requestRef.current) setLoading(false);
     }
   }, [calculatorId]);
 

@@ -35,13 +35,20 @@ export function usePreTest() {
 
   const hasCompletedPreTest = (topic) => {
     const key = `fisic-web:pretest-${topic}`;
-    const completed = JSON.parse(localStorage.getItem(key) || "false");
-    return completed === true;
+    try {
+      return JSON.parse(localStorage.getItem(key) || "false") === true;
+    } catch (_error) {
+      return false;
+    }
   };
 
   const markPreTestCompleted = (topic) => {
     const key = `fisic-web:pretest-${topic}`;
-    localStorage.setItem(key, JSON.stringify(true));
+    try {
+      localStorage.setItem(key, JSON.stringify(true));
+    } catch (_error) {
+      return;
+    }
   };
 
   const topic = topicFromPath();

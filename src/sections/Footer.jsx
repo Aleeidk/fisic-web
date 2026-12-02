@@ -23,7 +23,7 @@ export function Footer() {
       avatarUrl:
         currentUser?.photoURL ||
         `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(authorName || "usuario")}`,
-      text: comentario,
+      text: comentario.trim(),
     });
 
     if (result.ok) {
@@ -78,10 +78,8 @@ export function Footer() {
                 <span className="text-sm">Instagram</span>
               </Typography>
             </div>
-            <div className="w-full max-w-md rounded-xl bg-slate-500 p-4">
-              <strong className="text-lg">
-                <p>Comentarios</p>
-              </strong>
+            <div className="w-full max-w-md rounded-xl bg-slate-800 p-4">
+              <strong className="text-lg block">Comentarios</strong>
               {currentUser ? (
                 <form onSubmit={handleSubmit} className="mt-2 flex flex-col gap-y-3">
                   <p>Déjanos un comentario para poder seguir mejorando</p>
@@ -95,7 +93,10 @@ export function Footer() {
                   />
                   <textarea
                     value={comentario}
-                    onChange={(e) => setComentario(e.target.value)}
+                    onChange={(e) => {
+                      setComentario(e.target.value);
+                      setStatus("");
+                    }}
                     placeholder="Tu comentario"
                     aria-label="Tu comentario"
                     rows="2"
@@ -110,7 +111,7 @@ export function Footer() {
                   >
                     {submitting ? "Enviando..." : "Enviar"}
                   </button>
-                  {status && <p className="text-sm">{status}</p>}
+                  {status && <p role="status" aria-live="polite" className="text-sm">{status}</p>}
                 </form>
               ) : (
                 <p className="mt-2">
@@ -122,9 +123,7 @@ export function Footer() {
             </div>
           </section>
           <div className="mt-8 border-t border-slate-600 pt-6 text-center">
-            <strong>
-              <p>Desarrollado por AKMDC &copy; 2026</p>
-            </strong>
+            <strong className="block">Desarrollado por AKMDC &copy; 2026</strong>
           </div>
         </div>
       </footer>

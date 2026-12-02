@@ -16,16 +16,16 @@ export function CardLearning2() {
           <Typography color="gray" className="font-normal text-justify mb-4">
             Luego, Galileo Galilei entendió que la caída de los cuerpos no podía ser un movimiento uniforme, y que desde una misma altura, dos cuerpos de distinto peso tardan lo mismo en caer. Este contexto fue lo que posibilitó que algunos años después, Isaac Newton estableciera las tres leyes fundamentales de la dinámica, que explicaban las pautas fundamentales del comportamiento de los cuerpos.
           </Typography>
-          <Typography variant="h1" color="blue-gray" className="mt-8">
+          <Typography variant="h4" color="blue-gray" className="mt-8">
             Las leyes de Newton
           </Typography>
-          <Typography variant="h2" color="blue-gray" className="mt-8">
+          <Typography variant="h5" color="blue-gray" className="mt-8">
             Primera ley de Newton
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
             Cuando un cuerpo está en reposo las fuerzas que se aplican sobre él tienen una resultante nula. El principio de inercia indica que cuando un cuerpo está en reposo, o describe un movimiento de las características de MRU, las fuerzas que se aplican sobre él tienen una resultante nula. Hay que tener mucho cuidado en este caso, ya que influyen, por ejemplo, la fuerza de rozamiento. Cuando las fuerzas se equilibren realmente podrá darse el MRU.
           </Typography>
-          <Typography variant="h2" color="blue-gray" className="mt-8">
+          <Typography variant="h5" color="blue-gray" className="mt-8">
             Segunda ley de Newton
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
@@ -34,7 +34,7 @@ export function CardLearning2() {
           <Typography color="gray" className="font-normal text-justify mb-4">
             De este modo se llega a esa fórmula, y se puede establecer la unidad internacional de fuerza, el Newton (N), definida como la fuerza que impulsa a una masa de un kilogramo con una aceleración de un metro por segundo al cuadrado.
           </Typography>
-          <Typography variant="h2" color="blue-gray" className="mt-8">
+          <Typography variant="h5" color="blue-gray" className="mt-8">
             Tercera ley de Newton
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
@@ -43,7 +43,7 @@ export function CardLearning2() {
           <Typography color="gray" className="font-normal text-justify mb-4">
             Estas leyes son las leyes fundamentales de la dinámica, que aplican fundamentalmente sobre el movimiento rectilíneo uniforme. Sin embargo, también existe una dinámica del movimiento circular, que sucede cuando se puede mantener la fuerza que se aplica sobre un cuerpo constantemente en módulo, perpendicular a la dirección del movimiento. Esto se produce, por ejemplo, en el caso de la fuerza de atracción constante del Sol sobre un planeta, lo que evita que este ejerza un movimiento rectilíneo en vez de la órbita.
           </Typography>
-          <Typography variant="h2" color="blue-gray" className="mt-8">
+          <Typography variant="h4" color="blue-gray" className="mt-8">
             Fuentes
           </Typography>
           <a

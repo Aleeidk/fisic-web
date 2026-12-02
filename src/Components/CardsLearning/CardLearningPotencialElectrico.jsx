@@ -37,7 +37,7 @@ export function CardLearningPotencialElectrico() {
             V = 10 J / 2 C = 5 V
           </Typography>
           <Typography color="gray" className="text-right">
-            Fuente: HyperPhysics. (n.d.). Electric Potential. Retrieved from http://hyperphysics.phy-astr.gsu.edu/hbase/electric/elevol.html
+            Fuente: HyperPhysics. (n.d.). Electric Potential. Retrieved from https://hyperphysics.phy-astr.gsu.edu/hbase/electric/elevol.html
           </Typography>
         </Card>
 

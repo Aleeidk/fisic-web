@@ -4,6 +4,11 @@ import { useAuth } from "../../Context/AuthContext.jsx";
 import { container } from "../../composition/container.js";
 
 export default function Register() {
+  const fieldLabels = {
+    email: 'Correo',
+    password: 'Contraseña',
+    confirmPassword: 'Confirmar Contraseña',
+  };
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -110,7 +115,7 @@ export default function Register() {
           {['email', 'password', 'confirmPassword'].map((field) => (
             <div key={field} className="mb-4">
               <label htmlFor={field} className="block text-gray-700 text-sm font-bold mb-2 capitalize">
-                {field === 'confirmPassword' ? 'Confirmar Contraseña' : field.charAt(0).toUpperCase() + field.slice(1)}
+                {fieldLabels[field]}
               </label>
               <input
                 type={field === 'email' ? 'email' : 'password'}
@@ -118,15 +123,15 @@ export default function Register() {
                 id={field}
                 value={formData[field]}
                 onChange={handleChange}
-                className={`shadow appearance-none border ${errors[field] ? 'border-red-500' : 'border-gray-300'} rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline`}
-                placeholder={`Ingrese su ${field === 'confirmPassword' ? 'Confirmar Contraseña' : field}`}
+                className={`shadow appearance-none border ${errors[field] ? 'border-red-500' : 'border-gray-300'} rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500`}
+                placeholder={`Ingrese su ${field === 'confirmPassword' ? 'contraseña' : fieldLabels[field].toLowerCase()}`}
               />
               {errors[field] && <p className="text-red-500 text-sm mt-1">{errors[field]}</p>}
             </div>
           ))}
           <div className="flex items-center justify-center">
             <button
-              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
               type="submit"
               disabled={loading}
             >

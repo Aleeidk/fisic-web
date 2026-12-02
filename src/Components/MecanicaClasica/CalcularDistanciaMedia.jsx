@@ -3,7 +3,11 @@ import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   velocidadMedia: {
-    formula: (d, t) => d / t,
+    formula: {
+      velocidad: (d, t) => d / t,
+      distancia: (v, t) => v * t,
+      tiempo: (d, v) => d / v,
+    },
     variables: {
       velocidad: ["distancia", "tiempo"],
       distancia: ["velocidad", "tiempo"],
@@ -54,8 +58,10 @@ export function CalcularDistanciaMedia() {
       setResultado("Por favor, ingrese todos los valores necesarios.");
       return;
     }
-    const result = formula(...valores);
-    const resultUnit = `${unitsState["distancia"]}/${unitsState["tiempo"]}`;
+    const result = formula[selectedVariable](...valores);
+    const resultUnit = selectedVariable === "velocidad"
+      ? `${unitsState["distancia"]}/${unitsState["tiempo"]}`
+      : unitsState[selectedVariable];
     const resultadoFinal = `${result.toFixed(2)} ${resultUnit}`;
     setResultado(resultadoFinal);
     agregarHistorial(`Cálculo de ${selectedVariable}: ${resultadoFinal}`);
@@ -68,8 +74,9 @@ export function CalcularDistanciaMedia() {
       <div className="w-full min-w-0 md:w-1/2 p-4">
         <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center break-words">Calculadora de Distancia Media</h2>
         <div className="mb-4">
-          <label className="block mb-2">Seleccione la variable a calcular:</label>
+          <label htmlFor="variableCalculada" className="block mb-2">Seleccione la variable a calcular:</label>
           <select
+            id="variableCalculada"
             onChange={(e) => setSelectedVariable(e.target.value)}
             value={selectedVariable}
             className="w-full mb-4 p-2 border rounded"
@@ -100,6 +107,7 @@ export function CalcularDistanciaMedia() {
               </div>
               <div className="w-full sm:w-24">
                 <select
+                  aria-label={`Unidad de ${variable}`}
                   onChange={(e) => handleUnitChange(e, variable)}
                   value={unitsState[variable]}
                   className="w-full p-2 border rounded"
@@ -121,7 +129,7 @@ export function CalcularDistanciaMedia() {
           Calcular
         </button>
         {resultado !== null && (
-          <div className="mt-4 p-4 bg-red-200 rounded text-center">
+          <div className="mt-4 p-4 bg-green-200 rounded text-center" role="status" aria-live="polite">
             <h3 className="font-bold">Resultado:</h3>
             <p>{resultado}</p>
           </div>

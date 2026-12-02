@@ -4,7 +4,11 @@ import { useOutletContext } from "react-router-dom";
 
 const formulas = {
   distancia: {
-    formula: (v, t) => v * t,
+    formula: {
+      distancia: (v, t) => v * t,
+      velocidad: (d, t) => d / t,
+      tiempo: (d, v) => d / v,
+    },
     variables: {
       distancia: ["velocidad", "tiempo"],
       velocidad: ["distancia", "tiempo"],
@@ -51,8 +55,12 @@ export function CalcularDistancia() {
   const calcular = () => {
     const { formula, variables: vars } = formulas.distancia;
     const valores = vars[selectedVariable].map((varName) => variables[varName]);
-    const result = formula(...valores);
-    const resultUnit = unitsState["distancia"];
+    if (valores.some(isNaN)) {
+      setResultado("Por favor, ingrese todos los valores necesarios.");
+      return;
+    }
+    const result = formula[selectedVariable](...valores);
+    const resultUnit = unitsState[selectedVariable];
     const resultadoFinal = `${result.toFixed(2)} ${resultUnit}`;
     setResultado(resultadoFinal);
     agregarHistorial(`Cálculo de ${selectedVariable}: ${resultadoFinal}`);
@@ -65,8 +73,9 @@ export function CalcularDistancia() {
       <div className="w-full min-w-0 md:w-1/2 p-4">
         <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center break-words">Calculadora de Distancia</h2>
         <div className="mb-4">
-          <label className="block mb-2">Seleccione la variable a calcular:</label>
+          <label htmlFor="variableCalculada" className="block mb-2">Seleccione la variable a calcular:</label>
           <select
+            id="variableCalculada"
             onChange={(e) => setSelectedVariable(e.target.value)}
             value={selectedVariable}
             className="w-full mb-4 p-2 border rounded"
@@ -97,6 +106,7 @@ export function CalcularDistancia() {
               </div>
               <div className="w-full sm:w-24">
                 <select
+                  aria-label={`Unidad de ${variable}`}
                   onChange={(e) => handleUnitChange(e, variable)}
                   value={unitsState[variable]}
                   className="w-full p-2 border rounded"
@@ -118,7 +128,7 @@ export function CalcularDistancia() {
           Calcular
         </button>
         {resultado !== null && (
-          <div className="mt-4 p-4 bg-red-200 rounded text-center">
+          <div className="mt-4 p-4 bg-green-200 rounded text-center" role="status" aria-live="polite">
             <h3 className="font-bold">Resultado:</h3>
             <p>{resultado}</p>
           </div>

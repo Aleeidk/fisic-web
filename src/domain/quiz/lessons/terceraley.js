@@ -2,7 +2,7 @@ export const terceraley = {
   lessonId: "terceraley",
   title: "Tercera Ley de la Termodinámica",
   topic: "Termodinámica",
-  path: "/TerceraLeyDeLaTermodinamatica",
+  path: "/TerceraLeyDeLaTermodinamica",
   duration: null,
   questionCount: 2,
   learningObjectives: [

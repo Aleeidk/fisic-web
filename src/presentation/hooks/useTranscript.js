@@ -34,10 +34,11 @@ export function useTranscript(lessonId) {
           closestIndex = i;
         }
       });
-      setTranscript((prev) => ({
-        ...prev,
-        currentSegmentIndex: closestIndex >= 0 ? closestIndex : prev.currentSegmentIndex,
-      }));
+      setTranscript((prev) =>
+        prev && prev.currentSegmentIndex !== closestIndex
+          ? { ...prev, currentSegmentIndex: closestIndex }
+          : prev
+      );
     }
   }, [transcript]);
 

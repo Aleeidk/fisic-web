@@ -40,7 +40,7 @@ export function PreTest() {
         Pre-test: {topicNames[topic] || topic}
       </Typography>
       <Typography color="gray" className="text-base mb-4">
-        Responde 3 preguntas sobre lo que vas a aprender en este tema. Puedes saltar y repetir.
+        Responde 3 preguntas sobre lo que vas a aprender en este tema. Puedes saltar.
       </Typography>
       {questions.map((question) => {
         const selectedOption = selected[question.id];

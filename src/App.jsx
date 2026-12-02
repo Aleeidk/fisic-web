@@ -78,7 +78,7 @@ function App() {
             <div className="flex flex-1 flex-col">
           <Suspense fallback={<PageSkeleton full />}>
             <Routes>
-              <Route path="/" element={<Navigate to="/Principal" />} />
+              <Route path="/" element={<Navigate to="/Principal" replace />} />
               <Route path="/Principal" element={<Home />} />
               <Route path="/Aprendizaje" element={<Learning />} />
               <Route path="/Login" element={

@@ -64,7 +64,7 @@ const Contact = () => {
               Nombre
             </label>
             <input
-              className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none"
+              className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               type="text"
               id="name"
               value={name}
@@ -78,7 +78,7 @@ const Contact = () => {
               Correo Electrónico
             </label>
             <input
-              className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none"
+              className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               type="email"
               id="email"
               value={email}
@@ -92,7 +92,7 @@ const Contact = () => {
               Mensaje
             </label>
             <textarea
-              className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none"
+              className="w-full px-3 py-2 text-gray-700 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               id="message"
               rows="5"
               value={message}
@@ -113,6 +113,8 @@ const Contact = () => {
         </form>
         {status.message && (
           <p
+            role="status"
+            aria-live="polite"
             className={`mt-4 text-center text-lg ${
               status.type === "error" ? "text-red-600" : "text-green-600"
             }`}

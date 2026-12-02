@@ -6,24 +6,6 @@ import { useBadges } from "../presentation/hooks/useBadges.js";
 import { lessonsById } from "../domain/quiz/lessons/index.js";
 import logo from "../assets/logo.png";
 
-const _topics = [
-  { title: "Cinemática", to: "/Cinematica" },
-  { title: "Dinámica", to: "/Dinamica" },
-  { title: "Trabajo y Energía", to: "/EnergiayTrabajo" },
-  { title: "Conceptos Fundamentales", to: "/ConceptoFundamentales" },
-  { title: "Carga Eléctrica", to: "/CargaElectrica" },
-  { title: "Ley de Coulomb", to: "/LeydeCoulomb" },
-  { title: "Ley de Ohm", to: "/LeyDeOhm" },
-  { title: "Potencial Eléctrico", to: "/PotencialElectrico" },
-];
-
-const _calculators = [
-  { title: "Calculadora Mecánica", to: "/CalculadoraMecanica" },
-  { title: "Calculadora Electromagnetismo", to: "/CalculadoraElectromagnetismo" },
-  { title: "Calculadora Termodinámica", to: "/CalculadoraTermodinamica" },
-  { title: "Calculadora Principal", to: "/CalculadoraPrincipal" },
-];
-
 export function Home() {
   const navigate = useNavigate();
   const { lastVisitedLessonId, completedLessonIds } = useProgress();
@@ -34,7 +16,7 @@ export function Home() {
     : { completed: 0, total: 13, percentage: 0 };
   const lastLesson = lastVisitedLessonId ? lessonsById[lastVisitedLessonId] : null;
 
-const badgesSections = Object.entries(badges).map(([topic, badge]) => (
+  const badgesSections = Object.entries(badges).map(([topic, badge]) => (
     <div key={topic} className="mb-6 p-4 rounded-lg bg-green-100 border border-green-400">
       <h3 className="font-semibold text-green-800 mb-2">
         ¡Insignia desbloqueada! {badge.name}

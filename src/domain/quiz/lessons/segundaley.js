@@ -2,7 +2,7 @@ export const segundaley = {
   lessonId: "segundaley",
   title: "Segunda Ley de la Termodinámica",
   topic: "Termodinámica",
-  path: "/SegundaLeyDeLaTermodinamatica",
+  path: "/SegundaLeyDeLaTermodinamica",
   duration: null,
   questionCount: 2,
   learningObjectives: [

@@ -7,6 +7,5 @@ body {
   background-color: rgb(240, 240, 240);
 }
 .nav-content{
-  display: flex;
   justify-content: space-between;
 }

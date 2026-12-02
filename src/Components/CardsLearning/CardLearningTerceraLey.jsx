@@ -4,7 +4,7 @@ export function CardLearningTerceraLey() {
   return (
     <Card className="mb-12 overflow-hidden relative bg-white shadow-lg rounded-lg p-6">
       <CardBody>
-        <Typography variant="h5" color="blue-gray" className="mb-2">
+        <Typography variant="h3" color="blue-gray" className="mb-2">
           Tercera Ley de la Termodinámica
         </Typography>
         <Typography color="gray" className="mb-4 text-justify">
@@ -16,7 +16,7 @@ export function CardLearningTerceraLey() {
         <Typography color="gray" className="mb-4 text-justify">
           La Tercera Ley de la Termodinámica es fundamental en la física de bajas temperaturas y tiene aplicaciones importantes en la criogenia y la termodinámica química.
         </Typography>
-        <Typography variant="h5" color="blue-gray" className="mb-2">
+        <Typography variant="h3" color="blue-gray" className="mb-2">
           Ejemplo de la Tercera Ley de la Termodinámica
         </Typography>
         <Typography color="gray" className="mb-4 text-justify">

@@ -12,7 +12,7 @@ export function NotFound() {
       <h1 className='font-bold bg-slate-800 text-white inline-block rounded-3xl px-6 py-4 text-[clamp(4rem,15vw,9rem)] leading-none'>
         404
       </h1>
-      <p className='max-w-full break-words font-bold text-xl sm:text-3xl animate-bounce text-gray-800 animate-pop'>
+      <p className='max-w-full break-words font-bold text-xl sm:text-3xl animate-pop text-gray-800'>
         Los errores son la prueba de que estás intentando.
       </p>
       <Link

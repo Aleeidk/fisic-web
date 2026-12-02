@@ -40,7 +40,7 @@ export function LessonVideo({ fileId, lessonId }) {
       const newTime = end + 10;
       playerRef.current?.seekTo(newTime);
     } else {
-      playerRef.current?.seekTo(0);
+      playerRef.current?.seekTo((playerRef.current?.getCurrentTime() || 0) + 10);
     }
   };
 
@@ -104,6 +104,7 @@ export function LessonVideo({ fileId, lessonId }) {
           onClick={handleSeekBackward}
           className="bg-gray-200 text-gray-700 px-2 py-1 rounded hover:bg-gray-300 transition"
           title="Retroceder 10 s"
+          aria-label="Retroceder 10 s"
         >
           -10s
         </button>
@@ -115,6 +116,7 @@ export function LessonVideo({ fileId, lessonId }) {
           }}
           className="bg-gray-200 text-gray-700 px-2 py-1 rounded hover:bg-gray-300 transition"
           title="Cambiar velocidad"
+          aria-label="Cambiar velocidad"
         >
           {playbackRates[rateIndex]}x
         </button>
@@ -123,6 +125,7 @@ export function LessonVideo({ fileId, lessonId }) {
           onClick={handleSeekForward}
           className="bg-gray-200 text-gray-700 px-2 py-1 rounded hover:bg-gray-300 transition"
           title="Avanzar 10 s"
+          aria-label="Avanzar 10 s"
         >
           +10s
         </button>
@@ -150,15 +153,21 @@ export function LessonVideo({ fileId, lessonId }) {
               Descargar
             </button>
           </div>
-          <div className="h-6 bg-gray-700 rounded overflow-hidden">
+          <div className="flex flex-col gap-1 max-h-24 overflow-y-auto">
             {transcript.segments.map((s, i) => (
-              <div
+              <button
                 key={i}
-                className={`h-1 bg-gray-600 rounded cursor-pointer transition-colors ${i === transcript.currentSegmentIndex ? "bg-blue-500" : ""} hover:bg-blue-400`}
+                type="button"
+                className={`w-full text-left rounded px-2 py-1 text-xs transition-colors ${
+                  i === transcript.currentSegmentIndex
+                    ? "bg-blue-500 text-white"
+                    : "bg-gray-700 text-white hover:bg-blue-400"
+                }`}
                 onClick={() => handleSegmentClick(s.start)}
+                title={s.text}
               >
                 {s.text.substring(0, 60)}{s.text.length > 60 ? "..." : ""}
-              </div>
+              </button>
             ))}
           </div>
         </div>

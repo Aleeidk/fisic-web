@@ -193,7 +193,7 @@ export function FinalExam() {
         ))}
         {passed ? (
           <div>
-            <Typography color="green-500" className="text-2xl font-bold mb-4">
+            <Typography className="text-green-500 text-2xl font-bold mb-4">
               ¡Aprobaste el examen final!
             </Typography>
             {certificate ? (
@@ -212,7 +212,7 @@ export function FinalExam() {
           </div>
         ) : (
           <div>
-            <Typography color="red-500" className="text-2xl font-bold mb-4">
+            <Typography className="text-red-500 text-2xl font-bold mb-4">
               No lograste el puntaje necesario
             </Typography>
             {attempt.canRetry ? (

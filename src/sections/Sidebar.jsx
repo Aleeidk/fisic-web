@@ -1,5 +1,3 @@
-  // src/Components/SidebarLeft.jsx
-
 import { useState } from "react";
 import { Typography, List, ListItem, ListItemPrefix, Accordion, AccordionHeader, AccordionBody } from "@material-tailwind/react";
 import { ChevronRightIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
@@ -14,7 +12,8 @@ const getLessonData = (lessonId) => {
   const lesson = lessonsById[lessonId];
   if (!lesson) return { duration: "–", questionCount: "–" };
   const dur = lesson.duration ? lesson.duration.toFixed(2) + " min" : "–";
-  return { duration: dur, questionCount: lesson.questionCount + " q" };
+  const q = lesson.questionCount != null ? `${lesson.questionCount} q` : "–";
+  return { duration: dur, questionCount: q };
 };
 
 export function Sidebar({ className, isOpen, toggleSidebar }) {
@@ -42,8 +41,8 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
     const handleOpen = (value) => {
       setOpen(open === value ? 0 : value);
     };
-    const handleLogout = async () => {
-      await authService.signOut();
+    const handleLogout = () => {
+      authService.signOut().catch(() => {});
       navigate('/Principal');
     };
     return (
@@ -118,9 +117,9 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
 
             <AccordionBody className={`py-1 ${open !== 1 ? "hidden" : ""}`}>
               <List className="p-0">
-<ListItem className="min-h-[2.5rem] items-start">
+                <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/Cinematica" className="line-clamp-2">Cinemática</Link>
@@ -131,7 +130,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
 
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/Dinamica" className="line-clamp-2">Dinámica</Link>
@@ -141,7 +140,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                 </ListItem>
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/EnergiayTrabajo" className="line-clamp-2">Trabajo y Energía</Link>
@@ -178,7 +177,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
               <List className="p-0">
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/ConceptoFundamentales" className="line-clamp-2">Conceptos Fundamentales</Link>
@@ -189,10 +188,10 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
 
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/PrimeraLeyDeLaTermodinamatica" className="line-clamp-2">
+                    <Link to="/PrimeraLeyDeLaTermodinamica" className="line-clamp-2">
                       Primera Ley de la Termodinámica
                     </Link>
                     {isLessonCompleted("primeraley") ? <span className="text-green-500 font-bold">✓</span> : null}
@@ -201,10 +200,10 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                 </ListItem>
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/SegundaLeyDeLaTermodinamatica" className="line-clamp-2">
+                    <Link to="/SegundaLeyDeLaTermodinamica" className="line-clamp-2">
                       Segunda Ley de la Termodinámica
                     </Link>
                     {isLessonCompleted("segundaley") ? <span className="text-green-500 font-bold">✓</span> : null}
@@ -213,10 +212,10 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                 </ListItem>
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={3} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/TerceraLeyDeLaTermodinamatica" className="line-clamp-2">Tercera Ley de la Termodinámica</Link>
+                    <Link to="/TerceraLeyDeLaTermodinamica" className="line-clamp-2">Tercera Ley de la Termodinámica</Link>
                     {isLessonCompleted("terceraley") ? <span className="text-green-500 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500">{getLessonData("terceraley").duration} {getLessonData("terceraley").questionCount}</span>
                   </div>
@@ -250,7 +249,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
               <List className="p-0">
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={4} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/CargaElectrica" className="line-clamp-2">Carga Eléctrica</Link>
@@ -261,7 +260,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
 
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={4} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/LeydeCoulomb" className="line-clamp-2">Ley de Coulomb</Link>
@@ -271,7 +270,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                 </ListItem>
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={4} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/PotencialElectrico" className="line-clamp-2">Potencial Eléctrico</Link>
@@ -281,7 +280,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                 </ListItem>
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={4} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/LeyDeOhm" className="line-clamp-2">Ley de Ohm</Link>
@@ -318,7 +317,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
               <List className="p-0">
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={4} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/AplicacionMed" className="line-clamp-2">Medicina</Link>
@@ -328,7 +327,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                 </ListItem>
                 <ListItem className="min-h-[2.5rem] items-start">
                   <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={4} className="h-3 w-5" />
+                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/AplicacionTec" className="line-clamp-2">Tecnología</Link>

@@ -27,11 +27,12 @@ export function LeydeCoulomb() {
   return (
     <div className="flex flex-col md:flex-row py-5 px-2 md:px-4">
       <Sidebar isOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
-      <div className={`flex flex-col justify-center h-max w-full ${sidebarOpen ? 'md:ml-64' : 'md:ml-16'} transition-margin duration-300 ease-in-out`}>
+      <div className={`flex flex-col justify-center h-max w-full ${sidebarOpen ? 'md:ml-64' : 'md:ml-16'} transition-[margin] duration-300 ease-in-out`}>
         <div className="mx-auto max-w-screen-xl w-full px-2 md:px-4">
           <div className="flex justify-between mt-4">
             <button
               aria-label="Abrir menú"
+              aria-expanded={sidebarOpen}
               onClick={toggleSidebar}
               className="md:hidden bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out"
             >
@@ -39,7 +40,7 @@ export function LeydeCoulomb() {
             </button>
           </div>
           <h1 className="mb-4 text-2xl sm:text-3xl font-bold text-slate-800">Ley de Coulomb</h1>
-          <LessonVideo fileId="1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s" />
+          <LessonVideo fileId="1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s" lessonId="leydecoulomb" />
           <PreTest />
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button

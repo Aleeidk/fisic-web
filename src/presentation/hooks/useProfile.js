@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { container } from "../../composition/container.js";
 import { useAuth } from "../../Context/AuthContext.jsx";
 
@@ -8,28 +8,40 @@ export function useProfile() {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
+  const requestRef = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const refresh = useCallback(async () => {
+    const requestId = ++requestRef.current;
     if (!currentUser) {
-      setProfile(null);
+      if (mountedRef.current && requestId === requestRef.current) setProfile(null);
       return;
     }
 
     setLoading(true);
     try {
       const data = await container.getUserProfile.execute(currentUser.uid);
-      setProfile(
-        data || {
-          uid: currentUser.uid,
-          email: currentUser.email || "",
-          displayName: currentUser.displayName || "",
-        }
-      );
-      setError(null);
+      if (mountedRef.current && requestId === requestRef.current) {
+        setProfile(
+          data || {
+            uid: currentUser.uid,
+            email: currentUser.email || "",
+            displayName: currentUser.displayName || "",
+          }
+        );
+        setError(null);
+      }
     } catch (err) {
-      setError(err);
+      if (mountedRef.current && requestId === requestRef.current) setError(err);
     } finally {
-      setLoading(false);
+      if (mountedRef.current && requestId === requestRef.current) setLoading(false);
     }
   }, [currentUser]);
 
