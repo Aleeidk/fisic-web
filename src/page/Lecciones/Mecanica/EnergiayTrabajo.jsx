@@ -4,6 +4,8 @@ import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearning3 } from "../../../Components/CardsLearning/CardLearning3";
 import { Sidebar } from "../../../sections/Sidebar";
 import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
+import { PreTest } from "../../../Components/PreTest/PreTest.jsx";
+import { NextLessonButton } from "../../../Components/NextLessonButton/NextLessonButton.jsx";
 
 
 export function EnergiayTrabajo() {
@@ -39,6 +41,7 @@ export function EnergiayTrabajo() {
           </div>
           <h1 className="mb-4 text-2xl sm:text-3xl font-bold text-slate-800">Trabajo y Energía</h1>
           <LessonVideo fileId="1qgot6KSOqjt4NEmXSnm1dL_QyOZjzau1" />
+          <PreTest />
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               onClick={handleLearnMoreClick}
@@ -59,6 +62,7 @@ export function EnergiayTrabajo() {
             </div>
           )}
           <Quiz lessonId="energiaytrabajo" title="Trabajo y Energía" />
+          <NextLessonButton lessonId="energiaytrabajo" />
         </div>
       </div>
     </div>

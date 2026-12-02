@@ -3,6 +3,14 @@ export const dinamica = {
   title: "Dinámica",
   topic: "Mecánica",
   path: "/Dinamica",
+  duration: 2.58,
+  questionCount: 3,
+  learningObjectives: [
+    "Explicar la relación entre fuerzas y movimiento de un cuerpo",
+    "Aplicar la Segunda Ley de Newton (F = ma) para calcular aceleraciones",
+    "Utilizar el principio de inercia para analizar cuerpos en reposo o movimiento uniforme",
+  ],
+  skillTags: ["fuerza", "aceleración", "inercia", "segunda-ley-newton"],
   quiz: {
     id: "quiz-dinamica",
     lessonId: "dinamica",

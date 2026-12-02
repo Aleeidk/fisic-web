@@ -3,6 +3,14 @@ export const primeraley = {
   title: "Primera Ley de la Termodinámica",
   topic: "Termodinámica",
   path: "/PrimeraLeyDeLaTermodinamatica",
+  duration: null,
+  questionCount: 2,
+  learningObjectives: [
+    "Aplicar la conservación de energía: ΔU = Q - W",
+    "Relacionar el cambio de energía interna con calor y trabajo",
+    "Comprender que la energía no se crea ni destruye, solo se transforma",
+  ],
+  skillTags: ["conservación", "energía-interna", "calor", "trabajo"],
   quiz: {
     id: "quiz-primeraley",
     lessonId: "primeraley",

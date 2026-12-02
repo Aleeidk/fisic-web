@@ -4,6 +4,8 @@ import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearning1 } from "../../../Components/CardsLearning/CardLearning1";
 import { Sidebar } from "../../../sections/Sidebar";
 import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
+import { PreTest } from "../../../Components/PreTest/PreTest.jsx";
+import { NextLessonButton } from "../../../Components/NextLessonButton/NextLessonButton.jsx";
 
 export function Cinematica() {
   const [showText, setShowText] = useState(false);
@@ -38,6 +40,7 @@ export function Cinematica() {
           </div>
           <h1 className="mb-4 text-2xl sm:text-3xl font-bold text-slate-800">Cinemática</h1>
           <LessonVideo fileId="1b15cqwQ9uLnXEvHPaNhzDeH4ny2ew-6c" />
+          <PreTest />
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               onClick={handleLearnMoreClick}
@@ -58,6 +61,7 @@ export function Cinematica() {
             </div>
           )}
           <Quiz lessonId="cinematica" title="Cinemática" />
+          <NextLessonButton lessonId="cinematica" />
         </div>
       </div>
     </div>

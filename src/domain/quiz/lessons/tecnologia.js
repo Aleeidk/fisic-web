@@ -3,6 +3,14 @@ export const tecnologia = {
   title: "Tecnología",
   topic: "Aplicaciones",
   path: "/AplicacionTec",
+  duration: null,
+  questionCount: 2,
+  learningObjectives: [
+    "Explicar cómo la fibra óptica usa principios de óptica para transmisión de datos",
+    "Describir el papel de los semiconductores en la electrónica moderna",
+    "Aplicar principios de física de materiales en dispositivos de almacenamiento",
+  ],
+  skillTags: ["fibra-optica", "semiconductores", "almacenamiento-datos", "tecnología-información"],
   quiz: {
     id: "quiz-tecnologia",
     lessonId: "tecnologia",

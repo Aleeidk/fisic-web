@@ -5,6 +5,16 @@ import { GetUserProgress } from "../../application/lesson/GetUserProgress.js";
 import { MarkLessonComplete } from "../../application/lesson/MarkLessonComplete.js";
 import { RecordLessonVisit } from "../../application/lesson/RecordLessonVisit.js";
 
+// Listas vacías estables: si cada render devolviera un [] nuevo, los
+// efectos que dependen de completedLessonIds se re-dispararían sin fin
+// ("Maximum update depth exceeded").
+const EMPTY_COMPLETED_IDS = [];
+const EMPTY_PROGRESS_DATA = {
+  progress: [],
+  completedLessonIds: EMPTY_COMPLETED_IDS,
+  lastVisitedLessonId: null,
+};
+
 export function useProgress() {
   const { currentUser } = useAuth();
   const [progress, setProgress] = useState(null);
@@ -31,7 +41,7 @@ export function useProgress() {
       const data = await getUserProgress.execute();
       setProgress(data);
     } catch (_error) {
-      setProgress({ progress: [], completedLessonIds: [], lastVisitedLessonId: null });
+      setProgress(EMPTY_PROGRESS_DATA);
     }
   }, [getUserProgress]);
 
@@ -57,7 +67,7 @@ export function useProgress() {
 
   return {
     progress,
-    completedLessonIds: progress ? progress.completedLessonIds : [],
+    completedLessonIds: progress ? progress.completedLessonIds : EMPTY_COMPLETED_IDS,
     lastVisitedLessonId: progress ? progress.lastVisitedLessonId : null,
     markComplete,
     recordVisit,

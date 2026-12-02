@@ -4,6 +4,8 @@ import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearningTerceraLey } from "../../../Components/CardsLearning/CardLearningTerceraLey";
 import { Sidebar } from "../../../sections/Sidebar";
 import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
+import { PreTest } from "../../../Components/PreTest/PreTest.jsx";
+import { NextLessonButton } from "../../../Components/NextLessonButton/NextLessonButton.jsx";
 
 export function TerceraLeyDeLaTermodinamica() {
   const [showText, setShowText] = useState(false);
@@ -38,6 +40,7 @@ export function TerceraLeyDeLaTermodinamica() {
           </div>
           <h1 className="mb-4 text-2xl sm:text-3xl font-bold text-slate-800">Tercera Ley de la Termodinámica</h1>
           <LessonVideo fileId="1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s" />
+          <PreTest />
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               onClick={handleLearnMoreClick}
@@ -58,6 +61,7 @@ export function TerceraLeyDeLaTermodinamica() {
             </div>
           )}
           <Quiz lessonId="terceraley" title="Tercera Ley de la Termodinámica" />
+          <NextLessonButton lessonId="terceraley" />
         </div>
       </div>
     </div>

@@ -1,4 +1,6 @@
 
+/* eslint-env jest */
+
 import { render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from '../Context/AuthContext.jsx';
@@ -13,6 +15,12 @@ jest.mock('../composition/container', () => ({
     },
     localStorageLessonProgressRepository: {},
     firestoreLessonProgressRepository: {},
+    getLearningPath: {
+      execute: jest.fn(() => ({
+        totalLessons: 13,
+        getProgress: jest.fn(() => ({ completed: 0, total: 13, percentage: 0 })),
+      })),
+    },
   },
 }));
 

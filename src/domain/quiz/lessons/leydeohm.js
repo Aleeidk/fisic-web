@@ -3,6 +3,14 @@ export const leydeohm = {
   title: "Ley de Ohm",
   topic: "Electromagnetismo",
   path: "/LeyDeOhm",
+  duration: null,
+  questionCount: 2,
+  learningObjectives: [
+    "Aplicar la Ley de Ohm (V = I × R) para calcular voltaje, corriente o resistencia",
+    "Resolver problemas eléctricos utilizando la relación entre voltaje, corriente y resistencia",
+    "Identificar las unidades adecuadas: voltios, amperios y ohmios",
+  ],
+  skillTags: ["corriente", "resistencia", "voltaje", "circuito-eléctrico"],
   quiz: {
     id: "quiz-leydeohm",
     lessonId: "leydeohm",

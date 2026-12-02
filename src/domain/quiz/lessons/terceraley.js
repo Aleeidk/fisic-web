@@ -3,6 +3,14 @@ export const terceraley = {
   title: "Tercera Ley de la Termodinámica",
   topic: "Termodinámica",
   path: "/TerceraLeyDeLaTermodinamatica",
+  duration: null,
+  questionCount: 2,
+  learningObjectives: [
+    "Explicar que la entropía tiende a un valor mínimo constante a cero absoluto",
+    "Comprender que es imposible alcanzar el cero absoluto en un número finito de procesos",
+    "Aplicar la Tercera Ley en física de bajas temperaturas y criogenia",
+  ],
+  skillTags: ["cero-absoluto", "entropía-mínima", "criogenia", "imposibilidad"],
   quiz: {
     id: "quiz-terceraley",
     lessonId: "terceraley",

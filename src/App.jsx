@@ -7,6 +7,7 @@ import { AuthProvider } from "./Context/AuthContext.jsx";
 
 import PrivateRoute from './Components/PrivateRoute.jsx';
 import PublicRoute from './Components/PublicRoute.jsx';
+import CertificateDisplay from './Components/Certificate/CertificateDisplay.jsx';
 
 const lazyNamed = (loader, name) =>
   lazy(() => loader().then((module) => ({ default: module[name] })));
@@ -37,6 +38,8 @@ const CargaElectrica = lazyNamed(() => import("./page/Lecciones/Electromagnetism
 const LeydeCoulomb = lazyNamed(() => import("./page/Lecciones/Electromagnetismo/LeydeCoulomb.jsx"), "LeydeCoulomb");
 const LeyDeOhm = lazyNamed(() => import("./page/Lecciones/Electromagnetismo/LeyDeOhm.jsx"), "LeyDeOhm");
 const PotencialElectrico = lazyNamed(() => import("./page/Lecciones/Electromagnetismo/PotencialElectrico.jsx"), "PotencialElectrico");
+
+const ExamenFinal = lazy(() => import("./Components/FinalExam/FinalExam.jsx").then((module) => ({ default: module.default })));
 
 const Login = lazy(() => import("./Components/Usuario/Login.jsx"));
 const Register = lazy(() => import("./Components/Usuario/Register.jsx"));
@@ -133,11 +136,13 @@ function App() {
               <Route path="/TerceraLeyDeLaTermodinamica" element={<TerceraLeyDeLaTermodinamica />} />
               <Route path="/AplicacionMed" element={<Medicina />} />
               <Route path="/AplicacionTec" element={<Tecnologia />} />
+              <Route path="/examen-final" element={<ExamenFinal />} />
               <Route path="/CargaElectrica" element={<CargaElectrica />} />
               <Route path="/LeydeCoulomb" element={<LeydeCoulomb />} />
               <Route path="/LeyDeOhm" element={<LeyDeOhm />} />
               <Route path="/PotencialElectrico" element={<PotencialElectrico />} />
               <Route path="/Comentarios" element={<Feedback />} />
+              <Route path="/certificado/:code" element={<CertificateDisplay />} />
             </Routes>
           </Suspense>
             </div>

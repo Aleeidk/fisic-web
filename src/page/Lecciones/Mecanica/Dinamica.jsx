@@ -4,6 +4,8 @@ import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearning2 } from "../../../Components/CardsLearning/CardLearning2";
 import { Sidebar } from "../../../sections/Sidebar";
 import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
+import { PreTest } from "../../../Components/PreTest/PreTest.jsx";
+import { NextLessonButton } from "../../../Components/NextLessonButton/NextLessonButton.jsx";
 
 export function Dinamica() {
   const [showText, setShowText] = useState(false);
@@ -38,6 +40,7 @@ export function Dinamica() {
           </div>
           <h1 className="mb-4 text-2xl sm:text-3xl font-bold text-slate-800">Dinámica</h1>
           <LessonVideo fileId="17ugS3H7jHc6QNomQQbIuM54aSJIEFo9y" />
+          <PreTest />
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               onClick={handleLearnMoreClick}
@@ -58,6 +61,7 @@ export function Dinamica() {
             </div>
           )}
           <Quiz lessonId="dinamica" title="Dinámica" />
+          <NextLessonButton lessonId="dinamica" />
         </div>
       </div>
     </div>

@@ -3,6 +3,14 @@ export const leydecoulomb = {
   title: "Ley de Coulomb",
   topic: "Electromagnetismo",
   path: "/LeydeCoulomb",
+  duration: null,
+  questionCount: 2,
+  learningObjectives: [
+    "Calcular la fuerza eléctrica entre dos cargas utilizando la Ley de Coulomb",
+    "Comprender la relación inversa cuadrada entre fuerza y distancia",
+    "Aplicar el concepto de carga puntual en distribuciones de carga",
+  ],
+  skillTags: ["carga", "coulomb", "fuerza-eléctrica", "distancia-cuadrada"],
   quiz: {
     id: "quiz-leydecoulomb",
     lessonId: "leydecoulomb",

@@ -3,6 +3,14 @@ export const conceptosfundamentales = {
   title: "Conceptos Fundamentales",
   topic: "Termodinámica",
   path: "/ConceptoFundamentales",
+  duration: null,
+  questionCount: 2,
+  learningObjectives: [
+    "Identificar las tres cantidades fundamentales de la termodinámica: temperatura, energía y entropía",
+    "Explicar el principio de conservación de energía",
+    "Diferenciar entre los diferentes procesos termodinámicos",
+  ],
+  skillTags: ["termodinámica", "temperatura", "energía", "entropía"],
   quiz: {
     id: "quiz-conceptosfundamentales",
     lessonId: "conceptosfundamentales",

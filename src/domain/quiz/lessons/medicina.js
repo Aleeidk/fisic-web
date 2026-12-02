@@ -3,6 +3,14 @@ export const medicina = {
   title: "Medicina",
   topic: "Aplicaciones",
   path: "/AplicacionMed",
+  duration: null,
+  questionCount: 2,
+  learningObjectives: [
+    "Comprender cómo la resonancia magnética (IRM) usa campos magnéticos para imagen médica",
+    "Explicar la aplicación de la radioterapia en tratamiento de cáncer",
+    "Identificar usos de la ecografía en diagnóstico médico con ultrasonidos",
+  ],
+  skillTags: ["resonancia-magnética", "radioterapia", "ecografía", "imagen-medica"],
   quiz: {
     id: "quiz-medicina",
     lessonId: "medicina",

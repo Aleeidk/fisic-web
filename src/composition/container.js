@@ -7,6 +7,9 @@ import { driveVideoService } from "../infrastructure/videos/DriveVideoService.js
 import { InMemoryQuizRepository } from "../infrastructure/quiz/InMemoryQuizRepository.js";
 import { FirestoreLessonProgressRepository } from "../infrastructure/lesson/FirestoreLessonProgressRepository.js";
 import { LocalStorageLessonProgressRepository } from "../infrastructure/lesson/LocalStorageLessonProgressRepository.js";
+import { FirestoreExamRepository } from "../infrastructure/lesson/FirestoreExamRepository.js";
+import { LocalStorageExamRepository } from "../infrastructure/lesson/LocalStorageExamRepository.js";
+import { CertificateRepository } from "../infrastructure/certificates/CertificateRepository.js";
 
 import { GetComments } from "../application/comments/GetComments.js";
 import { SubmitComment } from "../application/comments/SubmitComment.js";
@@ -18,6 +21,9 @@ import { GetUserProfile } from "../application/profile/GetUserProfile.js";
 import { UpdateUserProfile } from "../application/profile/UpdateUserProfile.js";
 import { SearchContent } from "../application/catalog/SearchContent.js";
 import { GetQuizForLesson } from "../application/quiz/GetQuizForLesson.js";
+import { GetLearningPath } from "../application/learningPath/GetLearningPath.js";
+import { GenerateCertificate } from "../application/certificate/GenerateCertificate.js";
+import { VerifyCertificate } from "../application/certificate/VerifyCertificate.js";
 
 const commentRepository = new FirestoreCommentRepository();
 const userProfileRepository = new FirestoreUserProfileRepository();
@@ -28,6 +34,9 @@ const videoService = driveVideoService;
 const quizRepository = new InMemoryQuizRepository();
 const firestoreLessonProgressRepository = new FirestoreLessonProgressRepository();
 const localStorageLessonProgressRepository = new LocalStorageLessonProgressRepository();
+const localStorageExamRepository = new LocalStorageExamRepository();
+const firestoreExamRepository = new FirestoreExamRepository();
+const certificateRepository = new CertificateRepository();
 
 export const container = {
   // Adaptadores (solo se usan para inyectarlos en los casos de uso)
@@ -40,6 +49,9 @@ export const container = {
   quizRepository,
   firestoreLessonProgressRepository,
   localStorageLessonProgressRepository,
+  localStorageExamRepository,
+  firestoreExamRepository,
+  certificateRepository,
 
   // Casos de uso
   getComments: new GetComments({ commentRepository }),
@@ -53,6 +65,11 @@ export const container = {
   searchContent: new SearchContent(),
 
   getQuizForLesson: new GetQuizForLesson({ quizRepository }),
+  getLearningPath: new GetLearningPath(),
+
+  // Casos de uso de certificado
+  generateCertificate: new GenerateCertificate(),
+  verifyCertificate: new VerifyCertificate({ certificateRepository }),
 
   // Configuración derivada para la UI
   isContactConfigured: contactSender.isConfigured(),

@@ -1,0 +1,147 @@
+[
+  {
+    "start": 0.0,
+    "end": 5.98,
+    "text": "Hola a todos, bienvenidos a este video donde exploraremos los principios básicos de la"
+  },
+  {
+    "start": 5.98,
+    "end": 11.44,
+    "text": "cinemática, una rama fundamental de la física que estudia el movimiento de los objetos."
+  },
+  {
+    "start": 11.44,
+    "end": 15.4,
+    "text": "Las cinemáticas se centran en describir cómo se mueven los objetos sin preocuparse por"
+  },
+  {
+    "start": 15.4,
+    "end": 20.44,
+    "text": "las fuerzas que causan ese movimiento, analizamos aspectos como la velocidad, que es el cambio"
+  },
+  {
+    "start": 20.44,
+    "end": 26.16,
+    "text": "de posición por unidad de tiempo y la aceleración, que es el cambio de velocidad con el tiempo."
+  },
+  {
+    "start": 26.16,
+    "end": 31.04,
+    "text": "Las orígenes de la cinemática se remontan a la antigua astronomía, astrónomos y filósofos"
+  },
+  {
+    "start": 31.04,
+    "end": 35.88,
+    "text": "como Galileo Galilei estudiaron el movimiento de esferas en planos inclinados y en caída"
+  },
+  {
+    "start": 35.88,
+    "end": 39.56,
+    "text": "libre para entender el comportamiento de los astros."
+  },
+  {
+    "start": 39.56,
+    "end": 44.96,
+    "text": "Estos estudios junto a las contribuciones de científicos como Copernico, Bray y Kepler"
+  },
+  {
+    "start": 44.96,
+    "end": 48.84,
+    "text": "ayudaron a Isaac Newton a formular los tres leyes del movimiento."
+  },
+  {
+    "start": 48.84,
+    "end": 52.88,
+    "text": "Con el tiempo, esta disciplina evolucionó y se consolidó como una rama independiente"
+  },
+  {
+    "start": 52.88,
+    "end": 53.88,
+    "text": "de la física."
+  },
+  {
+    "start": 54.24,
+    "end": 57.6,
+    "text": "Ahora, hablamos de los elementos básicos de la cinemática."
+  },
+  {
+    "start": 57.6,
+    "end": 60.64,
+    "text": "Estos son el espacio, el tiempo y un móvil."
+  },
+  {
+    "start": 60.64,
+    "end": 63.08,
+    "text": "Un móvil puede hacer cualquier objeto un movimiento."
+  },
+  {
+    "start": 63.08,
+    "end": 66.36,
+    "text": "Los tipos de movimiento que estudia la cinemática clásica incluyen"
+  },
+  {
+    "start": 66.36,
+    "end": 71.72,
+    "text": "un movimiento rectilino uniforme, donde un cuerpo se desplaza a velocidad constante e inerrecta,"
+  },
+  {
+    "start": 71.72,
+    "end": 76.24,
+    "text": "movimiento rectilino uniformemente acelerado, donde la velocidad de un cuerpo varía linealmente"
+  },
+  {
+    "start": 76.24,
+    "end": 81.28,
+    "text": "con el tiempo, movimiento armónico o simple, un movimiento periódico de vaivén alrededor"
+  },
+  {
+    "start": 81.28,
+    "end": 83.08,
+    "text": "de un punto de equilibrio."
+  },
+  {
+    "start": 83.08,
+    "end": 86.8,
+    "text": "La fórmula básica que describe este movimiento es…"
+  },
+  {
+    "start": 87.8,
+    "end": 94.84,
+    "text": "Aquí es la distancia recordida, u es la velocidad inicial, a es la aceleración y t es el tiempo."
+  },
+  {
+    "start": 94.84,
+    "end": 99.76,
+    "text": "Si dejamos crear un objeto desde una altura sin velocidad inicial, la fórmula se simplifica"
+  },
+  {
+    "start": 99.76,
+    "end": 106.52,
+    "text": "a donde g es la aceleración de g a la gravedad a aproximadamente 9.8 m sobre segundos al"
+  },
+  {
+    "start": 106.52,
+    "end": 107.52,
+    "text": "cuadrado."
+  },
+  {
+    "start": 108.52,
+    "end": 112.96,
+    "text": "En la suma, la cinemática nos ayuda en tener y describir cómo se mueven los objetos proporcionando"
+  },
+  {
+    "start": 112.96,
+    "end": 117.76,
+    "text": "una base fundamental para muchas aplicaciones en física y en la vida cotidiana."
+  },
+  {
+    "start": 117.76,
+    "end": 122.44,
+    "text": "Gracias por acompañarnos en este breve recorrido por los principios básicos de la cinemática."
+  },
+  {
+    "start": 122.44,
+    "end": 123.24,
+    "text": "Hasta la próxima."
+  }
+]

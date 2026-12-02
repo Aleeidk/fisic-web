@@ -3,6 +3,14 @@ export const cargaelectrica = {
   title: "Carga Eléctrica",
   topic: "Electromagnetismo",
   path: "/CargaElectrica",
+  duration: null,
+  questionCount: 3,
+  learningObjectives: [
+    "Describir la naturaleza de la carga eléctrica y sus propiedades",
+    "Explicar el comportamiento de cargas de mismo y signo opuesto",
+    "Aplicar la Ley de Coulomb para calcular fuerzas entre cargas",
+  ],
+  skillTags: ["carga", "electrostática", "ley-de-coulomb", "fuerza-eléctrica"],
   quiz: {
     id: "quiz-cargaelectrica",
     lessonId: "cargaelectrica",

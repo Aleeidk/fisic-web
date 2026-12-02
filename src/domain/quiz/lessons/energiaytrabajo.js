@@ -3,6 +3,14 @@ export const energiaytrabajo = {
   title: "Trabajo y Energía",
   topic: "Mecánica",
   path: "/EnergiayTrabajo",
+  duration: 2.85,
+  questionCount: 3,
+  learningObjectives: [
+    "Diferenciar entre energía potencial y energía cinética",
+    "Calcular el trabajo realizado como el producto de fuerza por distancia",
+    "Aplicar la conservación de energía en transformaciones físicas",
+  ],
+  skillTags: ["energía", "trabajo", "potencial", "conservación"],
   quiz: {
     id: "quiz-energiaytrabajo",
     lessonId: "energiaytrabajo",

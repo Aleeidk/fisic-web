@@ -3,6 +3,14 @@ export const cinematica = {
   title: "Cinemática",
   topic: "Mecánica",
   path: "/Cinematica",
+  duration: 2.09,
+  questionCount: 3,
+  learningObjectives: [
+    "Describir el movimiento de los objetos en función del tiempo sin considerar las fuerzas",
+    "Distinguir entre los diferentes tipos de movimiento: uniformemente acelerado, uniforme y armónico simple",
+    "Identificar los elementos básicos de la cinemática: espacio, tiempo y un móvil",
+  ],
+  skillTags: ["movimiento", "velocidad", "aceleración", "trayectoria"],
   quiz: {
     id: "quiz-cinematica",
     lessonId: "cinematica",

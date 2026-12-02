@@ -4,6 +4,8 @@ import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearningLeyCoulomb } from "../../../Components/CardsLearning/CardLearningLeyCoulomb";
 import { Sidebar } from "../../../sections/Sidebar";
 import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
+import { PreTest } from "../../../Components/PreTest/PreTest.jsx";
+import { NextLessonButton } from "../../../Components/NextLessonButton/NextLessonButton.jsx";
 
 export function LeydeCoulomb() {
   const [showText, setShowText] = useState(false);
@@ -38,6 +40,7 @@ export function LeydeCoulomb() {
           </div>
           <h1 className="mb-4 text-2xl sm:text-3xl font-bold text-slate-800">Ley de Coulomb</h1>
           <LessonVideo fileId="1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s" />
+          <PreTest />
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               onClick={handleLearnMoreClick}
@@ -58,6 +61,7 @@ export function LeydeCoulomb() {
             </div>
           )}
           <Quiz lessonId="leydecoulomb" title="Ley de Coulomb" />
+          <NextLessonButton lessonId="leydecoulomb" />
         </div>
       </div>
     </div>

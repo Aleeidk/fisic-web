@@ -3,6 +3,14 @@ export const potencialelectrico = {
   title: "Potencial Eléctrico",
   topic: "Electromagnetismo",
   path: "/PotencialElectrico",
+  duration: null,
+  questionCount: 2,
+  learningObjectives: [
+    "Definir el potencial eléctrico como el trabajo por carga",
+    "Calcular el potencial eléctrico usando la fórmula V = W / Q",
+    "Relacionar el potencial eléctrico con la diferencia de voltaje",
+  ],
+  skillTags: ["potencial-eléctrico", "voltaje", "trabajo", "carga"],
   quiz: {
     id: "quiz-potencialelectrico",
     lessonId: "potencialelectrico",

@@ -3,6 +3,14 @@ export const segundaley = {
   title: "Segunda Ley de la Termodinámica",
   topic: "Termodinámica",
   path: "/SegundaLeyDeLaTermodinamatica",
+  duration: null,
+  questionCount: 2,
+  learningObjectives: [
+    "Explicar que la entropía de un sistema aislado tiende a aumentar con el tiempo",
+    "Comprender por qué no es posible convertir todo el calor en trabajo útil",
+    "Aplicar la Segunda Ley para determinar la eficiencia de motores térmicos",
+  ],
+  skillTags: ["entropía", "dirección-proceso", "eficiencia", "motor-térmico"],
   quiz: {
     id: "quiz-segundaley",
     lessonId: "segundaley",
