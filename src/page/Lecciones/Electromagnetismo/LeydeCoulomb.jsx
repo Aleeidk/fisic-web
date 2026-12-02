@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearningLeyCoulomb } from "../../../Components/CardsLearning/CardLearningLeyCoulomb";
 import { Sidebar } from "../../../sections/Sidebar";
+import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
 
 export function LeydeCoulomb() {
   const [showText, setShowText] = useState(false);
@@ -56,6 +57,7 @@ export function LeydeCoulomb() {
               <CardLearningLeyCoulomb />
             </div>
           )}
+          <Quiz lessonId="leydecoulomb" title="Ley de Coulomb" />
         </div>
       </div>
     </div>

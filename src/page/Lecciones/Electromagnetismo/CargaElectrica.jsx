@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearning8 } from "../../../Components/CardsLearning/CardLearning8";
 import { Sidebar } from "../../../sections/Sidebar";
+import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
 
 
 export function CargaElectrica() {
@@ -57,6 +58,7 @@ export function CargaElectrica() {
               <CardLearning8 />
             </div>
           )}
+          <Quiz lessonId="cargaelectrica" title="Carga Eléctrica" />
         </div>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearningLeyOhm } from "../../../Components/CardsLearning/CardLearningLeyOhm";
 import { Sidebar } from "../../../sections/Sidebar";
+import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
 
 export function LeyDeOhm() {
   const [showText, setShowText] = useState(false);
@@ -56,6 +57,7 @@ export function LeyDeOhm() {
               <CardLearningLeyOhm />
             </div>
           )}
+          <Quiz lessonId="leydeohm" title="Ley de Ohm" />
         </div>
       </div>
     </div>

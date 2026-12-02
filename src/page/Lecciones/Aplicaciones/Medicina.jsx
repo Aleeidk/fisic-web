@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardFisicaMedicina } from "../../../Components/CardsLearning/CardFisicaMedicina";
 import { Sidebar } from "../../../sections/Sidebar";
+import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
 
 export function Medicina() {
   const [showText, setShowText] = useState(false);
@@ -56,6 +57,7 @@ export function Medicina() {
               <CardFisicaMedicina />
             </div>
           )}
+          <Quiz lessonId="medicina" title="Medicina" />
         </div>
       </div>
     </div>

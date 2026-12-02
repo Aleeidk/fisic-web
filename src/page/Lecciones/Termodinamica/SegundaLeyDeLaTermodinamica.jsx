@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearningSegundaLey } from "../../../Components/CardsLearning/CardLearningSegundaLey";
 import { Sidebar } from "../../../sections/Sidebar";
+import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
 
 export function SegundaLeyDeLaTermodinamica() {
   const [showText, setShowText] = useState(false);
@@ -56,6 +57,7 @@ export function SegundaLeyDeLaTermodinamica() {
               <CardLearningSegundaLey />
             </div>
           )}
+          <Quiz lessonId="segundaley" title="Segunda Ley de la Termodinámica" />
         </div>
       </div>
     </div>

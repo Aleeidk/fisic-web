@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearning2 } from "../../../Components/CardsLearning/CardLearning2";
 import { Sidebar } from "../../../sections/Sidebar";
+import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
 
 export function Dinamica() {
   const [showText, setShowText] = useState(false);
@@ -56,6 +57,7 @@ export function Dinamica() {
               <CardLearning2 />
             </div>
           )}
+          <Quiz lessonId="dinamica" title="Dinámica" />
         </div>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearning4 } from "../../../Components/CardsLearning/CardLearning4";
 import { Sidebar } from "../../../sections/Sidebar";
+import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
 
 export function ConceptosFundamentales() {
   const [showText, setShowText] = useState(false);
@@ -56,6 +57,7 @@ export function ConceptosFundamentales() {
               <CardLearning4 />
             </div>
           )}
+          <Quiz lessonId="conceptosfundamentales" title="Conceptos Fundamentales" />
         </div>
       </div>
     </div>

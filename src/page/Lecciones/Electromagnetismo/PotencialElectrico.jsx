@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearningPotencialElectrico } from "../../../Components/CardsLearning/CardLearningPotencialElectrico";
 import { Sidebar } from "../../../sections/Sidebar";
+import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
 
 export function PotencialElectrico() {
   const [showText, setShowText] = useState(false);
@@ -56,6 +57,7 @@ export function PotencialElectrico() {
               <CardLearningPotencialElectrico />
             </div>
           )}
+          <Quiz lessonId="potencialelectrico" title="Potencial Eléctrico" />
         </div>
       </div>
     </div>

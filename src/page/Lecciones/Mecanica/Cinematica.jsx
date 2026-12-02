@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { LessonVideo } from "../../../Components/LessonVideo.jsx";
 import { CardLearning1 } from "../../../Components/CardsLearning/CardLearning1";
 import { Sidebar } from "../../../sections/Sidebar";
+import { Quiz } from "../../../Components/Quiz/Quiz.jsx";
 
 export function Cinematica() {
   const [showText, setShowText] = useState(false);
@@ -56,6 +57,7 @@ export function Cinematica() {
               <CardLearning1 />
             </div>
           )}
+          <Quiz lessonId="cinematica" title="Cinemática" />
         </div>
       </div>
     </div>

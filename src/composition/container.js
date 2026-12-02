@@ -4,6 +4,9 @@ import { LocalStorageHistoryRepository } from "../infrastructure/storage/LocalSt
 import { FormspreeContactSender } from "../infrastructure/contact/FormspreeContactSender.js";
 import { firebaseAuthService } from "../infrastructure/auth/FirebaseAuthService.js";
 import { driveVideoService } from "../infrastructure/videos/DriveVideoService.js";
+import { InMemoryQuizRepository } from "../infrastructure/quiz/InMemoryQuizRepository.js";
+import { FirestoreLessonProgressRepository } from "../infrastructure/lesson/FirestoreLessonProgressRepository.js";
+import { LocalStorageLessonProgressRepository } from "../infrastructure/lesson/LocalStorageLessonProgressRepository.js";
 
 import { GetComments } from "../application/comments/GetComments.js";
 import { SubmitComment } from "../application/comments/SubmitComment.js";
@@ -14,6 +17,7 @@ import { SubmitContactMessage } from "../application/contact/SubmitContactMessag
 import { GetUserProfile } from "../application/profile/GetUserProfile.js";
 import { UpdateUserProfile } from "../application/profile/UpdateUserProfile.js";
 import { SearchContent } from "../application/catalog/SearchContent.js";
+import { GetQuizForLesson } from "../application/quiz/GetQuizForLesson.js";
 
 const commentRepository = new FirestoreCommentRepository();
 const userProfileRepository = new FirestoreUserProfileRepository();
@@ -21,6 +25,9 @@ const historyRepository = new LocalStorageHistoryRepository();
 const contactSender = new FormspreeContactSender();
 const authService = firebaseAuthService;
 const videoService = driveVideoService;
+const quizRepository = new InMemoryQuizRepository();
+const firestoreLessonProgressRepository = new FirestoreLessonProgressRepository();
+const localStorageLessonProgressRepository = new LocalStorageLessonProgressRepository();
 
 export const container = {
   // Adaptadores (solo se usan para inyectarlos en los casos de uso)
@@ -30,6 +37,9 @@ export const container = {
   contactSender,
   authService,
   driveVideoService: videoService,
+  quizRepository,
+  firestoreLessonProgressRepository,
+  localStorageLessonProgressRepository,
 
   // Casos de uso
   getComments: new GetComments({ commentRepository }),
@@ -41,6 +51,8 @@ export const container = {
   getUserProfile: new GetUserProfile({ userProfileRepository }),
   updateUserProfile: new UpdateUserProfile({ userProfileRepository }),
   searchContent: new SearchContent(),
+
+  getQuizForLesson: new GetQuizForLesson({ quizRepository }),
 
   // Configuración derivada para la UI
   isContactConfigured: contactSender.isConfigured(),

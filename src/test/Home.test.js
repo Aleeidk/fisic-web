@@ -1,24 +1,38 @@
 
 import { render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
+import { AuthProvider } from '../Context/AuthContext.jsx';
 import { Home } from '../page/Home';
 
-test('renders Fisic Web title', () => {
+jest.mock('../composition/container', () => ({
+  container: {
+    authService: {
+      isConfigured: false,
+      subscribe: jest.fn(() => () => {}),
+      signOut: jest.fn(),
+    },
+    localStorageLessonProgressRepository: {},
+    firestoreLessonProgressRepository: {},
+  },
+}));
+
+const renderHome = () =>
   render(
-    <BrowserRouter>
-      <Home />
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <Home />
+      </BrowserRouter>
+    </AuthProvider>
   );
+
+test('renders Fisic Web title', () => {
+  renderHome();
   const titleElement = screen.getByText(/Fisic Web/i);
   expect(titleElement).toBeInTheDocument();
 });
 
 test('renders Aprende Física button', () => {
-  render(
-    <BrowserRouter>
-      <Home />
-    </BrowserRouter>
-  );
+  renderHome();
   const buttonElement = screen.getByText(/Aprende Física/i);
   expect(buttonElement).toBeInTheDocument();
 });

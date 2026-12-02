@@ -1,4 +1,7 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { Card, Typography } from "@material-tailwind/react";
+import { useProgress } from "../presentation/hooks/useProgress";
+import { lessonsById } from "../domain/quiz/lessons/index.js";
 import logo from "../assets/logo.png";
 
 const topics = [
@@ -20,6 +23,10 @@ const calculators = [
 ];
 
 export function Home() {
+  const navigate = useNavigate();
+  const { lastVisitedLessonId } = useProgress();
+  const lastLesson = lastVisitedLessonId ? lessonsById[lastVisitedLessonId] : null;
+
   return (
     <>
       <section className="w-full min-h-[calc(100vh-4.5rem)] flex flex-col justify-center items-center gap-y-10 px-4 py-16">
@@ -41,6 +48,28 @@ export function Home() {
           Aprende Física
         </Link>
       </section>
+
+      {lastLesson ? (
+        <section className="w-full max-w-6xl mx-auto px-4 pb-16">
+          <h2 className="mb-6 text-center text-2xl sm:text-3xl font-bold text-slate-800">
+            Continúa donde ibas
+          </h2>
+          <Card className="mx-auto max-w-2xl overflow-hidden relative bg-white shadow-lg rounded-lg p-6">
+            <Typography variant="h5" color="blue-gray" className="mb-2">
+              {lastLesson.title}
+            </Typography>
+            <Typography color="gray" className="font-normal text-justify mb-6">
+              Tema: {lastLesson.topic}
+            </Typography>
+            <button
+              onClick={() => navigate(lastLesson.path)}
+              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
+            >
+              Retomar lección
+            </button>
+          </Card>
+        </section>
+      ) : null}
 
       <section className="w-full max-w-6xl mx-auto px-4 pb-16">
         <h2 className="mb-6 text-center text-2xl sm:text-3xl font-bold text-slate-800">
