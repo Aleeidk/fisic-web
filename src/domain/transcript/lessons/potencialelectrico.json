@@ -1,1 +1,127 @@
-[]
+[
+  {
+    "start": 0.0,
+    "end": 8.95,
+    "text": "Hola a todos. Hoy estudiaremos el potencial eléctrico, una idea clave para entender cómo se mueve la energía en los circuitos."
+  },
+  {
+    "start": 8.95,
+    "end": 13.81,
+    "text": "Así como un objeto elevado tiene energía potencial gravitatoria, una"
+  },
+  {
+    "start": 13.81,
+    "end": 18.74,
+    "text": "carga dentro de un campo eléctrico tiene energía potencial eléctrica."
+  },
+  {
+    "start": 18.74,
+    "end": 22.83,
+    "text": "Lo encuentras en todas partes: una pila común entrega 1,5"
+  },
+  {
+    "start": 22.83,
+    "end": 27.41,
+    "text": "voltios y el tomacorriente de tu casa, alrededor de 120 voltios."
+  },
+  {
+    "start": 27.41,
+    "end": 33.38,
+    "text": "El potencial eléctrico se define como el trabajo por unidad de carga: V igual a W entre Q."
+  },
+  {
+    "start": 33.38,
+    "end": 40.27,
+    "text": "W es el trabajo necesario para mover una carga dentro del campo eléctrico, y Q es la carga que se mueve."
+  },
+  {
+    "start": 40.27,
+    "end": 46.25,
+    "text": "Su unidad es el voltio, símbolo V mayúscula, y un voltio equivale a un julio por culombio."
+  },
+  {
+    "start": 46.25,
+    "end": 52.18,
+    "text": "Veamos un ejemplo. Si se necesitan 10 julios de trabajo para mover 2 culombios de"
+  },
+  {
+    "start": 52.18,
+    "end": 56.96,
+    "text": "carga, el potencial es V igual a 10 entre 2, es decir, 5 voltios."
+  },
+  {
+    "start": 56.96,
+    "end": 64.7,
+    "text": "Fíjate en que el potencial no depende de cuánta carga muevas en total, sino del trabajo por cada culombio."
+  },
+  {
+    "start": 64.7,
+    "end": 68.74,
+    "text": "Para una carga puntual, el potencial a una distancia r es V"
+  },
+  {
+    "start": 68.74,
+    "end": 72.84,
+    "text": "igual a k por q entre r, donde k es la constante de Coulomb."
+  },
+  {
+    "start": 72.84,
+    "end": 78.21,
+    "text": "El potencial disminuye al alejarnos de la carga, y su signo depende de la carga"
+  },
+  {
+    "start": 78.21,
+    "end": 83.26,
+    "text": "que lo produce: positivo si la carga es positiva, negativo si es negativa."
+  },
+  {
+    "start": 83.26,
+    "end": 87.96,
+    "text": "Cuanto mayor es la carga, mayor es el potencial a la misma distancia."
+  },
+  {
+    "start": 87.96,
+    "end": 94.23,
+    "text": "Lo que realmente importa en la práctica es la diferencia de potencial, o voltaje, entre dos puntos."
+  },
+  {
+    "start": 94.23,
+    "end": 98.68,
+    "text": "Las cargas se mueven espontáneamente desde el punto de mayor potencial"
+  },
+  {
+    "start": 98.68,
+    "end": 103.06,
+    "text": "hacia el de menor potencial, como el agua que baja por una pendiente."
+  },
+  {
+    "start": 103.06,
+    "end": 109.52,
+    "text": "Una pila o batería mantiene esa diferencia de potencial para que la corriente circule por el circuito."
+  },
+  {
+    "start": 109.52,
+    "end": 115.85,
+    "text": "Por eso un voltímetro siempre se conecta entre dos puntos: mide la diferencia, no un valor absoluto."
+  },
+  {
+    "start": 115.85,
+    "end": 120.48,
+    "text": "En resumen: el potencial eléctrico es el trabajo por unidad de carga,"
+  },
+  {
+    "start": 120.48,
+    "end": 124.92,
+    "text": "se mide en voltios, y para una carga puntual vale k por q entre r."
+  },
+  {
+    "start": 124.92,
+    "end": 129.42,
+    "text": "La diferencia de potencial es lo que impulsa a las cargas a moverse"
+  },
+  {
+    "start": 129.42,
+    "end": 135.05,
+    "text": "y es la base del funcionamiento de todos los circuitos eléctricos. Hasta la próxima."
+  }
+]

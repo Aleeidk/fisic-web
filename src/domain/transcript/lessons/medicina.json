@@ -1,1 +1,147 @@
-[]
+[
+  {
+    "start": 0.0,
+    "end": 4.24,
+    "text": "La física no solo explica el universo: también salva vidas."
+  },
+  {
+    "start": 4.24,
+    "end": 9.74,
+    "text": "Cada vez que un médico mira dentro del cuerpo sin abrirlo, detrás hay física."
+  },
+  {
+    "start": 9.74,
+    "end": 16.8,
+    "text": "En esta lección veremos tres aplicaciones: la resonancia magnética, la radioterapia y la ecografía."
+  },
+  {
+    "start": 16.8,
+    "end": 20.91,
+    "text": "La resonancia magnética, o IRM, usa campos magnéticos y ondas"
+  },
+  {
+    "start": 20.91,
+    "end": 25.23,
+    "text": "de radio para crear imágenes detalladas del interior del cuerpo."
+  },
+  {
+    "start": 25.23,
+    "end": 30.27,
+    "text": "Los núcleos de hidrógeno del cuerpo se alinean con el campo magnético y, al"
+  },
+  {
+    "start": 30.27,
+    "end": 35.32,
+    "text": "recibir ondas de radio, emiten una señal que el equipo convierte en imagen."
+  },
+  {
+    "start": 35.32,
+    "end": 40.03,
+    "text": "No usa radiación ionizante, por eso es segura para repetir estudios, y"
+  },
+  {
+    "start": 40.03,
+    "end": 44.81,
+    "text": "distingue muy bien los tejidos blandos, como el cerebro o los músculos."
+  },
+  {
+    "start": 44.81,
+    "end": 48.32,
+    "text": "La radioterapia usa la física para tratar el cáncer."
+  },
+  {
+    "start": 48.32,
+    "end": 54.74,
+    "text": "Un acelerador lineal genera rayos X de alta energía que se dirigen con precisión hacia el tumor."
+  },
+  {
+    "start": 54.74,
+    "end": 59.18,
+    "text": "Esos rayos dañan el ADN de las células cancerosas e impiden que se"
+  },
+  {
+    "start": 59.18,
+    "end": 64.01,
+    "text": "reproduzcan, mientras se protege al máximo el tejido sano que las rodea."
+  },
+  {
+    "start": 64.01,
+    "end": 70.37,
+    "text": "La dosis y el ángulo se calculan con cuidado para concentrar la energía justo donde hace falta."
+  },
+  {
+    "start": 70.37,
+    "end": 76.56,
+    "text": "La ecografía usa ultrasonidos, sonidos de frecuencia tan alta que el oído humano no los percibe."
+  },
+  {
+    "start": 76.56,
+    "end": 81.61,
+    "text": "Un transductor emite esas ondas hacia el cuerpo y recoge sus ecos: cada tejido"
+  },
+  {
+    "start": 81.61,
+    "end": 87.16,
+    "text": "refleja el sonido de forma distinta, y el equipo reconstruye la imagen en tiempo real."
+  },
+  {
+    "start": 87.16,
+    "end": 91.12,
+    "text": "Es la técnica habitual para seguir un embarazo, porque no usa"
+  },
+  {
+    "start": 91.12,
+    "end": 95.4,
+    "text": "radiación y permite ver el movimiento, como el latido del corazón."
+  },
+  {
+    "start": 95.4,
+    "end": 99.25,
+    "text": "Los rayos X fueron la primera imagen médica: son radiación"
+  },
+  {
+    "start": 99.25,
+    "end": 104.01,
+    "text": "electromagnética que atraviesa los tejidos blandos pero es absorbida por"
+  },
+  {
+    "start": 104.01,
+    "end": 108.71,
+    "text": "los huesos, por eso las fracturas se ven tan claras en una radiografía."
+  },
+  {
+    "start": 108.71,
+    "end": 116.02,
+    "text": "Hoy la tomografía combina muchos rayos X desde distintos ángulos para reconstruir imágenes en tres dimensiones."
+  },
+  {
+    "start": 116.02,
+    "end": 120.27,
+    "text": "Cada técnica tiene su lugar: rayos X para huesos, ecografía para"
+  },
+  {
+    "start": 120.27,
+    "end": 124.7,
+    "text": "tejidos en movimiento e IRM para el detalle de los tejidos blandos."
+  },
+  {
+    "start": 124.7,
+    "end": 129.47,
+    "text": "En resumen: la resonancia magnética usa campos magnéticos y ondas de"
+  },
+  {
+    "start": 129.47,
+    "end": 134.58,
+    "text": "radio; la radioterapia dirige rayos X de alta energía contra los tumores;"
+  },
+  {
+    "start": 134.58,
+    "end": 139.28,
+    "text": "y la ecografía construye imágenes con los ecos de los ultrasonidos."
+  },
+  {
+    "start": 139.28,
+    "end": 145.15,
+    "text": "La misma física que estudiamos en clase está hoy en cada hospital. Hasta la próxima."
+  }
+]

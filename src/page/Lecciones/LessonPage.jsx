@@ -27,67 +27,67 @@ import { lessonsById } from "../../domain/quiz/lessons/index.js";
 // calculadora de su tema.
 const LESSON_CONFIG = {
   cinematica: {
-    fileId: "1b15cqwQ9uLnXEvHPaNhzDeH4ny2ew-6c",
+    fileId: "1paX3W2A4SKHjgIlaRNF7AvaHsd577A_J",
     Card: CardLearning1,
     calculatorRoute: "/CalculadoraMecanica",
   },
   dinamica: {
-    fileId: "17ugS3H7jHc6QNomQQbIuM54aSJIEFo9y",
+    fileId: "1iO25Bd0GUKS-d5SQSPrD00EEbkkSj9Re",
     Card: CardLearning2,
     calculatorRoute: "/CalculadoraMecanica",
   },
   energiaytrabajo: {
-    fileId: "1qgot6KSOqjt4NEmXSnm1dL_QyOZjzau1",
+    fileId: "1vdfPJ-dd7HpFKaddOnDH2C2QCxK3ImnG",
     Card: CardLearning3,
     calculatorRoute: "/CalculadoraMecanica",
   },
   cargaelectrica: {
-    fileId: "1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s",
+    fileId: "1W3IYXa14j52Ftyg-FDeb1WswdFfhjhgw",
     Card: CardLearning8,
     calculatorRoute: "/CalculadoraElectromagnetismo",
   },
   leydecoulomb: {
-    fileId: "1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s",
+    fileId: "1qy_ufKq6L8xJQL6vMGPKs7cRW6GK6DUQ",
     Card: CardLearningLeyCoulomb,
     calculatorRoute: "/CalculadoraElectromagnetismo",
   },
   potencialelectrico: {
-    fileId: "1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s",
+    fileId: "1yoti4Bn8cb0mUQCG1euQgzdXrMx1mB7P",
     Card: CardLearningPotencialElectrico,
     calculatorRoute: "/CalculadoraElectromagnetismo",
   },
   leydeohm: {
-    fileId: "1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s",
+    fileId: "1C1-7XiFfNWSHROu6NZzY940lj3M9gAr-",
     Card: CardLearningLeyOhm,
     calculatorRoute: "/CalculadoraElectromagnetismo",
   },
   conceptosfundamentales: {
-    fileId: "1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s",
+    fileId: "13vISXidUi787BmpyG4-S88BK4LqACEnY",
     Card: CardLearning4,
     calculatorRoute: "/CalculadoraTermodinamica",
   },
   primeraley: {
-    fileId: "1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s",
+    fileId: "1Vk_d5EKwei3OEI65Lq6bPQ54dfLZvFYh",
     Card: CardLearningPrimeraLey,
     calculatorRoute: "/CalculadoraTermodinamica",
   },
   segundaley: {
-    fileId: "1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s",
+    fileId: "1k7puOJFLooGYejcdcI-JbuCdV-cgELld",
     Card: CardLearningSegundaLey,
     calculatorRoute: "/CalculadoraTermodinamica",
   },
   terceraley: {
-    fileId: "1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s",
+    fileId: "1__TxRDtEWvR3ohhNKZ03rkuEEjThyRQd",
     Card: CardLearningTerceraLey,
     calculatorRoute: "/CalculadoraTermodinamica",
   },
   medicina: {
-    fileId: "1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s",
+    fileId: "1cQpFZHiDxMzbZCwqyNXKDKr_wXohHSsv",
     Card: CardFisicaMedicina,
     calculatorRoute: "/",
   },
   tecnologia: {
-    fileId: "1ZYqyMeUb4rnTGKHepRYbkWzKLl0Lcg2s",
+    fileId: "1tSyHhRt5vqtklWbtxeOPHEFHA6jAm93Z",
     Card: CardFisicaTecnologia,
     calculatorRoute: "/",
   },
@@ -136,8 +136,8 @@ export function LessonPage({ lessonId }) {
             </button>
           </div>
           <h1 className="mb-4 text-2xl sm:text-3xl font-bold text-slate-800">{title}</h1>
-          <LessonVideo fileId={config.fileId} lessonId={lessonId} />
           <PreTest />
+          <LessonVideo fileId={config.fileId} lessonId={lessonId} />
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               onClick={handleLearnMoreClick}

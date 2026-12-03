@@ -1,1 +1,127 @@
-[]
+[
+  {
+    "start": 0.0,
+    "end": 7.2,
+    "text": "Bienvenidos a la termodinámica, la rama de la física que estudia el calor, la temperatura y la energía."
+  },
+  {
+    "start": 7.2,
+    "end": 14.54,
+    "text": "Sus leyes describen cómo se transforma la energía en los sistemas, desde un motor hasta una taza de café."
+  },
+  {
+    "start": 14.54,
+    "end": 22.44,
+    "text": "Tres cantidades son fundamentales: la temperatura, la energía y la entropía. Con ellas entenderemos todo el tema."
+  },
+  {
+    "start": 22.44,
+    "end": 28.39,
+    "text": "Primero, la temperatura. La temperatura mide qué tan caliente o frío está un cuerpo,"
+  },
+  {
+    "start": 28.39,
+    "end": 32.45,
+    "text": "es decir, la energía cinética promedio de sus partículas."
+  },
+  {
+    "start": 32.45,
+    "end": 39.87,
+    "text": "No es lo mismo que el calor: el calor es energía en tránsito, que fluye de un cuerpo caliente a uno frío."
+  },
+  {
+    "start": 39.87,
+    "end": 45.05,
+    "text": "La temperatura se mide en grados Celsius o en kelvin, la escala absoluta."
+  },
+  {
+    "start": 45.05,
+    "end": 54.04,
+    "text": "Segundo, la energía. Todo sistema guarda energía interna: la suma de la energía cinética y potencial de todas sus partículas."
+  },
+  {
+    "start": 54.04,
+    "end": 59.53,
+    "text": "Cuando un sistema recibe calor o realiza trabajo, su energía interna cambia."
+  },
+  {
+    "start": 59.53,
+    "end": 66.02,
+    "text": "Y aquí entra el principio clave: la energía no se crea ni se destruye, solo se transforma."
+  },
+  {
+    "start": 66.02,
+    "end": 70.58,
+    "text": "Es la Primera Ley, que veremos a fondo en la siguiente lección."
+  },
+  {
+    "start": 70.58,
+    "end": 74.45,
+    "text": "Tercero, la entropía, que mide el desorden de un sistema."
+  },
+  {
+    "start": 74.45,
+    "end": 78.79,
+    "text": "La Segunda Ley dice que en un sistema aislado la entropía tiende"
+  },
+  {
+    "start": 78.79,
+    "end": 82.86,
+    "text": "a aumentar: el orden se pierde solo, nunca se recupera solo."
+  },
+  {
+    "start": 82.86,
+    "end": 88.13,
+    "text": "Por eso el calor fluye de lo caliente a lo frío y nunca al revés por sí mismo."
+  },
+  {
+    "start": 88.13,
+    "end": 95.47,
+    "text": "Los procesos termodinámicos se clasifican según lo que se mantiene constante: temperatura, presión o volumen."
+  },
+  {
+    "start": 95.47,
+    "end": 100.72,
+    "text": "Hay cuatro procesos básicos. En el isotérmico, la temperatura no cambia."
+  },
+  {
+    "start": 100.72,
+    "end": 105.25,
+    "text": "En el adiabático, no hay intercambio de calor con el exterior."
+  },
+  {
+    "start": 105.25,
+    "end": 109.49,
+    "text": "En el isobárico, la presión se mantiene constante, y en el"
+  },
+  {
+    "start": 109.49,
+    "end": 114.08,
+    "text": "isocórico, el volumen no cambia, así que no se realiza trabajo."
+  },
+  {
+    "start": 114.08,
+    "end": 120.7,
+    "text": "Reconocer cada proceso es el primer paso para resolver cualquier problema de termodinámica."
+  },
+  {
+    "start": 120.7,
+    "end": 127.21,
+    "text": "En resumen: las leyes de la termodinámica estudian la temperatura, la energía y la entropía."
+  },
+  {
+    "start": 127.21,
+    "end": 132.32,
+    "text": "La temperatura mide qué tan caliente está un cuerpo, el calor es energía"
+  },
+  {
+    "start": 132.32,
+    "end": 137.64,
+    "text": "en tránsito, la energía interna se conserva y la entropía mide el desorden."
+  },
+  {
+    "start": 137.64,
+    "end": 143.38,
+    "text": "Con estos conceptos claros, ya estás listo para las tres leyes. Hasta la próxima."
+  }
+]

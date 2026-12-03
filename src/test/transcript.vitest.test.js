@@ -4,22 +4,21 @@ import { lessonsTranscript } from "../infrastructure/lesson/lessonTranscripts.js
 import { GetTranscriptForLesson } from "../application/lesson/GetTranscriptForLesson.js";
 
 // Conteo real de segmentos por lección (los JSON de
-// src/domain/transcript/lessons/): solo 3 lecciones tienen transcripción;
-// las otras 10 están vacías hasta que se resuelvan sus videos (Drive).
+// src/domain/transcript/lessons/): las 13 lecciones tienen transcripción.
 const EXPECTED_SEGMENT_COUNTS = {
-  cinematica: 29,
+  cinematica: 26,
   dinamica: 34,
-  energiaytrabajo: 35,
-  cargaelectrica: 0,
-  leydecoulomb: 0,
-  potencialelectrico: 0,
-  leydeohm: 0,
-  conceptosfundamentales: 0,
-  primeraley: 0,
-  segundaley: 0,
-  terceraley: 0,
-  medicina: 0,
-  tecnologia: 0,
+  energiaytrabajo: 42,
+  cargaelectrica: 27,
+  leydecoulomb: 25,
+  potencialelectrico: 25,
+  leydeohm: 25,
+  conceptosfundamentales: 25,
+  primeraley: 28,
+  segundaley: 24,
+  terceraley: 26,
+  medicina: 29,
+  tecnologia: 27,
 };
 
 describe("Transcript repository (datos reales)", () => {
@@ -61,14 +60,14 @@ describe("Transcript repository (datos reales)", () => {
 });
 
 describe("GetTranscriptForLesson use case", () => {
-  test("devuelve los segmentos reales de cinematica (29 segmentos)", () => {
+  test("devuelve los segmentos reales de cinematica (26 segmentos)", () => {
     const useCase = new GetTranscriptForLesson({
       transcriptRepository: new TranscriptRepository(),
     });
     const result = useCase.execute("cinematica");
     expect(result).toHaveProperty("lessonId", "cinematica");
     expect(result).toHaveProperty("segments");
-    expect(result.segments.length).toBe(29);
+    expect(result.segments.length).toBe(26);
     for (const segment of result.segments) {
       expect(segment.start).toBeLessThan(segment.end);
       expect(segment.text.trim().length).toBeGreaterThan(0);

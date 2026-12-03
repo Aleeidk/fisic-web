@@ -1,1 +1,127 @@
-[]
+[
+  {
+    "start": 0.0,
+    "end": 6.87,
+    "text": "Hola a todos. Hoy estudiaremos la Ley de Ohm, una de las relaciones más útiles de toda la electricidad."
+  },
+  {
+    "start": 6.87,
+    "end": 12.56,
+    "text": "Describe cómo se relacionan el voltaje, la corriente y la resistencia en un circuito,"
+  },
+  {
+    "start": 12.56,
+    "end": 17.78,
+    "text": "y con ella podemos calcular cualquiera de las tres si conocemos las otras dos."
+  },
+  {
+    "start": 17.78,
+    "end": 24.91,
+    "text": "Sin ella no podríamos diseñar ni un circuito sencillo, desde una linterna hasta el cargador de tu teléfono."
+  },
+  {
+    "start": 24.91,
+    "end": 31.9,
+    "text": "La Ley de Ohm dice que el voltaje es igual a la corriente por la resistencia: V igual a I por R."
+  },
+  {
+    "start": 31.9,
+    "end": 37.22,
+    "text": "V es la diferencia de potencial, en voltios; I es la corriente eléctrica,"
+  },
+  {
+    "start": 37.22,
+    "end": 45.07,
+    "text": "en amperios; y R es la resistencia, en ohmios, con símbolo omega. Georg Ohm descubrió esta relación en 1827."
+  },
+  {
+    "start": 45.07,
+    "end": 50.6,
+    "text": "Veamos un ejemplo. Si una corriente de 2 amperios pasa por una resistencia de 5"
+  },
+  {
+    "start": 50.6,
+    "end": 54.96,
+    "text": "ohmios, el voltaje es V igual a 2 por 5, es decir, 10 voltios."
+  },
+  {
+    "start": 54.96,
+    "end": 59.59,
+    "text": "La fórmula es directa: multiplicas la corriente por la resistencia"
+  },
+  {
+    "start": 59.59,
+    "end": 63.74,
+    "text": "y obtienes el voltaje necesario para empujar esa corriente."
+  },
+  {
+    "start": 63.74,
+    "end": 71.06,
+    "text": "Piensa en el voltaje como el empuje, la corriente como el flujo de cargas y la resistencia como el freno."
+  },
+  {
+    "start": 71.06,
+    "end": 79.99,
+    "text": "La fórmula también se puede despejar. Si conoces el voltaje y la resistencia, la corriente es I igual a V entre R."
+  },
+  {
+    "start": 79.99,
+    "end": 86.12,
+    "text": "Y si conoces el voltaje y la corriente, la resistencia es R igual a V entre I."
+  },
+  {
+    "start": 86.12,
+    "end": 90.08,
+    "text": "Por ejemplo, con 12 voltios y una resistencia de 4"
+  },
+  {
+    "start": 90.08,
+    "end": 94.58,
+    "text": "ohmios, la corriente es 12 entre 4, es decir, 3 amperios."
+  },
+  {
+    "start": 94.58,
+    "end": 99.24,
+    "text": "La resistencia mide cuánto se opone un material al paso de la corriente."
+  },
+  {
+    "start": 99.24,
+    "end": 106.78,
+    "text": "Es como una tubería estrecha que frena el flujo del agua: a mayor resistencia, menor corriente para el mismo voltaje."
+  },
+  {
+    "start": 106.78,
+    "end": 111.5,
+    "text": "La resistencia depende del material, de la longitud del conductor y de su"
+  },
+  {
+    "start": 111.5,
+    "end": 116.54,
+    "text": "grosor: un cable largo y delgado tiene más resistencia que uno corto y grueso."
+  },
+  {
+    "start": 116.54,
+    "end": 121.84,
+    "text": "Por eso los cables de cobre, buenos conductores, tienen poca resistencia, mientras"
+  },
+  {
+    "start": 121.84,
+    "end": 127.39,
+    "text": "que el filamento de un foco, hecho para oponerse al paso de la corriente, tiene mucha."
+  },
+  {
+    "start": 127.39,
+    "end": 134.31,
+    "text": "En resumen: la Ley de Ohm, V igual a I por R, relaciona voltaje, corriente y resistencia."
+  },
+  {
+    "start": 134.31,
+    "end": 140.61,
+    "text": "Si sube el voltaje, sube la corriente; si sube la resistencia, baja la corriente."
+  },
+  {
+    "start": 140.61,
+    "end": 146.83,
+    "text": "Con esta ley puedes resolver casi cualquier circuito sencillo. Hasta la próxima."
+  }
+]

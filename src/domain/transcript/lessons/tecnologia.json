@@ -1,1 +1,137 @@
-[]
+[
+  {
+    "start": 0.0,
+    "end": 4.19,
+    "text": "La tecnología que usas cada día funciona gracias a la física."
+  },
+  {
+    "start": 4.19,
+    "end": 10.27,
+    "text": "Internet, tu teléfono y tu computadora dependen de tres ideas: la luz que viaja por fibra"
+  },
+  {
+    "start": 10.27,
+    "end": 18.98,
+    "text": "óptica, los semiconductores que controlan la electricidad y la memoria que guarda tus datos. Vamos a ver cómo funciona cada una."
+  },
+  {
+    "start": 18.98,
+    "end": 26.71,
+    "text": "La fibra óptica transmite datos con pulsos de luz. Es un hilo finísimo de vidrio por el que la luz avanza rebotando en sus"
+  },
+  {
+    "start": 26.71,
+    "end": 31.17,
+    "text": "paredes gracias a la reflexión total interna: cuando la luz llega a la"
+  },
+  {
+    "start": 31.17,
+    "end": 35.88,
+    "text": "pared con el ángulo adecuado, se refleja por completo en lugar de escapar."
+  },
+  {
+    "start": 35.88,
+    "end": 42.6,
+    "text": "Así la señal recorre kilómetros casi sin perderse, y cada pulso de luz lleva información a alta velocidad."
+  },
+  {
+    "start": 42.6,
+    "end": 46.93,
+    "text": "Los semiconductores, como el silicio, son materiales que conducen la"
+  },
+  {
+    "start": 46.93,
+    "end": 51.81,
+    "text": "electricidad a medias: ni tan bien como un metal ni tan mal como un aislante."
+  },
+  {
+    "start": 51.81,
+    "end": 55.95,
+    "text": "Añadiendo pequeñas cantidades de otros elementos, lo que se llama"
+  },
+  {
+    "start": 55.95,
+    "end": 60.34,
+    "text": "dopaje, se controla cuántos portadores de carga hay y cómo se mueven."
+  },
+  {
+    "start": 60.34,
+    "end": 65.1,
+    "text": "Con ese control se fabrican los transistores, que actúan como interruptores"
+  },
+  {
+    "start": 65.1,
+    "end": 70.06,
+    "text": "diminutos: millones de ellos forman los chips de tu teléfono y tu computadora."
+  },
+  {
+    "start": 70.06,
+    "end": 77.68,
+    "text": "La memoria flash de los discos de estado sólido, los SSD, se basa en el control de electrones en semiconductores."
+  },
+  {
+    "start": 77.68,
+    "end": 82.82,
+    "text": "Cada celda guarda electrones atrapados en una pequeña puerta aislada: si hay"
+  },
+  {
+    "start": 82.82,
+    "end": 88.17,
+    "text": "electrones, la celda vale un cero o un uno, y si no los hay, vale el contrario."
+  },
+  {
+    "start": 88.17,
+    "end": 93.52,
+    "text": "Como no hay partes móviles, leer y escribir es rápido y el disco no se desgasta"
+  },
+  {
+    "start": 93.52,
+    "end": 98.4,
+    "text": "por el movimiento, a diferencia de los discos duros magnéticos de antes."
+  },
+  {
+    "start": 98.4,
+    "end": 102.54,
+    "text": "El láser es otro regalo de la física a la tecnología: emite luz"
+  },
+  {
+    "start": 102.54,
+    "end": 107.13,
+    "text": "coherente, toda en la misma dirección y con la misma longitud de onda,"
+  },
+  {
+    "start": 107.13,
+    "end": 111.4,
+    "text": "lo que permite leer discos, cortar materiales y medir distancias."
+  },
+  {
+    "start": 111.4,
+    "end": 115.73,
+    "text": "Y detrás de todo esto está la electricidad: motores que convierten"
+  },
+  {
+    "start": 115.73,
+    "end": 122.71,
+    "text": "energía eléctrica en movimiento y circuitos que la controlan. La física está en cada aparato que enciendes."
+  },
+  {
+    "start": 122.71,
+    "end": 127.21,
+    "text": "En resumen: la fibra óptica lleva datos con luz y reflexión total"
+  },
+  {
+    "start": 127.21,
+    "end": 132.18,
+    "text": "interna; los semiconductores, con sus transistores, son el corazón de la"
+  },
+  {
+    "start": 132.18,
+    "end": 137.15,
+    "text": "electrónica; y la memoria flash guarda tus datos controlando electrones."
+  },
+  {
+    "start": 137.15,
+    "end": 142.39,
+    "text": "La física no está solo en los libros: está en tu bolsillo. Hasta la próxima."
+  }
+]

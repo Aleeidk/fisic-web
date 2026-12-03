@@ -1,1 +1,137 @@
-[]
+[
+  {
+    "start": 0.0,
+    "end": 5.83,
+    "text": "Hola a todos. Hoy estudiaremos la carga eléctrica, una propiedad fundamental de la materia."
+  },
+  {
+    "start": 5.83,
+    "end": 10.46,
+    "text": "La carga se evidencia por las fuerzas de atracción o repulsión entre las"
+  },
+  {
+    "start": 10.46,
+    "end": 14.9,
+    "text": "partículas, y es la responsable de todos los fenómenos eléctricos que"
+  },
+  {
+    "start": 14.9,
+    "end": 19.46,
+    "text": "nos rodean, desde un relámpago hasta la corriente que enciende un foco."
+  },
+  {
+    "start": 19.46,
+    "end": 23.7,
+    "text": "Existen dos tipos de carga eléctrica: positiva y negativa."
+  },
+  {
+    "start": 23.7,
+    "end": 28.58,
+    "text": "Los protones, dentro del núcleo del átomo, tienen carga positiva, y"
+  },
+  {
+    "start": 28.58,
+    "end": 33.68,
+    "text": "los electrones, que giran alrededor del núcleo, tienen carga negativa."
+  },
+  {
+    "start": 33.68,
+    "end": 40.21,
+    "text": "Dos cargas del mismo signo se repelen, mientras que dos cargas de signo opuesto se atraen."
+  },
+  {
+    "start": 40.21,
+    "end": 43.51,
+    "text": "Esta es la regla básica de la electrostática."
+  },
+  {
+    "start": 43.51,
+    "end": 50.32,
+    "text": "La carga eléctrica se conserva: no se crea ni se destruye, solo se transfiere de un cuerpo a otro."
+  },
+  {
+    "start": 50.32,
+    "end": 54.59,
+    "text": "Si frotas un globo con tu cabello, el globo gana electrones y"
+  },
+  {
+    "start": 54.59,
+    "end": 58.78,
+    "text": "queda cargado negativamente, mientras tu cabello los pierde."
+  },
+  {
+    "start": 58.78,
+    "end": 64.56,
+    "text": "Además, la carga está cuantizada: cualquier carga es un múltiplo entero de la carga"
+  },
+  {
+    "start": 64.56,
+    "end": 70.27,
+    "text": "elemental, la del electrón, de aproximadamente 1,6 por 10 a la menos 19 culombios."
+  },
+  {
+    "start": 70.27,
+    "end": 76.64,
+    "text": "La unidad de carga en el Sistema Internacional es el culombio, con símbolo C mayúscula."
+  },
+  {
+    "start": 76.64,
+    "end": 83.38,
+    "text": "Un culombio es una cantidad enorme de carga: equivale a unos 6,24 por 10 a la 18 electrones."
+  },
+  {
+    "start": 83.38,
+    "end": 87.72,
+    "text": "Por eso, en la práctica, casi siempre trabajamos con cargas"
+  },
+  {
+    "start": 87.72,
+    "end": 91.7,
+    "text": "mucho más pequeñas, en microculombios o nanoculombios."
+  },
+  {
+    "start": 91.7,
+    "end": 96.24,
+    "text": "La fuerza entre dos cargas la describe la Ley de Coulomb: la fuerza es"
+  },
+  {
+    "start": 96.24,
+    "end": 100.97,
+    "text": "igual a k por q uno por q dos, dividido entre r al cuadrado, donde k vale"
+  },
+  {
+    "start": 100.97,
+    "end": 106.22,
+    "text": "aproximadamente 8,99 por 10 a la 9 newton metro cuadrado sobre culombio cuadrado."
+  },
+  {
+    "start": 106.22,
+    "end": 112.99,
+    "text": "La fuerza crece con el producto de las cargas y disminuye con el cuadrado de la distancia que las separa."
+  },
+  {
+    "start": 112.99,
+    "end": 117.79,
+    "text": "Por último, los materiales se dividen en conductores, como los metales,"
+  },
+  {
+    "start": 117.79,
+    "end": 122.33,
+    "text": "que permiten que las cargas se muevan libremente, y aislantes, como"
+  },
+  {
+    "start": 122.33,
+    "end": 126.93,
+    "text": "el plástico o el vidrio, que mantienen las cargas fijas en su lugar."
+  },
+  {
+    "start": 126.93,
+    "end": 131.66,
+    "text": "En resumen: la carga es una propiedad de la materia, se conserva, está"
+  },
+  {
+    "start": 131.66,
+    "end": 138.0,
+    "text": "cuantizada, y las cargas iguales se repelen mientras las opuestas se atraen. Hasta la próxima."
+  }
+]

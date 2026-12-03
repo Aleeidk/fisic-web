@@ -1,172 +1,172 @@
 [
   {
     "start": 0.0,
-    "end": 6.92,
-    "text": "Hola a todos, en este video estudiaremos la dinámica, una rama fundamental de la física"
+    "end": 6.22,
+    "text": "Hola a todos, en este video estudiaremos la dinámica, una rama fundamental de la física que estudia la relación"
   },
   {
-    "start": 6.92,
-    "end": 11.2,
-    "text": "que estudia la relación entre las fuerzas que actúan sobre un cuerpo y el movimiento resultante"
+    "start": 6.22,
+    "end": 11.04,
+    "text": "entre las fuerzas que actúan sobre un cuerpo y el movimiento resultante de ese cuerpo."
   },
   {
-    "start": 11.2,
-    "end": 14.36,
-    "text": "de ese cuerpo. Los antiguos pensadores griegos creían que"
+    "start": 11.04,
+    "end": 15.24,
+    "text": "Los antiguos pensadores griegos creían que la velocidad y la constancia del"
   },
   {
-    "start": 14.36,
-    "end": 19.08,
-    "text": "la velocidad y la constancia del movimiento estaban directamente relacionadas"
+    "start": 15.24,
+    "end": 19.16,
+    "text": "movimiento estaban directamente relacionadas con una fuerza constante."
   },
   {
-    "start": 19.08,
+    "start": 19.16,
     "end": 23.76,
-    "text": "con una fuerza constante. También pensaban que los cuerpos más pesados caían más rápido"
+    "text": "También pensaban que los cuerpos más pesados caían más rápido que los más ligeros."
   },
   {
     "start": 23.76,
-    "end": 27.24,
-    "text": "que los más ligeros. Sin embargo, Galileo Galilei desafió esta"
+    "end": 29.65,
+    "text": "Sin embargo, Galileo Galilei desafió esta idea al demostrar que la caída de los cuerpos no era un movimiento"
   },
   {
-    "start": 27.24,
-    "end": 32.4,
-    "text": "idea al demostrar que la caída de los cuerpos no era un movimiento uniforme y que dos cuerpos"
+    "start": 29.65,
+    "end": 34.56,
+    "text": "uniforme y que dos cuerpos de distinto peso tardan lo mismo en caer desde la misma altura."
   },
   {
-    "start": 32.4,
-    "end": 37.8,
-    "text": "de distinto peso tardan lo mismo en caer desde la misma altura. Estos descubrimientos prepararon"
+    "start": 34.56,
+    "end": 40.24,
+    "text": "Estos descubrimientos prepararon el terreno para que Isaac Newton formulase sus tres leyes fundamentales"
   },
   {
-    "start": 37.8,
-    "end": 43.2,
-    "text": "el terreno para que Isaac Newton formulase sus tres leyes fundamentales de la dinámica"
+    "start": 40.24,
+    "end": 44.71,
+    "text": "de la dinámica que explican cómo las fuerzas afectan el movimiento de los cuerpos."
   },
   {
-    "start": 43.2,
-    "end": 47.52,
-    "text": "que explican cómo las fuerzas afectan el movimiento de los cuerpos."
-  },
-  {
-    "start": 47.52,
-    "end": 51.16,
+    "start": 44.71,
+    "end": 48.19,
     "text": "Vamos a revisar brevemente cada una de las leyes de Newton."
   },
   {
-    "start": 51.16,
-    "end": 55.4,
-    "text": "Primera ley de Newton, ley de la inercia. La primera ley de Newton también conocida"
+    "start": 48.19,
+    "end": 50.6,
+    "text": "Primera ley de Newton, ley de la inercia."
   },
   {
-    "start": 55.4,
-    "end": 60.4,
-    "text": "como la ley de la inercia, establece que un cuerpo en reposo o en movimiento rectilíneo"
+    "start": 50.6,
+    "end": 55.26,
+    "text": "La primera ley de Newton, también conocida como la ley de la inercia, establece"
   },
   {
-    "start": 60.4,
-    "end": 65.8,
-    "text": "uniforme permanecerá en ese estado a menos que una fuerza externa actúe sobre él. Esto"
+    "start": 55.26,
+    "end": 59.86,
+    "text": "que un cuerpo en reposo o en movimiento rectilíneo uniforme permanecerá en ese"
   },
   {
-    "start": 65.8,
-    "end": 70.36,
-    "text": "significa que las fuerzas que se aplican deben tener una resultante nula para que el"
+    "start": 59.86,
+    "end": 62.98,
+    "text": "estado a menos que una fuerza externa actúe sobre él."
   },
   {
-    "start": 70.36,
-    "end": 75.16,
-    "text": "cuerpo mantenga su estado. Según la ley de Newton, ley fundamental de"
+    "start": 62.98,
+    "end": 66.58,
+    "text": "Esto significa que las fuerzas que se aplican deben tener una"
   },
   {
-    "start": 75.16,
-    "end": 78.36,
-    "text": "la dinámica. La segunda ley de Newton dice que la fuerza"
+    "start": 66.58,
+    "end": 69.76,
+    "text": "resultante nula para que el cuerpo mantenga su estado."
   },
   {
-    "start": 78.36,
-    "end": 83.2,
-    "text": "es igual a la masa por la aceleración. Eso significa que la aceleración del cuerpo"
+    "start": 69.76,
+    "end": 73.65,
+    "text": "La segunda ley de Newton, ley fundamental de la dinámica, dice que la"
   },
   {
-    "start": 83.2,
-    "end": 87.8,
-    "text": "es directamente proporcional a la fuerza aplicada e inversamente proporcional a su"
+    "start": 73.65,
+    "end": 76.19,
+    "text": "fuerza es igual a la masa por la aceleración."
   },
   {
-    "start": 87.8,
-    "end": 90.92,
-    "text": "masa. La unidad de fuerza en el sistema internacional"
+    "start": 76.19,
+    "end": 80.53,
+    "text": "Eso significa que la aceleración del cuerpo es directamente proporcional a la"
   },
   {
-    "start": 90.92,
-    "end": 96.2,
-    "text": "es el Newton, que se define como una fuerza necesaria para acelerar un kilogramo de masa"
+    "start": 80.53,
+    "end": 83.58,
+    "text": "fuerza aplicada e inversamente proporcional a su masa."
   },
   {
-    "start": 96.2,
-    "end": 100.88,
-    "text": "a un metro por segundo cuadrado. Tercera ley de Newton, ley de acción y"
+    "start": 83.58,
+    "end": 88.66,
+    "text": "La unidad de fuerza en el sistema internacional es el Newton, que se define como la fuerza"
   },
   {
-    "start": 100.88,
-    "end": 103.68,
-    "text": "reacción. La tercera ley de Newton establece que para"
+    "start": 88.66,
+    "end": 93.0,
+    "text": "necesaria para acelerar un kilogramo de masa a un metro por segundo cuadrado."
   },
   {
-    "start": 103.68,
-    "end": 109.0,
-    "text": "cada acción hay una reacción igual y opuesta. Esto significa que si un cuerpo ejerce una"
+    "start": 93.0,
+    "end": 95.8,
+    "text": "Tercera ley de Newton, ley de acción y reacción."
   },
   {
-    "start": 109.0,
-    "end": 114.36,
-    "text": "fuerza sobre otro, este segundo cuerpo ejercerá una fuerza de igual intensidad pero en sentido"
+    "start": 95.8,
+    "end": 100.98,
+    "text": "La tercera ley de Newton establece que para cada acción hay una reacción igual y opuesta."
   },
   {
-    "start": 114.36,
-    "end": 118.72,
-    "text": "contrario sobre el primero. Además de estos movimientos rectilíneos,"
+    "start": 100.98,
+    "end": 106.46,
+    "text": "Esto significa que si un cuerpo ejerce una fuerza sobre otro, este segundo cuerpo ejercerá una"
   },
   {
-    "start": 118.72,
-    "end": 123.36,
-    "text": "también existe una dinámica del movimiento circular. Esto ocurre cuando una fuerza constante"
+    "start": 106.46,
+    "end": 110.54,
+    "text": "fuerza de igual intensidad pero en sentido contrario sobre el primero."
   },
   {
-    "start": 123.36,
-    "end": 128.44,
-    "text": "en módulo perpendicular a la dirección del movimiento, actúa sobre un cuerpo, como"
+    "start": 110.54,
+    "end": 115.99,
+    "text": "Además de estos movimientos rectilíneos, también existe una dinámica del movimiento circular."
   },
   {
-    "start": 128.44,
-    "end": 133.0,
-    "text": "la atracción gravitacional del sol sobre un planeta, manteniendo su órbita."
+    "start": 115.99,
+    "end": 122.43,
+    "text": "Esto ocurre cuando una fuerza constante en módulo, perpendicular a la dirección del movimiento, actúa sobre un"
   },
   {
-    "start": 133.0,
-    "end": 137.36,
-    "text": "En resumen, la dinámica nos ayuda a entender cómo las fuerzas afectan el movimiento de"
+    "start": 122.43,
+    "end": 127.58,
+    "text": "cuerpo, como la atracción gravitacional del sol sobre un planeta, manteniendo su órbita."
   },
   {
-    "start": 137.36,
-    "end": 141.84,
-    "text": "los cuerpos desde la caída de una manzana hasta la órbita de un planeta."
+    "start": 127.58,
+    "end": 133.01,
+    "text": "En resumen, la dinámica nos ayuda a entender cómo las fuerzas afectan el movimiento de los"
   },
   {
-    "start": 141.84,
-    "end": 145.88,
+    "start": 133.01,
+    "end": 137.17,
+    "text": "cuerpos, desde la caída de una manzana hasta la órbita de un planeta."
+  },
+  {
+    "start": 137.17,
+    "end": 142.05,
     "text": "Las leyes de Newton proporcionan un marco esencial para estudiar estos fenómenos."
   },
   {
-    "start": 145.88,
-    "end": 151.52,
+    "start": 142.05,
+    "end": 147.18,
     "text": "Gracias por acompañarnos en este recorrido por los principios básicos de la dinámica."
   },
   {
-    "start": 151.52,
-    "end": 152.24,
+    "start": 147.18,
+    "end": 148.2,
     "text": "Hasta la próxima."
   }
 ]

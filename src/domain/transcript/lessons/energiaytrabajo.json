@@ -1,177 +1,212 @@
 [
   {
     "start": 0.0,
-    "end": 7.2,
-    "text": "Hoy vamos a explicar dos conceptos fundamentales en física, el trabajo y la energía. Aunque"
+    "end": 5.05,
+    "text": "Hoy vamos a explicar dos conceptos fundamentales en física, el trabajo y la energía."
   },
   {
-    "start": 7.2,
-    "end": 11.12,
-    "text": "estos términos son comunes en nuestra vida diaria, tienen significados muy específicos"
+    "start": 5.05,
+    "end": 8.89,
+    "text": "Aunque estos términos son comunes en nuestra vida diaria, tienen"
   },
   {
-    "start": 11.12,
-    "end": 15.36,
-    "text": "en el mundo de la ciencia. La energía es una medida de la capacidad de algo para producir"
+    "start": 8.89,
+    "end": 12.2,
+    "text": "significados muy específicos en el mundo de la ciencia."
   },
   {
-    "start": 15.36,
-    "end": 21.16,
-    "text": "trabajo. No es una sustancia material y puede almacenarse y medirse de muchas formas diferentes."
+    "start": 12.2,
+    "end": 16.46,
+    "text": "La energía es una medida de la capacidad de algo para producir trabajo."
   },
   {
-    "start": 21.16,
-    "end": 26.4,
-    "text": "Aunque solemos escuchar sobre el consumo de energía, ésta nunca se destruye, realmente."
+    "start": 16.46,
+    "end": 21.69,
+    "text": "No es una sustancia material y puede almacenarse y medirse de muchas formas diferentes."
   },
   {
-    "start": 26.4,
-    "end": 31.8,
-    "text": "Una se transfiere de una forma a otra y realiza trabajo en el proceso. Por ejemplo, una bala"
+    "start": 21.69,
+    "end": 26.43,
+    "text": "Aunque solemos escuchar sobre el consumo de energía, ésta nunca se destruye: se"
   },
   {
-    "start": 31.8,
-    "end": 35.92,
-    "text": "que se mueve a gran velocidad tiene energía cinética. Esta energía se adquirió por"
+    "start": 26.43,
+    "end": 30.22,
+    "text": "transfiere de una forma a otra y realiza trabajo en el proceso."
   },
   {
-    "start": 35.92,
-    "end": 40.2,
-    "text": "el trabajo realizado sobre ella por una carga de pólvora que a su vez perdió energía"
+    "start": 30.22,
+    "end": 34.5,
+    "text": "Por ejemplo, una bala que se mueve a gran velocidad tiene energía cinética."
   },
   {
-    "start": 40.2,
-    "end": 45.0,
-    "text": "potencial química en el proceso. Otro ejemplo es una taza de café caliente que contiene"
+    "start": 34.5,
+    "end": 39.35,
+    "text": "Esta energía se adquirió por el trabajo realizado sobre ella por una carga de pólvora"
   },
   {
-    "start": 45.0,
-    "end": 49.76,
-    "text": "energía térmica. Esta energía fue transferida en la taza por el trabajo realizado por un"
+    "start": 39.35,
+    "end": 42.77,
+    "text": "que a su vez perdió energía potencial química en el proceso."
   },
   {
-    "start": 49.76,
-    "end": 54.56,
-    "text": "horno de microondas que obtuvo la energía de la red eléctrica."
+    "start": 42.77,
+    "end": 46.82,
+    "text": "Otro ejemplo es una taza de café caliente que contiene energía térmica."
   },
   {
-    "start": 54.56,
+    "start": 46.82,
+    "end": 51.16,
+    "text": "Esta energía fue transferida a la taza por el trabajo realizado por un horno"
+  },
+  {
+    "start": 51.16,
+    "end": 54.35,
+    "text": "de microondas que obtuvo la energía de la red eléctrica."
+  },
+  {
+    "start": 54.35,
     "end": 58.96,
-    "text": "En la práctica, siempre que se realiza trabajo para convertir energías de una forma a otra,"
+    "text": "En la práctica, siempre que se realiza trabajo para convertir energías de una"
   },
   {
     "start": 58.96,
-    "end": 63.84,
-    "text": "hay pérdidas en forma, como calor o sonido. Por ejemplo, un foco tradicional convierte"
+    "end": 62.2,
+    "text": "forma a otra, hay pérdidas en forma de calor o sonido."
   },
   {
-    "start": 63.84,
-    "end": 69.12,
-    "text": "energía eléctrica en luz visible con solo un 3% de eficiencia. Por otro lado, un ser"
+    "start": 62.2,
+    "end": 66.21,
+    "text": "Por ejemplo, un foco tradicional convierte energía eléctrica en luz"
   },
   {
-    "start": 69.12,
-    "end": 74.0,
-    "text": "humano es aproximadamente un 25% eficiente al convertir la energía química de los"
+    "start": 66.21,
+    "end": 69.03,
+    "text": "visible con solo un 3 por ciento de eficiencia."
   },
   {
-    "start": 74.0,
-    "end": 78.88,
-    "text": "alimentos en trabajo. En física, la unidad estándar para medir"
+    "start": 69.03,
+    "end": 73.64,
+    "text": "Por otro lado, un ser humano es aproximadamente un 25 por ciento eficiente al"
   },
   {
-    "start": 78.88,
-    "end": 84.24,
-    "text": "energía y trabajo es el joule, denotado por el símbolo J. Un joule es la energía transferida"
+    "start": 73.64,
+    "end": 77.06,
+    "text": "convertir la energía química de los alimentos en trabajo."
   },
   {
-    "start": 84.24,
-    "end": 89.2,
-    "text": "cuando se aplica una fuerza de 1 Newton para mover un objeto 1 metro."
+    "start": 77.06,
+    "end": 83.29,
+    "text": "En física, la unidad estándar para medir energía y trabajo es el joule, denotado por el símbolo J."
   },
   {
-    "start": 89.2,
-    "end": 93.6,
-    "text": "También usamos la kilocaloría para medir la energía de los alimentos. Por ejemplo,"
+    "start": 83.29,
+    "end": 87.23,
+    "text": "Un joule es la energía transferida cuando se aplica una fuerza"
   },
   {
-    "start": 93.6,
-    "end": 99.4,
-    "text": "una barra de chocolate de 60 gramos contiene alrededor de 280 kilocalorías. Una kilocaloría"
+    "start": 87.23,
+    "end": 89.83,
+    "text": "de 1 Newton para mover un objeto 1 metro."
   },
   {
-    "start": 99.4,
-    "end": 105.0,
-    "text": "es la energía necesaria para elevar la temperatura de 1 kilogramo de agua en un grado Celsius."
+    "start": 89.83,
+    "end": 94.21,
+    "text": "También usamos la kilocaloría para medir la energía de los alimentos."
   },
   {
-    "start": 105.0,
-    "end": 111.4,
-    "text": "Esto equivale a 4.184 julios por kilocaloría, así que una barra de chocolate tiene 1.17"
+    "start": 94.21,
+    "end": 99.8,
+    "text": "Por ejemplo, una barra de chocolate de 60 gramos contiene alrededor de 280 kilocalorías."
   },
   {
-    "start": 111.4,
-    "end": 116.56,
-    "text": "millones de julios o 1.17 MJ de energía almacenada."
+    "start": 99.8,
+    "end": 104.0,
+    "text": "Una kilocaloría es la energía necesaria para elevar la temperatura"
   },
   {
-    "start": 116.56,
-    "end": 120.64,
+    "start": 104.0,
+    "end": 106.73,
+    "text": "de 1 kilogramo de agua en un grado Celsius."
+  },
+  {
+    "start": 106.73,
+    "end": 113.18,
+    "text": "Esto equivale a 4.184 julios por kilocaloría, así que una barra de chocolate tiene"
+  },
+  {
+    "start": 113.18,
+    "end": 118.21,
+    "text": "1.17 millones de julios o 1.17 megajulios de energía almacenada."
+  },
+  {
+    "start": 118.21,
+    "end": 122.95,
     "text": "El estudio de la energía y el trabajo ha sido fundamental en la historia de la física."
   },
   {
-    "start": 120.64,
-    "end": 124.52,
+    "start": 122.95,
+    "end": 128.08,
     "text": "Algunos de los precursores en este campo incluyen a James Prescott Joule, quien estableció la"
   },
   {
-    "start": 124.52,
-    "end": 128.8,
-    "text": "relación entre el trabajo realizado y el calor producido estableciendo la equivalencia"
+    "start": 128.08,
+    "end": 133.37,
+    "text": "relación entre el trabajo realizado y el calor producido, estableciendo la equivalencia mecánica"
   },
   {
-    "start": 128.8,
-    "end": 133.52,
-    "text": "mecánica de calor e Isaac Newton, cuyas leyes del movimiento y la gravedad proporcionaron"
+    "start": 133.37,
+    "end": 138.66,
+    "text": "del calor, e Isaac Newton, cuyas leyes del movimiento y la gravedad proporcionaron una base para"
   },
   {
-    "start": 133.52,
-    "end": 136.88,
-    "text": "una base para entender cómo se transfiere y conserva la energía."
+    "start": 138.66,
+    "end": 141.42,
+    "text": "entender cómo se transfiere y conserva la energía."
   },
   {
-    "start": 136.88,
-    "end": 141.6,
+    "start": 141.42,
+    "end": 145.94,
     "text": "Thomas Young, que introdujo el concepto de energía cinética y potencial, y Hermann"
   },
   {
-    "start": 141.6,
-    "end": 146.36,
-    "text": "von Helmholtz, quien formuló el principio de conservación de la energía también conocido"
+    "start": 145.94,
+    "end": 150.35,
+    "text": "von Helmholtz, quien formuló el principio de conservación de la energía, también"
   },
   {
-    "start": 146.36,
-    "end": 151.36,
-    "text": "como la primera ley de la termodinámica. En conclusión, como podemos ver, la energía"
+    "start": 150.35,
+    "end": 153.05,
+    "text": "conocido como la primera ley de la termodinámica."
   },
   {
-    "start": 151.36,
-    "end": 155.6,
-    "text": "y el trabajo son conceptos esenciales en la física, con aplicaciones que van desde el"
+    "start": 153.05,
+    "end": 157.19,
+    "text": "En conclusión, como podemos ver, la energía y el trabajo son conceptos"
   },
   {
-    "start": 155.6,
-    "end": 160.32,
-    "text": "movimiento de una bala hasta la energía contenida en una barra de chocolate. Gracias a los esfuerzos"
+    "start": 157.19,
+    "end": 161.69,
+    "text": "esenciales en la física, con aplicaciones que van desde el movimiento de una"
   },
   {
-    "start": 160.32,
-    "end": 165.92,
-    "text": "de científicos como Joule, Newton, Young y Helmholtz, podemos comprender mejor cómo"
+    "start": 161.69,
+    "end": 165.12,
+    "text": "bala hasta la energía contenida en una barra de chocolate."
   },
   {
-    "start": 165.92,
-    "end": 169.8,
-    "text": "se transfiere y utiliza la energía en nuestro mundo. Gracias por ver este video."
+    "start": 165.12,
+    "end": 170.15,
+    "text": "Gracias a los esfuerzos de científicos como Joule, Newton, Young y Helmholtz, podemos"
+  },
+  {
+    "start": 170.15,
+    "end": 174.53,
+    "text": "comprender mejor cómo se transfiere y utiliza la energía en nuestro mundo."
+  },
+  {
+    "start": 174.53,
+    "end": 176.13,
+    "text": "Gracias por ver este video."
   }
 ]

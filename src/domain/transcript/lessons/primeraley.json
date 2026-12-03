@@ -1,1 +1,142 @@
-[]
+[
+  {
+    "start": 0.0,
+    "end": 7.38,
+    "text": "La Primera Ley de la Termodinámica es el principio de conservación de la energía aplicado al calor y al trabajo."
+  },
+  {
+    "start": 7.38,
+    "end": 13.33,
+    "text": "Dice algo muy simple y poderoso: la energía no se crea ni se destruye, solo se transforma."
+  },
+  {
+    "start": 13.33,
+    "end": 17.84,
+    "text": "Cuando un sistema recibe calor o realiza trabajo, su energía interna"
+  },
+  {
+    "start": 17.84,
+    "end": 22.15,
+    "text": "cambia, pero la energía total del universo se mantiene constante."
+  },
+  {
+    "start": 22.15,
+    "end": 26.47,
+    "text": "La ley se escribe con una fórmula: delta U igual a Q menos W."
+  },
+  {
+    "start": 26.47,
+    "end": 30.37,
+    "text": "Delta U es el cambio de la energía interna del sistema."
+  },
+  {
+    "start": 30.37,
+    "end": 35.81,
+    "text": "Q es el calor añadido al sistema, y W es el trabajo realizado por el sistema."
+  },
+  {
+    "start": 35.81,
+    "end": 39.92,
+    "text": "Si el sistema recibe calor, su energía interna aumenta; si"
+  },
+  {
+    "start": 39.92,
+    "end": 44.38,
+    "text": "realiza trabajo sobre su entorno, su energía interna disminuye."
+  },
+  {
+    "start": 44.38,
+    "end": 45.88,
+    "text": "Veamos un ejemplo."
+  },
+  {
+    "start": 45.88,
+    "end": 53.86,
+    "text": "Un gas recibe 500 julios de calor y realiza 200 julios de trabajo al expandirse y empujar un pistón."
+  },
+  {
+    "start": 53.86,
+    "end": 60.03,
+    "text": "Aplicamos la fórmula: delta U es igual a 500 menos 200, es decir, 300 julios."
+  },
+  {
+    "start": 60.03,
+    "end": 68.09,
+    "text": "La energía interna del gas aumentó 300 julios: el resto de la energía se fue en el trabajo realizado."
+  },
+  {
+    "start": 68.09,
+    "end": 72.03,
+    "text": "Cuidado con los signos, porque son la clave de la fórmula."
+  },
+  {
+    "start": 72.03,
+    "end": 78.04,
+    "text": "Q es positivo cuando el calor entra al sistema y negativo cuando el sistema pierde calor."
+  },
+  {
+    "start": 78.04,
+    "end": 83.79,
+    "text": "W es positivo cuando el sistema realiza trabajo sobre su entorno, como al expandirse."
+  },
+  {
+    "start": 83.79,
+    "end": 90.6,
+    "text": "Si en cambio el entorno comprime al sistema, el trabajo es negativo y la energía interna aumenta más."
+  },
+  {
+    "start": 90.6,
+    "end": 94.39,
+    "text": "La Primera Ley explica las máquinas que usamos a diario."
+  },
+  {
+    "start": 94.39,
+    "end": 99.11,
+    "text": "Un motor térmico convierte parte del calor en trabajo útil; una nevera"
+  },
+  {
+    "start": 99.11,
+    "end": 103.96,
+    "text": "hace lo contrario, usa trabajo para mover calor de adentro hacia afuera."
+  },
+  {
+    "start": 103.96,
+    "end": 108.22,
+    "text": "En ambos casos la energía se conserva: nada se crea de la nada."
+  },
+  {
+    "start": 108.22,
+    "end": 112.67,
+    "text": "Un ejemplo cotidiano es el radiador, que convierte energía química"
+  },
+  {
+    "start": 112.67,
+    "end": 116.8,
+    "text": "en calor que calienta la habitación, sin crear energía nueva."
+  },
+  {
+    "start": 116.8,
+    "end": 123.31,
+    "text": "Incluso en un proceso adiabático, sin intercambio de calor, el trabajo cambia la energía interna."
+  },
+  {
+    "start": 123.31,
+    "end": 127.78,
+    "text": "En resumen: la Primera Ley dice que la energía no se crea ni se"
+  },
+  {
+    "start": 127.78,
+    "end": 132.68,
+    "text": "destruye, solo se transforma, y se escribe delta U igual a Q menos W."
+  },
+  {
+    "start": 132.68,
+    "end": 139.11,
+    "text": "El cambio de energía interna es el calor añadido menos el trabajo realizado por el sistema."
+  },
+  {
+    "start": 139.11,
+    "end": 144.77,
+    "text": "Con esta fórmula puedes resolver cualquier balance de energía. Hasta la próxima."
+  }
+]

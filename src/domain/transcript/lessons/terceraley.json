@@ -1,1 +1,132 @@
-[]
+[
+  {
+    "start": 0.0,
+    "end": 4.21,
+    "text": "La Tercera Ley de la Termodinámica habla del frío extremo."
+  },
+  {
+    "start": 4.21,
+    "end": 8.85,
+    "text": "Existe un límite inferior para la temperatura: el cero absoluto,"
+  },
+  {
+    "start": 8.85,
+    "end": 13.35,
+    "text": "cero kelvin, que equivale a menos 273 punto 15 grados Celsius."
+  },
+  {
+    "start": 13.35,
+    "end": 17.42,
+    "text": "Ningún cuerpo puede estar más frío que eso, porque a esa"
+  },
+  {
+    "start": 17.42,
+    "end": 21.91,
+    "text": "temperatura las partículas tendrían la mínima energía posible."
+  },
+  {
+    "start": 21.91,
+    "end": 25.76,
+    "text": "La ley establece que la entropía tiende a un valor mínimo"
+  },
+  {
+    "start": 25.76,
+    "end": 30.14,
+    "text": "constante a medida que la temperatura se acerca al cero absoluto."
+  },
+  {
+    "start": 30.14,
+    "end": 34.46,
+    "text": "En un cristal perfecto, ese mínimo es cero: todas las partículas"
+  },
+  {
+    "start": 34.46,
+    "end": 41.42,
+    "text": "quedan perfectamente ordenadas, en su lugar, sin desorden térmico. Es el estado de máximo orden posible."
+  },
+  {
+    "start": 41.42,
+    "end": 48.72,
+    "text": "Y aquí viene la parte sorprendente: es imposible alcanzar el cero absoluto en un número finito de procesos."
+  },
+  {
+    "start": 48.72,
+    "end": 54.13,
+    "text": "Cada vez que enfriamos un sistema, cuesta más y más energía bajar un grado más."
+  },
+  {
+    "start": 54.13,
+    "end": 60.82,
+    "text": "Nos podemos acercar muchísimo, a milésimas de kelvin, pero nunca llegar exactamente a cero kelvin."
+  },
+  {
+    "start": 60.82,
+    "end": 65.16,
+    "text": "Piensa en una escalera que se acerca a un piso que nunca alcanza:"
+  },
+  {
+    "start": 65.16,
+    "end": 69.12,
+    "text": "cada peldaño te deja más cerca, pero siempre falta un poco."
+  },
+  {
+    "start": 69.12,
+    "end": 73.8,
+    "text": "Así es enfriar hacia el cero absoluto: cada proceso de enfriamiento te"
+  },
+  {
+    "start": 73.8,
+    "end": 78.34,
+    "text": "acerca, pero haría falta una cantidad infinita de pasos para llegar."
+  },
+  {
+    "start": 78.34,
+    "end": 82.03,
+    "text": "Es un límite inalcanzable, como la velocidad de la luz."
+  },
+  {
+    "start": 82.03,
+    "end": 89.32,
+    "text": "Esta ley es la base de la física de bajas temperaturas y de la criogenia, la ciencia de producir y usar el frío extremo."
+  },
+  {
+    "start": 89.32,
+    "end": 94.26,
+    "text": "Los imanes superconductores de los equipos de resonancia magnética se enfrían con"
+  },
+  {
+    "start": 94.26,
+    "end": 99.44,
+    "text": "helio líquido, a unos 4 kelvin, y los laboratorios estudian materiales a temperaturas"
+  },
+  {
+    "start": 99.44,
+    "end": 104.5,
+    "text": "cercanas al cero absoluto, También se usa para conservar muestras biológicas y para"
+  },
+  {
+    "start": 104.5,
+    "end": 109.32,
+    "text": "estudiar cómo se comportan los materiales cuando casi no queda energía térmica."
+  },
+  {
+    "start": 109.32,
+    "end": 114.27,
+    "text": "En resumen: la Tercera Ley dice que la entropía tiende a un valor mínimo"
+  },
+  {
+    "start": 114.27,
+    "end": 119.16,
+    "text": "constante al acercarse al cero absoluto, cero en un cristal perfecto, y"
+  },
+  {
+    "start": 119.16,
+    "end": 124.32,
+    "text": "que es imposible alcanzar el cero absoluto en un número finito de procesos."
+  },
+  {
+    "start": 124.32,
+    "end": 129.41,
+    "text": "El frío tiene un límite, y ese límite no se puede tocar. Hasta la próxima."
+  }
+]

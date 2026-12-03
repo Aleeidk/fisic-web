@@ -1,147 +1,132 @@
 [
   {
     "start": 0.0,
-    "end": 5.98,
-    "text": "Hola a todos, bienvenidos a este video donde exploraremos los principios básicos de la"
+    "end": 5.86,
+    "text": "Hola a todos, bienvenidos a este video donde exploraremos los principios básicos de la cinemática,"
   },
   {
-    "start": 5.98,
-    "end": 11.44,
-    "text": "cinemática, una rama fundamental de la física que estudia el movimiento de los objetos."
+    "start": 5.86,
+    "end": 10.34,
+    "text": "una rama fundamental de la física que estudia el movimiento de los objetos."
   },
   {
-    "start": 11.44,
-    "end": 15.4,
-    "text": "La cinemática se centra en describir cómo se mueven los objetos sin preocuparse por"
+    "start": 10.34,
+    "end": 16.25,
+    "text": "La cinemática se centra en describir cómo se mueven los objetos sin preocuparse por las fuerzas que"
   },
   {
-    "start": 15.4,
-    "end": 20.44,
-    "text": "las fuerzas que causan ese movimiento, analizamos aspectos como la velocidad, que es el cambio"
+    "start": 16.25,
+    "end": 22.29,
+    "text": "causan ese movimiento, analizamos aspectos como la velocidad, que es el cambio de posición por unidad"
   },
   {
-    "start": 20.44,
-    "end": 26.16,
-    "text": "de posición por unidad de tiempo y la aceleración, que es el cambio de velocidad con el tiempo."
+    "start": 22.29,
+    "end": 26.59,
+    "text": "de tiempo y la aceleración, que es el cambio de velocidad con el tiempo."
   },
   {
-    "start": 26.16,
-    "end": 31.04,
+    "start": 26.59,
+    "end": 32.12,
     "text": "Los orígenes de la cinemática se remontan a la antigua astronomía, astrónomos y filósofos"
   },
   {
-    "start": 31.04,
-    "end": 35.88,
+    "start": 32.12,
+    "end": 37.59,
     "text": "como Galileo Galilei estudiaron el movimiento de esferas en planos inclinados y en caída"
   },
   {
-    "start": 35.88,
-    "end": 39.56,
+    "start": 37.59,
+    "end": 40.82,
     "text": "libre para entender el comportamiento de los astros."
   },
   {
-    "start": 39.56,
-    "end": 44.96,
+    "start": 40.82,
+    "end": 46.22,
     "text": "Estos estudios junto a las contribuciones de científicos como Copérnico, Brahe y Kepler"
   },
   {
-    "start": 44.96,
-    "end": 48.84,
+    "start": 46.22,
+    "end": 50.26,
     "text": "ayudaron a Isaac Newton a formular las tres leyes del movimiento."
   },
   {
-    "start": 48.84,
-    "end": 52.88,
-    "text": "Con el tiempo, esta disciplina evolucionó y se consolidó como una rama independiente"
+    "start": 50.26,
+    "end": 56.35,
+    "text": "Con el tiempo, esta disciplina evolucionó y se consolidó como una rama independiente de la física."
   },
   {
-    "start": 52.88,
-    "end": 53.88,
-    "text": "de la física."
-  },
-  {
-    "start": 54.24,
-    "end": 57.6,
+    "start": 56.35,
+    "end": 60.75,
     "text": "Ahora, hablamos de los elementos básicos de la cinemática."
   },
   {
-    "start": 57.6,
-    "end": 60.64,
-    "text": "Estos son el espacio, el tiempo y un móvil."
+    "start": 60.75,
+    "end": 67.89,
+    "text": "Estos son el espacio, el tiempo y un móvil. Un móvil puede ser cualquier objeto en movimiento."
   },
   {
-    "start": 60.64,
-    "end": 63.08,
-    "text": "Un móvil puede ser cualquier objeto en movimiento."
+    "start": 67.89,
+    "end": 74.43,
+    "text": "Los tipos de movimiento que estudia la cinemática clásica incluyen un movimiento rectilíneo uniforme, donde"
   },
   {
-    "start": 63.08,
-    "end": 66.36,
-    "text": "Los tipos de movimiento que estudia la cinemática clásica incluyen"
+    "start": 74.43,
+    "end": 80.36,
+    "text": "un cuerpo se desplaza a velocidad constante y en línea recta, movimiento rectilíneo uniformemente"
   },
   {
-    "start": 66.36,
-    "end": 71.72,
-    "text": "un movimiento rectilíneo uniforme, donde un cuerpo se desplaza a velocidad constante y en línea recta,"
+    "start": 80.36,
+    "end": 86.84,
+    "text": "acelerado, donde la velocidad de un cuerpo varía linealmente con el tiempo, movimiento armónico simple, un"
   },
   {
-    "start": 71.72,
-    "end": 76.24,
-    "text": "movimiento rectilíneo uniformemente acelerado, donde la velocidad de un cuerpo varía linealmente"
+    "start": 86.84,
+    "end": 90.93,
+    "text": "movimiento periódico de vaivén alrededor de un punto de equilibrio."
   },
   {
-    "start": 76.24,
-    "end": 81.28,
-    "text": "con el tiempo, movimiento armónico simple, un movimiento periódico de vaivén alrededor"
+    "start": 90.93,
+    "end": 96.34,
+    "text": "La fórmula básica que describe este movimiento es la siguiente. d es la distancia"
   },
   {
-    "start": 81.28,
-    "end": 83.08,
-    "text": "de un punto de equilibrio."
+    "start": 96.34,
+    "end": 101.36,
+    "text": "recorrida, u es la velocidad inicial, a es la aceleración y t es el tiempo."
   },
   {
-    "start": 83.08,
-    "end": 86.8,
-    "text": "La fórmula básica que describe este movimiento es…"
+    "start": 101.36,
+    "end": 106.64,
+    "text": "Si dejamos caer un objeto desde una altura sin velocidad inicial, la fórmula se"
   },
   {
-    "start": 87.8,
-    "end": 94.84,
-    "text": "Aquí es la distancia recorrida, u es la velocidad inicial, a es la aceleración y t es el tiempo."
+    "start": 106.64,
+    "end": 112.45,
+    "text": "simplifica a h igual a un medio de g por t al cuadrado, donde g es la aceleración de la"
   },
   {
-    "start": 94.84,
-    "end": 99.76,
-    "text": "Si dejamos caer un objeto desde una altura sin velocidad inicial, la fórmula se simplifica"
+    "start": 112.45,
+    "end": 116.66,
+    "text": "gravedad, aproximadamente 9.8 metros sobre segundo al cuadrado."
   },
   {
-    "start": 99.76,
-    "end": 106.52,
-    "text": "a donde g es la aceleración de la gravedad, aproximadamente 9.8 m sobre segundos al"
-  },
-  {
-    "start": 106.52,
-    "end": 107.52,
-    "text": "cuadrado."
-  },
-  {
-    "start": 108.52,
-    "end": 112.96,
+    "start": 116.66,
+    "end": 123.2,
     "text": "En resumen, la cinemática nos ayuda a entender y describir cómo se mueven los objetos proporcionando"
   },
   {
-    "start": 112.96,
-    "end": 117.76,
+    "start": 123.2,
+    "end": 128.37,
     "text": "una base fundamental para muchas aplicaciones en física y en la vida cotidiana."
   },
   {
-    "start": 117.76,
-    "end": 122.44,
+    "start": 128.37,
+    "end": 134.46,
     "text": "Gracias por acompañarnos en este breve recorrido por los principios básicos de la cinemática."
   },
   {
-    "start": 122.44,
-    "end": 123.24,
+    "start": 134.46,
+    "end": 135.57,
     "text": "Hasta la próxima."
   }
 ]

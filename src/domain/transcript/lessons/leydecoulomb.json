@@ -1,1 +1,127 @@
-[]
+[
+  {
+    "start": 0.0,
+    "end": 6.87,
+    "text": "Hola a todos. Hoy estudiaremos la Ley de Coulomb, la ley que describe la fuerza eléctrica entre dos cargas."
+  },
+  {
+    "start": 6.87,
+    "end": 12.78,
+    "text": "Fue formulada por el físico francés Charles-Augustin de Coulomb, quien midió esta fuerza con"
+  },
+  {
+    "start": 12.78,
+    "end": 18.5,
+    "text": "una balanza de torsión y descubrió que se comporta de una forma muy precisa y predecible."
+  },
+  {
+    "start": 18.5,
+    "end": 22.76,
+    "text": "La Ley de Coulomb dice que la fuerza eléctrica entre dos cargas"
+  },
+  {
+    "start": 22.76,
+    "end": 27.69,
+    "text": "puntuales es igual a k por q uno por q dos, dividido entre r al cuadrado."
+  },
+  {
+    "start": 27.69,
+    "end": 32.54,
+    "text": "Aquí, q uno y q dos son las cargas en culombios, r es la distancia entre"
+  },
+  {
+    "start": 32.54,
+    "end": 37.47,
+    "text": "ellas en metros, y k es la constante de Coulomb, que vale aproximadamente"
+  },
+  {
+    "start": 37.47,
+    "end": 41.86,
+    "text": "8,99 por 10 a la 9 newton metro cuadrado sobre culombio cuadrado."
+  },
+  {
+    "start": 41.86,
+    "end": 47.83,
+    "text": "Fíjate en la distancia: la fuerza es inversamente proporcional al cuadrado de la distancia."
+  },
+  {
+    "start": 47.83,
+    "end": 53.16,
+    "text": "Si duplicas la distancia entre las cargas, la fuerza se reduce a la cuarta parte."
+  },
+  {
+    "start": 53.16,
+    "end": 57.96,
+    "text": "Y si reduces la distancia a la mitad, la fuerza se multiplica por cuatro."
+  },
+  {
+    "start": 57.96,
+    "end": 63.74,
+    "text": "Es la misma relación inversa cuadrada que aparece en la ley de la gravitación de Newton."
+  },
+  {
+    "start": 63.74,
+    "end": 71.3,
+    "text": "Veamos un ejemplo numérico. Una carga de un culombio ejerce sobre otra carga de un culombio, a un metro"
+  },
+  {
+    "start": 71.3,
+    "end": 76.53,
+    "text": "de distancia, una fuerza de aproximadamente 8,99 por 10 a la 9 newtons."
+  },
+  {
+    "start": 76.53,
+    "end": 82.2,
+    "text": "Es una fuerza gigantesca, equivalente al peso de casi un millón de toneladas."
+  },
+  {
+    "start": 82.2,
+    "end": 90.05,
+    "text": "Por eso, en la vida real, las cargas que manejamos son muchísimo más pequeñas, del orden de microculombios."
+  },
+  {
+    "start": 90.05,
+    "end": 94.43,
+    "text": "La fuerza eléctrica actúa sobre la línea que une las dos cargas."
+  },
+  {
+    "start": 94.43,
+    "end": 98.62,
+    "text": "Si las cargas tienen el mismo signo, la fuerza es repulsiva y"
+  },
+  {
+    "start": 98.62,
+    "end": 103.01,
+    "text": "las aleja; si tienen signos opuestos, es atractiva y las acerca."
+  },
+  {
+    "start": 103.01,
+    "end": 108.61,
+    "text": "Además, la ley se aplica a cargas puntuales, es decir, a cargas concentradas en un"
+  },
+  {
+    "start": 108.61,
+    "end": 114.48,
+    "text": "punto, o a cuerpos tan pequeños frente a su distancia que pueden tratarse como puntos."
+  },
+  {
+    "start": 114.48,
+    "end": 118.87,
+    "text": "En resumen: la fuerza eléctrica es proporcional al producto de las"
+  },
+  {
+    "start": 118.87,
+    "end": 123.06,
+    "text": "cargas e inversamente proporcional al cuadrado de la distancia."
+  },
+  {
+    "start": 123.06,
+    "end": 127.7,
+    "text": "Con la Ley de Coulomb podemos calcular fuerzas, predecir si dos cargas"
+  },
+  {
+    "start": 127.7,
+    "end": 133.73,
+    "text": "se atraerán o se repelerán, y entender la base de toda la electrostática. Hasta la próxima."
+  }
+]
