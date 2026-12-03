@@ -2,6 +2,7 @@ import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -59,6 +60,11 @@ export class FirebaseAuthService {
     this.requireConfigured();
     const credential = await createUserWithEmailAndPassword(this.auth, email, password);
     return credential.user;
+  }
+
+  async resetPassword(email) {
+    this.requireConfigured();
+    await sendPasswordResetEmail(this.auth, email);
   }
 
   async signOut() {

@@ -29,6 +29,26 @@ const formulas = {
   },
 };
 
+// Factores de conversión a la unidad SI (m/s, m/s², s): valor en SI = valor * factor.
+const conversionFactors = {
+  velocidadFinal: { "m/s": 1, "km/h": 1 / 3.6, "ft/s": 0.3048, "mi/h": 0.44704 },
+  velocidadInicial: { "m/s": 1, "km/h": 1 / 3.6, "ft/s": 0.3048, "mi/h": 0.44704 },
+  aceleracion: { "m/s²": 1, "ft/s²": 0.3048 },
+  tiempo: { s: 1, h: 3600 },
+};
+
+// Unidad SI de cada variable: la fórmula se aplica siempre en SI.
+const siUnit = {
+  velocidadFinal: "m/s",
+  velocidadInicial: "m/s",
+  aceleracion: "m/s²",
+  tiempo: "s",
+};
+
+// Convierte un valor entre dos unidades de la misma magnitud.
+const convertirUnidades = (value, variable, fromUnit, toUnit) =>
+  (value * conversionFactors[variable][fromUnit]) / conversionFactors[variable][toUnit];
+
 const unitOptions = {
   velocidadFinal: ["m/s", "km/h", "ft/s", "mi/h"],
   velocidadInicial: ["m/s", "km/h", "ft/s", "mi/h"],
@@ -58,14 +78,33 @@ export function CalcularTiempo() {
 
   const calcular = () => {
     const { formula, variables: vars } = formulas[selectedVariable];
-    const valores = vars.map((varName) => variables[varName]);
+    // Cada entrada se convierte a su unidad SI antes de aplicar la fórmula.
+    const valores = vars.map((varName) =>
+      convertirUnidades(variables[varName], varName, unitsState[varName], siUnit[varName]),
+    );
     if (valores.some(isNaN)) {
       setResultado("Por favor, ingrese todos los valores necesarios.");
       return;
     }
+    const inputs = {};
+    vars.forEach((varName, i) => {
+      inputs[varName] = valores[i];
+    });
+    if (selectedVariable === "tiempo" && inputs.aceleracion === 0) {
+      setResultado("No se puede dividir entre cero.");
+      return;
+    }
+    if (selectedVariable === "aceleracion" && inputs.tiempo === 0) {
+      setResultado("No se puede dividir entre cero.");
+      return;
+    }
+    if (inputs.tiempo !== undefined && inputs.tiempo < 0) {
+      setResultado("El tiempo no puede ser negativo.");
+      return;
+    }
     const result = formula(...valores);
     const resultUnit = unitsState[selectedVariable];
-    const resultadoFinal = `${result.toFixed(2)} ${resultUnit}`;
+    const resultadoFinal = `${convertirUnidades(result, selectedVariable, siUnit[selectedVariable], resultUnit).toFixed(2)} ${resultUnit}`;
     setResultado(resultadoFinal);
     agregarHistorial(`Cálculo de ${selectedVariable}: ${resultadoFinal}`);
   };

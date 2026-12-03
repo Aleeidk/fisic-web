@@ -1,14 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Card, Typography, Button } from "@material-tailwind/react";
 import { Link } from "react-router-dom";
-import { useLearningPath } from "../../presentation/hooks/useLearningPath.js";
 import { useAuth } from "../../Context/AuthContext.jsx";
 import { container } from "../../composition/container.js";
 import { StartFinalExam } from "../../application/finalExam/StartFinalExam.js";
 import { SubmitFinalExam } from "../../application/finalExam/SubmitFinalExam.js";
 
 export function FinalExam() {
-  const { learningPath } = useLearningPath();
   const { currentUser } = useAuth();
   const [exam, setExam] = useState(null);
   const [attempt, setAttempt] = useState(null);
@@ -16,7 +14,7 @@ export function FinalExam() {
   const [showResults, setShowResults] = useState(false);
   const [results, setResults] = useState([]);
   const [certificate, setCertificate] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   const examRepository = currentUser
@@ -46,34 +44,6 @@ export function FinalExam() {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    let cancelled = false;
-    const run = async () => {
-      setLoading(true);
-      setError(null);
-      try {
-        const { exam: startedExam, attempt: startedAttempt } = await startFinalExam.execute({
-          lessonId: null,
-          userId: currentUser ? currentUser.uid : null,
-          isAnonymous: !currentUser,
-        });
-        if (cancelled) return;
-        setExam(startedExam);
-        setAttempt(startedAttempt);
-      } catch (err) {
-        if (cancelled) return;
-        setError(err.message || "No se pudo iniciar el examen.");
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-    run();
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [startFinalExam]);
 
   const handleAnswer = (questionId, optionIndex) => {
     setUserAnswers((prev) => {
@@ -133,7 +103,7 @@ export function FinalExam() {
     await startAttempt();
   };
 
-  if (loading || !learningPath || !exam || !attempt) {
+  if (loading) {
     return (
       <Card className="mb-12 overflow-hidden relative bg-white shadow-lg rounded-lg p-8">
         <Typography variant="h3" color="blue-gray" className="mb-6">
@@ -160,6 +130,29 @@ export function FinalExam() {
           className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out w-full"
         >
           Intentar de nuevo
+        </Button>
+      </Card>
+    );
+  }
+
+  if (!exam || !attempt) {
+    return (
+      <Card className="mb-12 overflow-hidden relative bg-white shadow-lg rounded-lg p-8">
+        <Typography variant="h3" color="blue-gray" className="mb-6">
+          Examen final
+        </Typography>
+        <Typography color="gray" className="text-base mb-4">
+          Responde las 13 preguntas basadas en el contenido de cada lección.
+        </Typography>
+        <Typography color="gray" className="text-base mb-4">
+          Necesitas 70% (10 de 13) para aprobar. Después de reprobar, podrás reintentar después
+          de 30 minutos.
+        </Typography>
+        <Button
+          onClick={startAttempt}
+          className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 w-full"
+        >
+          Empezar examen
         </Button>
       </Card>
     );

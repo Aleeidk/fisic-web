@@ -26,6 +26,24 @@ const formulas = {
   },
 };
 
+// Factores de conversión a la unidad SI (C, m, V): valor en SI = valor * factor.
+const conversionFactors = {
+  carga: { C: 1, mC: 1e-3, "µC": 1e-6, nC: 1e-9, pC: 1e-12 },
+  distancia: { m: 1, cm: 0.01, mm: 0.001 },
+  potencial: { V: 1 },
+};
+
+// Unidad SI de cada variable: la fórmula se aplica siempre en SI.
+const siUnit = {
+  carga: "C",
+  distancia: "m",
+  potencial: "V",
+};
+
+// Convierte un valor entre dos unidades de la misma magnitud.
+const convertirUnidades = (value, variable, fromUnit, toUnit) =>
+  (value * conversionFactors[variable][fromUnit]) / conversionFactors[variable][toUnit];
+
 const unitOptions = {
   carga: ["C", "mC", "µC", "nC", "pC"],
   distancia: ["m", "cm", "mm"],
@@ -53,14 +71,45 @@ export function CalcularPotencialElectrico() {
 
   const calcular = () => {
     const { formula, variables: vars } = formulas.potencialElectrico;
-    const valores = vars[selectedVariable].map((varName) => variables[varName]);
+    // Cada entrada se convierte a su unidad SI antes de aplicar la fórmula.
+    const valores = vars[selectedVariable].map((varName) =>
+      convertirUnidades(variables[varName], varName, unitsState[varName], siUnit[varName]),
+    );
     if (valores.some(isNaN)) {
       setResultado("Por favor, ingrese todos los valores necesarios.");
       return;
     }
+    const inputs = {};
+    vars[selectedVariable].forEach((varName, i) => {
+      inputs[varName] = valores[i];
+    });
+    if (selectedVariable === "potencial" && inputs.distancia === 0) {
+      setResultado("No se puede dividir entre cero.");
+      return;
+    }
+    if (selectedVariable === "distancia" && inputs.potencial === 0) {
+      setResultado("No se puede dividir entre cero.");
+      return;
+    }
+    if (inputs.carga !== undefined && inputs.carga < 0) {
+      setResultado("La carga no puede ser negativa.");
+      return;
+    }
+    if (inputs.distancia !== undefined && inputs.distancia < 0) {
+      setResultado("La distancia no puede ser negativa.");
+      return;
+    }
+    if (
+      (selectedVariable === "carga" || selectedVariable === "distancia") &&
+      inputs.potencial !== undefined &&
+      inputs.potencial < 0
+    ) {
+      setResultado("El potencial no puede ser negativo.");
+      return;
+    }
     const result = formula[selectedVariable](...valores);
     const resultUnit = unitsState[selectedVariable];
-    const formattedResult = `${result.toFixed(2)} ${resultUnit}`;
+    const formattedResult = `${convertirUnidades(result, selectedVariable, siUnit[selectedVariable], resultUnit).toFixed(2)} ${resultUnit}`;
     setResultado(formattedResult);
     agregarAHistorial(formulas.potencialElectrico.formulaDisplay[selectedVariable], formattedResult);
   };

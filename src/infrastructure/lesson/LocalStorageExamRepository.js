@@ -85,6 +85,19 @@ export class LocalStorageExamRepository {
     });
   }
 
+  async getLastAttempt() {
+    const attempts = await this.listAttempts();
+
+    if (attempts.length === 0) {
+      return null;
+    }
+
+    // El intento más reciente por fecha de inicio.
+    return attempts.reduce((latest, attempt) =>
+      new Date(attempt.startedAt) > new Date(latest.startedAt) ? attempt : latest
+    );
+  }
+
   async listAttempts() {
     const all = this.readAll();
     return Object.keys(all).map((id) => {

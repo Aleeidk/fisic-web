@@ -14,6 +14,13 @@ export function Quiz({ lessonId, title }) {
     (question, index) => answers[index] !== null && answers[index] !== undefined
   ).length;
   const isQuizComplete = questions.length > 0 && answeredCount === questions.length;
+  const correctCount = questions.filter(
+    (question, index) => answers[index] === question.correctIndex
+  ).length;
+  // Completar la lección exige responder todo y acertar al menos la
+  // mitad (redondeando hacia arriba): con 3 preguntas, al menos 2.
+  const requiredCorrect = questions.length > 0 ? Math.ceil(questions.length / 2) : 0;
+  const canComplete = isQuizComplete && correctCount >= requiredCorrect;
 
   useEffect(() => {
     setAnswers([]);
@@ -21,13 +28,13 @@ export function Quiz({ lessonId, title }) {
   }, [lessonId]);
 
   useEffect(() => {
-    if (!isQuizComplete) {
+    if (!canComplete) {
       return;
     }
 
     setCompleted(true);
     markComplete(lessonId);
-  }, [isQuizComplete, lessonId, markComplete]);
+  }, [canComplete, lessonId, markComplete]);
 
   const handleAnswer = (questionIndex, optionIndex) => {
     setAnswers((previousAnswers) => {
@@ -121,10 +128,18 @@ export function Quiz({ lessonId, title }) {
               ¡Lección completada!
             </Typography>
           ) : null}
+          <Typography color="blue-gray" className="font-normal text-justify mb-2">
+            {correctCount} de {questions.length} correctas
+          </Typography>
+          {!canComplete && !completed ? (
+            <Typography color="gray" className="text-sm text-justify mb-2">
+              Responde todas las preguntas y acierta al menos la mitad para completar la lección.
+            </Typography>
+          ) : null}
           <button
             type="button"
             onClick={handleMarkComplete}
-            disabled={completed}
+            disabled={completed || !canComplete}
             className="bg-green-700 hover:bg-green-700 disabled:opacity-60 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
           >
             Marcar lección como completada

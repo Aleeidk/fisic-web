@@ -27,6 +27,13 @@ export function AuthProvider({ children }) {
     return () => unsubscribe();
   }, [authService]);
 
+  // La recuperación vive en el servicio de autenticación (FirebaseAuthService),
+  // no directamente en el contexto: así los tests pueden mockear el servicio
+  // sin cargar el cliente de Firebase (que usa import.meta).
+  const resetPassword = async (email) => {
+    await authService.resetPassword(email);
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -34,6 +41,7 @@ export function AuthProvider({ children }) {
         loading,
         isAuthConfigured: authService.isConfigured,
         authService,
+        resetPassword,
       }}
     >
       {children}

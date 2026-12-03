@@ -1,5 +1,6 @@
 import { describe, test, expect } from "vitest";
 import { TranscriptRepository } from "../infrastructure/lesson/TranscriptRepository.js";
+import { GetTranscriptForLesson } from "../application/lesson/GetTranscriptForLesson.js";
 
 // Test 1: Repository with cinematica transcript
 const cinematicaTranscript = {
@@ -87,17 +88,26 @@ describe("Transcription segment validity", () => {
 });
 
 describe("GetTranscriptForLesson use case", () => {
-  test("devuelve objeto con lessonId y segments vacíos por defecto", () => {
-    const { GetTranscriptForLesson } = require("../application/lesson/GetTranscriptForLesson.js");
-    const result = GetTranscriptForLesson({ lessonId: "cinematica" });
-    expect(result).toHaveProperty("lessonId");
+  test("devuelve los segmentos reales de cinematica (29 segmentos)", () => {
+    const useCase = new GetTranscriptForLesson({
+      transcriptRepository: new TranscriptRepository(),
+    });
+    const result = useCase.execute("cinematica");
+    expect(result).toHaveProperty("lessonId", "cinematica");
     expect(result).toHaveProperty("segments");
-    expect(result.segments).toEqual([]);
+    expect(result.segments.length).toBe(29);
+    for (const segment of result.segments) {
+      expect(segment.start).toBeLessThan(segment.end);
+      expect(segment.text.trim().length).toBeGreaterThan(0);
+    }
   });
 
   test("devuelve vacío para lección inexistente", () => {
-    const { GetTranscriptForLesson } = require("../application/lesson/GetTranscriptForLesson.js");
-    const result = GetTranscriptForLesson({ lessonId: "nonexistent" });
+    const useCase = new GetTranscriptForLesson({
+      transcriptRepository: new TranscriptRepository(),
+    });
+    const result = useCase.execute("nonexistent");
     expect(result.segments).toEqual([]);
+    expect(result.lessonId).toBe("nonexistent");
   });
 });

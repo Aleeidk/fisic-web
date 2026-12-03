@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, setDoc, query, where } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, setDoc, query, where, orderBy, limit } from "firebase/firestore";
 import { ExamAttempt } from "../../domain/finalExam/index.js";
 import { DomainError } from "../../domain/errors/DomainError.js";
 import { db, isFirebaseConfigured } from "../firebase/firebaseClient.js";
@@ -65,6 +65,40 @@ export class FirestoreExamRepository {
     }
 
     const data = snapshot.data();
+
+    return new ExamAttempt({
+      id: data.id,
+      lessonId: data.lessonId,
+      startedAt: data.startedAt,
+      completedAt: data.completedAt,
+      score: data.score,
+      answers: data.answers,
+      grade: data.grade,
+      status: data.status,
+    });
+  }
+
+  async getLastAttempt() {
+    const ownerId = this.getOwnerId();
+
+    if (!isFirebaseConfigured || !ownerId) {
+      return null;
+    }
+
+    // El intento más reciente por fecha de inicio.
+    const q = query(
+      collection(db, USERS_COLLECTION, ownerId, EXAM_ATTEMPTS_COLLECTION),
+      orderBy("startedAt", "desc"),
+      limit(1)
+    );
+
+    const snapshot = await getDocs(q);
+
+    if (snapshot.empty) {
+      return null;
+    }
+
+    const data = snapshot.docs[0].data();
 
     return new ExamAttempt({
       id: data.id,

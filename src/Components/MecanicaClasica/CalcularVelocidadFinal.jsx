@@ -11,6 +11,26 @@ const formulas = {
   },
 };
 
+// Factores de conversión a la unidad SI (m/s, m/s^2, s): valor en SI = valor * factor.
+const conversionFactors = {
+  velocidadInicial: { "m/s": 1, "km/h": 1 / 3.6, "ft/s": 0.3048, "mi/h": 0.44704 },
+  velocidadFinal: { "m/s": 1, "km/h": 1 / 3.6, "ft/s": 0.3048, "mi/h": 0.44704 },
+  aceleracion: { "m/s^2": 1, "ft/s^2": 0.3048 },
+  tiempo: { s: 1, h: 3600 },
+};
+
+// Unidad SI de cada variable: la fórmula se aplica siempre en SI.
+const siUnit = {
+  velocidadInicial: "m/s",
+  velocidadFinal: "m/s",
+  aceleracion: "m/s^2",
+  tiempo: "s",
+};
+
+// Convierte un valor entre dos unidades de la misma magnitud.
+const convertirUnidades = (value, variable, fromUnit, toUnit) =>
+  (value * conversionFactors[variable][fromUnit]) / conversionFactors[variable][toUnit];
+
 const unitOptions = {
   velocidadInicial: ["m/s", "km/h", "ft/s", "mi/h"],
   aceleracion: ["m/s^2", "ft/s^2"],
@@ -51,15 +71,26 @@ export function CalcularVelocidadFinal() {
       return;
     }
 
-    const valores = vars.map((varName) => variables[varName]);
+    // Cada entrada se convierte a su unidad SI antes de aplicar la fórmula.
+    const valores = vars.map((varName) =>
+      convertirUnidades(variables[varName], varName, unitsState[varName], siUnit[varName]),
+    );
     if (valores.some(isNaN)) {
       setResultado("Por favor, ingrese todos los valores necesarios.");
+      return;
+    }
+    const inputs = {};
+    vars.forEach((varName, i) => {
+      inputs[varName] = valores[i];
+    });
+    if (inputs.tiempo < 0) {
+      setResultado("El tiempo no puede ser negativo.");
       return;
     }
 
     const result = formula(...valores);
     const resultUnit = unitsState[selectedVariable];
-    const resultadoFinal = `${result.toFixed(2)} ${resultUnit}`;
+    const resultadoFinal = `${convertirUnidades(result, selectedVariable, siUnit[selectedVariable], resultUnit).toFixed(2)} ${resultUnit}`;
     setResultado(resultadoFinal);
     agregarHistorial(`Cálculo de ${selectedVariable}: ${resultadoFinal}`);
   };

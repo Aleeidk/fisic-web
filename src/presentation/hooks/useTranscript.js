@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { GetTranscriptForLesson } from "../../application/lesson/GetTranscriptForLesson.js";
+import { container } from "../../composition/container.js";
 
 export function useTranscript(lessonId) {
   const [transcript, setTranscript] = useState(null);
@@ -7,9 +7,8 @@ export function useTranscript(lessonId) {
   const [currentTime, setCurrentTime] = useState(0);
 
   const loadTranscript = useCallback(() => {
-    // GetTranscriptForLesson es una función simple (devuelve el
-    // transcript directamente), no una clase con .execute().
-    const t = GetTranscriptForLesson({ lessonId });
+    // El caso de uso vive en el container, con el repositorio inyectado.
+    const t = container.getTranscriptForLesson.execute(lessonId);
     setTranscript({
       lessonId: t.lessonId,
       segments: t.segments.map((s) => ({

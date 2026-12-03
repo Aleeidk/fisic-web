@@ -20,12 +20,30 @@ const formulas = {
       tiempo: "tiempo = distancia / velocidad",
     },
     example: {
-      distancia: "Si viajas a una velocidad de 10 m/s durante 5 segundos, ¿qué distancia recorrerás?\ndistancia = 10 m/s * 5 s = 50 m",
+      distancia: "Si viajas a una velocidad de 10 m/s durante 2 horas, ¿qué distancia recorrerás?\ndistancia = 10 m/s * 2 h (7200 s) = 72 000 m",
       velocidad: "Si recorres 50 metros en 5 segundos, ¿cuál es tu velocidad?\nvelocidad = 50 m / 5 s = 10 m/s",
       tiempo: "Si recorres 50 metros a una velocidad de 10 m/s, ¿cuánto tiempo tardarás?\ntiempo = 50 m / 10 m/s = 5 s",
     },
   },
 };
+
+// Factores de conversión a la unidad SI (m, s, m/s): valor en SI = valor * factor.
+const conversionFactors = {
+  distancia: { m: 1, km: 1000, cm: 0.01, ft: 0.3048, mi: 1609.344, yd: 0.9144 },
+  tiempo: { s: 1, h: 3600 },
+  velocidad: { "m/s": 1, "km/h": 1 / 3.6, "ft/s": 0.3048, "mi/h": 0.44704 },
+};
+
+// Unidad SI de cada variable: la fórmula se aplica siempre en SI.
+const siUnit = {
+  distancia: "m",
+  tiempo: "s",
+  velocidad: "m/s",
+};
+
+// Convierte un valor entre dos unidades de la misma magnitud.
+const convertirUnidades = (value, variable, fromUnit, toUnit) =>
+  (value * conversionFactors[variable][fromUnit]) / conversionFactors[variable][toUnit];
 
 const unitOptions = {
   distancia: ["m", "km", "cm", "ft", "mi", "yd"],
@@ -54,14 +72,37 @@ export function CalcularDistancia() {
 
   const calcular = () => {
     const { formula, variables: vars } = formulas.distancia;
-    const valores = vars[selectedVariable].map((varName) => variables[varName]);
+    // Cada entrada se convierte a su unidad SI antes de aplicar la fórmula.
+    const valores = vars[selectedVariable].map((varName) =>
+      convertirUnidades(variables[varName], varName, unitsState[varName], siUnit[varName]),
+    );
     if (valores.some(isNaN)) {
       setResultado("Por favor, ingrese todos los valores necesarios.");
       return;
     }
+    const inputs = {};
+    vars[selectedVariable].forEach((varName, i) => {
+      inputs[varName] = valores[i];
+    });
+    if (selectedVariable === "velocidad" && inputs.tiempo === 0) {
+      setResultado("No se puede dividir entre cero.");
+      return;
+    }
+    if (selectedVariable === "tiempo" && inputs.velocidad === 0) {
+      setResultado("No se puede dividir entre cero.");
+      return;
+    }
+    if (inputs.distancia !== undefined && inputs.distancia < 0) {
+      setResultado("La distancia no puede ser negativa.");
+      return;
+    }
+    if (inputs.tiempo !== undefined && inputs.tiempo < 0) {
+      setResultado("El tiempo no puede ser negativo.");
+      return;
+    }
     const result = formula[selectedVariable](...valores);
     const resultUnit = unitsState[selectedVariable];
-    const resultadoFinal = `${result.toFixed(2)} ${resultUnit}`;
+    const resultadoFinal = `${convertirUnidades(result, selectedVariable, siUnit[selectedVariable], resultUnit).toFixed(2)} ${resultUnit}`;
     setResultado(resultadoFinal);
     agregarHistorial(`Cálculo de ${selectedVariable}: ${resultadoFinal}`);
   };

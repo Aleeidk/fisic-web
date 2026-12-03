@@ -9,6 +9,7 @@ import { FirestoreLessonProgressRepository } from "../infrastructure/lesson/Fire
 import { LocalStorageLessonProgressRepository } from "../infrastructure/lesson/LocalStorageLessonProgressRepository.js";
 import { FirestoreExamRepository } from "../infrastructure/lesson/FirestoreExamRepository.js";
 import { LocalStorageExamRepository } from "../infrastructure/lesson/LocalStorageExamRepository.js";
+import { TranscriptRepository } from "../infrastructure/lesson/TranscriptRepository.js";
 import { CertificateRepository } from "../infrastructure/certificates/CertificateRepository.js";
 
 import { GetComments } from "../application/comments/GetComments.js";
@@ -22,6 +23,7 @@ import { UpdateUserProfile } from "../application/profile/UpdateUserProfile.js";
 import { SearchContent } from "../application/catalog/SearchContent.js";
 import { GetQuizForLesson } from "../application/quiz/GetQuizForLesson.js";
 import { GetLearningPath } from "../application/learningPath/GetLearningPath.js";
+import { GetTranscriptForLesson } from "../application/lesson/GetTranscriptForLesson.js";
 import { GenerateCertificate } from "../application/certificate/GenerateCertificate.js";
 import { VerifyCertificate } from "../application/certificate/VerifyCertificate.js";
 
@@ -37,6 +39,7 @@ const localStorageLessonProgressRepository = new LocalStorageLessonProgressRepos
 const localStorageExamRepository = new LocalStorageExamRepository();
 const firestoreExamRepository = new FirestoreExamRepository();
 const certificateRepository = new CertificateRepository();
+const transcriptRepository = new TranscriptRepository();
 
 export const container = {
   // Adaptadores (solo se usan para inyectarlos en los casos de uso)
@@ -52,6 +55,7 @@ export const container = {
   localStorageExamRepository,
   firestoreExamRepository,
   certificateRepository,
+  transcriptRepository,
 
   // Casos de uso
   getComments: new GetComments({ commentRepository }),
@@ -66,6 +70,7 @@ export const container = {
 
   getQuizForLesson: new GetQuizForLesson({ quizRepository }),
   getLearningPath: new GetLearningPath(),
+  getTranscriptForLesson: new GetTranscriptForLesson({ transcriptRepository }),
 
   // Casos de uso de certificado
   generateCertificate: new GenerateCertificate(),

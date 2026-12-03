@@ -6,8 +6,12 @@ function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [showReset, setShowReset] = useState(false);
+  const [resetMessage, setResetMessage] = useState(null);
+  const [resetLoading, setResetLoading] = useState(false);
   const navigate = useNavigate();
-  const { authService } = useAuth();
+  const { authService, resetPassword } = useAuth();
   const isFirebaseConfigured = authService.isConfigured;
 
   const handleSignin = async (e) => {
@@ -19,11 +23,13 @@ function Login() {
       return;
     }
 
+    setLoading(true);
     try {
       await authService.signIn(email, password);
       navigate('/Dashboard');
     } catch (authError) {
       handleAuthError(authError);
+      setLoading(false);
     }
   };
 
@@ -40,6 +46,38 @@ function Login() {
       setError("Demasiados intentos. Espera un momento e inténtalo de nuevo.");
     } else {
       setError(authError.message || "Error al iniciar sesión. Intenta de nuevo.");
+    }
+  };
+
+  const handleResetPassword = async () => {
+    setResetMessage(null);
+
+    if (!isFirebaseConfigured) {
+      setResetMessage({ type: 'error', text: 'Autenticación no configurada. Define las variables de entorno de Firebase.' });
+      return;
+    }
+
+    if (!email) {
+      setResetMessage({ type: 'error', text: 'Escribe tu correo para enviarte el enlace.' });
+      return;
+    }
+
+    setResetLoading(true);
+    try {
+      await resetPassword(email);
+      setResetMessage({ type: 'success', text: 'Revisa tu correo: te enviamos un enlace para restablecer tu contraseña.' });
+    } catch (resetError) {
+      if (resetError.code === 'auth/user-not-found') {
+        setResetMessage({ type: 'error', text: 'No hay una cuenta con ese correo.' });
+      } else if (resetError.code === 'auth/invalid-email') {
+        setResetMessage({ type: 'error', text: 'El correo no es válido.' });
+      } else if (resetError.code === 'auth/too-many-requests') {
+        setResetMessage({ type: 'error', text: 'Demasiados intentos. Espera un momento e inténtalo de nuevo.' });
+      } else {
+        setResetMessage({ type: 'error', text: 'No se pudo enviar el enlace. Inténtalo de nuevo.' });
+      }
+    } finally {
+      setResetLoading(false);
     }
   };
 
@@ -79,12 +117,33 @@ function Login() {
             <label htmlFor="password" className="block text-sm font-medium text-gray-700">Contraseña</label>
             <input type="password" id="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required />
           </div>
-          <button type="submit" className="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded hover:bg-blue-700">Iniciar sesión</button>
+          <button type="submit" disabled={loading} className="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded hover:bg-blue-700 disabled:opacity-60">{loading ? 'Iniciando sesión…' : 'Iniciar sesión'}</button>
           <div className="text-center mt-4">
             <p className="text-sm">¿No tienes cuenta?</p>
             <Link to="/register" className="text-blue-500 hover:underline">Regístrate</Link>
           </div>
         </form>
+        <div className="text-center mt-4">
+            <button
+              type="button"
+              onClick={() => { setShowReset(!showReset); setResetMessage(null); }}
+              className="text-blue-500 hover:underline text-sm"
+            >
+              ¿Olvidaste tu contraseña?
+            </button>
+          </div>
+          {showReset && (
+            <div className="mt-4 p-4 bg-gray-50 rounded-lg">
+              <label htmlFor="reset-email" className="block text-sm font-medium text-gray-700">Correo para recuperar la contraseña</label>
+              <input type="email" id="reset-email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required />
+              {resetMessage && (
+                <p className={resetMessage.type === 'success' ? 'text-green-700 text-center text-sm mt-2' : 'text-red-500 text-center text-sm mt-2'}>{resetMessage.text}</p>
+              )}
+              <button type="button" onClick={handleResetPassword} disabled={resetLoading || !email} className="mt-3 w-full bg-blue-600 text-white font-bold py-2 px-4 rounded hover:bg-blue-700 disabled:opacity-60">
+                {resetLoading ? 'Enviando…' : 'Enviar enlace de recuperación'}
+              </button>
+            </div>
+          )}
         <div className="mt-6 flex justify-center space-x-4">
           <button onClick={handleGoogleLogin} className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-700">Iniciar con Google</button>
         </div>

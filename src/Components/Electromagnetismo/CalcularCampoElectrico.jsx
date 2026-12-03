@@ -19,12 +19,30 @@ const formulas = {
       carga: "carga = fuerza / campo",
     },
     example: {
-      campo: "Si tienes una fuerza de 10N y una carga de 2C, ¿cuál es el campo eléctrico?\ncampo = 10N / 2C = 5N/C",
+      campo: "Si tienes una fuerza de 10 N y una carga de 2 mC, ¿cuál es el campo eléctrico?\ncampo = 10 N / 2 mC = 5000 N/C",
       fuerza: "Si tienes un campo eléctrico de 5N/C y una carga de 2C, ¿cuál es la fuerza?\nfuerza = 5N/C * 2C = 10N",
       carga: "Si tienes un campo eléctrico de 5N/C y una fuerza de 10N, ¿cuál es la carga?\ncarga = 10N / 5N/C = 2C",
     },
   },
 };
+
+// Factores de conversión a la unidad SI (N, C, N/C): valor en SI = valor * factor.
+const conversionFactors = {
+  fuerza: { N: 1 },
+  carga: { C: 1, mC: 1e-3, "µC": 1e-6, nC: 1e-9, pC: 1e-12 },
+  campo: { "N/C": 1 },
+};
+
+// Unidad SI de cada variable: la fórmula se aplica siempre en SI.
+const siUnit = {
+  fuerza: "N",
+  carga: "C",
+  campo: "N/C",
+};
+
+// Convierte un valor entre dos unidades de la misma magnitud.
+const convertirUnidades = (value, variable, fromUnit, toUnit) =>
+  (value * conversionFactors[variable][fromUnit]) / conversionFactors[variable][toUnit];
 
 const unitOptions = {
   fuerza: ["N"],
@@ -53,14 +71,33 @@ export function CalcularCampoElectrico() {
 
   const calcular = () => {
     const { formula, variables: vars } = formulas.campoElectrico;
-    const valores = vars[selectedVariable].map((varName) => variables[varName]);
+    // Cada entrada se convierte a su unidad SI antes de aplicar la fórmula.
+    const valores = vars[selectedVariable].map((varName) =>
+      convertirUnidades(variables[varName], varName, unitsState[varName], siUnit[varName]),
+    );
     if (valores.some(isNaN)) {
       setResultado("Por favor, ingrese todos los valores necesarios.");
       return;
     }
+    const inputs = {};
+    vars[selectedVariable].forEach((varName, i) => {
+      inputs[varName] = valores[i];
+    });
+    if (selectedVariable === "campo" && inputs.carga === 0) {
+      setResultado("No se puede dividir entre cero.");
+      return;
+    }
+    if (selectedVariable === "carga" && inputs.campo === 0) {
+      setResultado("No se puede dividir entre cero.");
+      return;
+    }
+    if (inputs.carga !== undefined && inputs.carga < 0) {
+      setResultado("La carga no puede ser negativa.");
+      return;
+    }
     const result = formula[selectedVariable](...valores);
     const resultUnit = unitsState[selectedVariable];
-    const formattedResult = `${result.toFixed(2)} ${resultUnit}`;
+    const formattedResult = `${convertirUnidades(result, selectedVariable, siUnit[selectedVariable], resultUnit).toFixed(2)} ${resultUnit}`;
     setResultado(formattedResult);
     agregarAHistorial(formulas.campoElectrico.formulaDisplay[selectedVariable], formattedResult);
   };

@@ -3,12 +3,39 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../Context/AuthContext.jsx";
 import { useProfile } from "../../presentation/hooks/useProfile.js";
 import { useHistory } from "../../presentation/hooks/useHistory.js";
+import { useProgress } from "../../presentation/hooks/useProgress.js";
+import { useLearningPath } from "../../presentation/hooks/useLearningPath.js";
+import { useBadges } from "../../presentation/hooks/useBadges.js";
 import "../../index.css";
+
+const topicsLessons = [
+  { topic: "Mecánica", lessonIds: ["cinematica", "dinamica", "energiaytrabajo"] },
+  { topic: "Electromagnetismo", lessonIds: ["cargaelectrica", "leydecoulomb", "potencialelectrico", "leydeohm"] },
+  { topic: "Termodinámica", lessonIds: ["conceptosfundamentales", "primeraley", "segundaley", "terceraley"] },
+  { topic: "Aplicaciones", lessonIds: ["medicina", "tecnologia"] },
+];
+
+const calculatorTopicNames = {
+  mecanica: "Mecánica",
+  electromagnetismo: "Electromagnetismo",
+  termodinamica: "Termodinámica",
+};
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const { currentUser, authService } = useAuth();
   const { profile, loading, saving, updateDisplayName } = useProfile();
+  const { completedLessonIds } = useProgress();
+  const { learningPath } = useLearningPath();
+  const { badges } = useBadges();
+  const progress = learningPath
+    ? learningPath.getProgress({ completedLessonIds })
+    : { completed: 0, total: 13, percentage: 0 };
+  const topicProgress = topicsLessons.map(({ topic, lessonIds }) => ({
+    topic,
+    total: lessonIds.length,
+    completed: lessonIds.filter((lessonId) => completedLessonIds.includes(lessonId)).length,
+  }));
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [displayName, setDisplayName] = useState("");
   const [saveStatus, setSaveStatus] = useState("");
@@ -107,7 +134,7 @@ const Dashboard = () => {
             ) : recentCalculations.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
                 <p className="text-gray-600">Aún no hay cálculos.</p>
-                <Link to="/CalculadoraMecanica" className="text-blue-600 underline">
+                <Link to="/CalculadoraPrincipal" className="text-blue-600 underline">
                   Ir a las calculadoras
                 </Link>
               </div>
@@ -119,13 +146,81 @@ const Dashboard = () => {
                     {record.result !== undefined && record.result !== null && record.result !== "" && (
                       <p className="text-sm text-gray-600">Resultado: {record.result}</p>
                     )}
-                    <p className="text-xs text-gray-400">{record.calculatorId}</p>
+                    <p className="text-xs text-gray-400">{calculatorTopicNames[record.calculatorId] || "Calculadora"}</p>
                   </li>
                 ))}
               </ul>
             )}
           </div>
         </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 mt-6">
+        <div className="h-full">
+          <div className="flex h-full flex-col bg-white p-4 rounded-lg shadow-md">
+            <h2 className="text-xl font-bold mb-2">Mi progreso</h2>
+            <p className="text-gray-700 mb-4">
+              {progress.completed}/{progress.total} lecciones completadas ({progress.percentage}%)
+            </p>
+            {topicProgress.map((topic) => (
+              <div key={topic.topic} className="mb-4">
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-gray-700">{topic.topic}</span>
+                  <span className="text-gray-700">
+                    {topic.completed}/{topic.total}
+                  </span>
+                </div>
+                <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div
+                    className="h-2 bg-blue-600 rounded-full"
+                    style={{ width: `${topic.total ? (topic.completed / topic.total) * 100 : 0}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+            <Link
+              to="/Aprendizaje"
+              className="mt-auto text-blue-600 underline self-start"
+            >
+              Ver la ruta de aprendizaje
+            </Link>
+          </div>
+        </div>
+        <div className="h-full">
+          <div className="flex h-full flex-col bg-white p-4 rounded-lg shadow-md">
+            <h2 className="text-xl font-bold mb-2">Mis insignias</h2>
+            {Object.keys(badges).length === 0 ? (
+              <p className="text-gray-600">
+                Aún no tienes insignias. Completa lecciones para ganarlas.
+              </p>
+            ) : (
+              Object.entries(badges).map(([topic, badge]) => (
+                <div key={topic} className="mb-3 p-3 rounded-lg bg-green-100 border border-green-400">
+                  <h3 className="font-semibold text-green-800">
+                    ¡Insignia desbloqueada! {badge.name}
+                  </h3>
+                  <p className="text-sm text-green-700">
+                    Fecha: {new Date(badge.date).toLocaleDateString()}
+                  </p>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-6 bg-white p-4 rounded-lg shadow-md">
+        <h2 className="text-xl font-bold mb-2">Examen final</h2>
+        <p className="text-gray-700 mb-4">
+          Pon a prueba lo aprendido: 13 preguntas, necesitas 10 para aprobar (70%) y
+          obtener tu certificado.
+        </p>
+        <Link
+          to="/examen-final"
+          className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out"
+        >
+          Ir al examen final
+        </Link>
       </div>
 
       {isEditModalOpen && (

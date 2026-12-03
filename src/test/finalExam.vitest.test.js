@@ -107,7 +107,10 @@ describe("StartFinalExam", () => {
     const quizRepository = {
       findByLessonId: vi.fn(async (lessonId) => ({ questions: [makeQuestion(lessonId)] })),
     };
-    const examRepository = { saveAttempt: vi.fn(async (attempt) => attempt) };
+    const examRepository = {
+      saveAttempt: vi.fn(async (attempt) => attempt),
+      getLastAttempt: vi.fn(async () => null),
+    };
     const start = new StartFinalExam({ examRepository, quizRepository });
 
     const { exam, attempt } = await start.execute({ lessonId: null, userId: null });
@@ -116,6 +119,90 @@ describe("StartFinalExam", () => {
     expect(exam.questions.map((q) => q.id)).toEqual(SIDEBAR_ORDER.map((id) => `${id}-q1`));
     expect(exam.lessonIds).toEqual(SIDEBAR_ORDER);
     expect(attempt.status).toBe("in-progress");
+    expect(examRepository.saveAttempt).toHaveBeenCalledOnce();
+  });
+
+  it("reutiliza un intento en curso sin crear otro", async () => {
+    const quizRepository = {
+      findByLessonId: vi.fn(async (lessonId) => ({ questions: [makeQuestion(lessonId)] })),
+    };
+    const inProgress = new ExamAttempt({ id: "exam-viejo", status: "in-progress" });
+    const examRepository = {
+      saveAttempt: vi.fn(async (attempt) => attempt),
+      getLastAttempt: vi.fn(async () => inProgress),
+    };
+    const start = new StartFinalExam({ examRepository, quizRepository });
+
+    const { exam, attempt } = await start.execute({ lessonId: null, userId: null });
+
+    expect(attempt).toBe(inProgress);
+    expect(exam.id).toBe("exam-viejo");
+    expect(exam.questions).toHaveLength(13);
+    expect(examRepository.saveAttempt).not.toHaveBeenCalled();
+  });
+
+  it("rechaza con cooldown si el último intento reprobado es reciente", async () => {
+    const quizRepository = {
+      findByLessonId: vi.fn(async (lessonId) => ({ questions: [makeQuestion(lessonId)] })),
+    };
+    const failedRecently = new ExamAttempt({
+      id: "exam-reprobado",
+      status: "failed",
+      completedAt: new Date(Date.now() - 5 * 60 * 1000).toISOString(),
+    });
+    const examRepository = {
+      saveAttempt: vi.fn(async (attempt) => attempt),
+      getLastAttempt: vi.fn(async () => failedRecently),
+    };
+    const start = new StartFinalExam({ examRepository, quizRepository });
+
+    await expect(start.execute({ lessonId: null, userId: null })).rejects.toThrow(
+      /Debes esperar 0:25/
+    );
+    expect(examRepository.saveAttempt).not.toHaveBeenCalled();
+  });
+
+  it("rechaza con cooldown si el último intento aprobado es reciente", async () => {
+    const quizRepository = {
+      findByLessonId: vi.fn(async (lessonId) => ({ questions: [makeQuestion(lessonId)] })),
+    };
+    const completedRecently = new ExamAttempt({
+      id: "exam-aprobado",
+      status: "completed",
+      completedAt: new Date(Date.now() - 10 * 60 * 1000).toISOString(),
+    });
+    const examRepository = {
+      saveAttempt: vi.fn(async (attempt) => attempt),
+      getLastAttempt: vi.fn(async () => completedRecently),
+    };
+    const start = new StartFinalExam({ examRepository, quizRepository });
+
+    await expect(start.execute({ lessonId: null, userId: null })).rejects.toThrow(
+      /Debes esperar 0:20/
+    );
+    expect(examRepository.saveAttempt).not.toHaveBeenCalled();
+  });
+
+  it("crea un intento nuevo si el cooldown ya expiró", async () => {
+    const quizRepository = {
+      findByLessonId: vi.fn(async (lessonId) => ({ questions: [makeQuestion(lessonId)] })),
+    };
+    const failedLongAgo = new ExamAttempt({
+      id: "exam-viejo",
+      status: "failed",
+      completedAt: new Date(Date.now() - 31 * 60 * 1000).toISOString(),
+    });
+    const examRepository = {
+      saveAttempt: vi.fn(async (attempt) => attempt),
+      getLastAttempt: vi.fn(async () => failedLongAgo),
+    };
+    const start = new StartFinalExam({ examRepository, quizRepository });
+
+    const { exam, attempt } = await start.execute({ lessonId: null, userId: null });
+
+    expect(attempt.status).toBe("in-progress");
+    expect(attempt.id).not.toBe("exam-viejo");
+    expect(exam.questions).toHaveLength(13);
     expect(examRepository.saveAttempt).toHaveBeenCalledOnce();
   });
 });

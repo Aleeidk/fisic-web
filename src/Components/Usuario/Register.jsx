@@ -29,6 +29,21 @@ export default function Register() {
     return re.test(String(email).toLowerCase());
   };
 
+  const translateRegisterError = (error) => {
+    switch (error?.code) {
+      case 'auth/email-already-in-use':
+        return 'Ese correo ya tiene una cuenta. Inicia sesión.';
+      case 'auth/weak-password':
+        return 'La contraseña debe tener al menos 6 caracteres.';
+      case 'auth/invalid-email':
+        return 'El correo no es válido.';
+      case 'auth/operation-not-allowed':
+        return 'El registro con correo no está habilitado.';
+      default:
+        return 'No se pudo crear la cuenta. Inténtalo de nuevo.';
+    }
+  };
+
   const saveProfile = async (user, email) => {
     await container.updateUserProfile.execute({
       uid: user.uid,
@@ -79,7 +94,7 @@ export default function Register() {
       await saveProfile(user, formData.email);
       navigate('/Dashboard');
     } catch (error) {
-      setErrors({ general: 'Error al registrar usuario: ' + error.message });
+      setErrors({ general: translateRegisterError(error) });
     } finally {
       setLoading(false);
     }
@@ -96,7 +111,7 @@ export default function Register() {
       await saveProfile(user, user.email);
       navigate('/Dashboard');
     } catch (error) {
-      setErrors({ general: 'Error al registrarse con Google: ' + error.message });
+      setErrors({ general: translateRegisterError(error) });
     }
   };
 

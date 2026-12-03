@@ -30,17 +30,19 @@ function shuffleOptions(options, correctIndex) {
 function getQuestionsForTopic(topic) {
   const lessonIds = topicsQuestions[topic] || [];
   // Una pregunta por lección, recorriendo las lecciones del tema en
-  // orden y repitiendo el ciclo hasta juntar 3 preguntas reales.
+  // orden; si el tema tiene menos de 3 lecciones, se repite el ciclo
+  // hasta juntar 3 preguntas reales.
   const byLesson = lessonIds.map((lessonId) => {
     const lesson = lessonsById[lessonId];
     return lesson && lesson.quiz && lesson.quiz.questions ? lesson.quiz.questions : [];
   });
   const questions = [];
+  const target = Math.max(3, lessonIds.length);
   let index = 0;
-  while (questions.length < 3) {
+  while (questions.length < target) {
     let added = false;
     for (const list of byLesson) {
-      if (questions.length >= 3) break;
+      if (questions.length >= target) break;
       const q = list[index];
       if (q) {
         const shuffled = shuffleOptions(q.options, q.correctIndex);
@@ -102,6 +104,26 @@ export function usePreTest() {
     }
   };
 
+  const resultKey = (topic) => `fisic-web:pretest-${topic}-result`;
+
+  const readPreTestResult = (topic) => {
+    try {
+      const raw = localStorage.getItem(resultKey(topic));
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (_error) {
+      return null;
+    }
+  };
+
+  const savePreTestResult = (topic, result) => {
+    try {
+      localStorage.setItem(resultKey(topic), JSON.stringify(result));
+    } catch (_error) {
+      return;
+    }
+  };
+
   const topic = topicFromPath();
   const hasTopic = topic !== null;
   const preTestCompleted = hasTopic ? hasCompletedPreTest(topic) : false;
@@ -113,18 +135,33 @@ export function usePreTest() {
     [hasTopic, topic],
   );
 
-  const handleSubmit = () => {
-    if (topic) markPreTestCompleted(topic);
+  // Resultado guardado del pre-test de este tema (puntaje, respuestas
+  // y fecha), o null si aún no se ha terminado.
+  const preTestResult = hasTopic ? readPreTestResult(topic) : null;
+
+  const handleSubmit = ({ answers, score, total } = {}) => {
+    if (!topic) return null;
+    const result = {
+      answers: answers || {},
+      score: score || 0,
+      total: total || questions.length,
+      date: new Date().toISOString(),
+    };
+    savePreTestResult(topic, result);
+    markPreTestCompleted(topic);
+    return result;
   };
 
   const handleSkip = () => {
-    if (topic) markPreTestCompleted(topic);
+    // Saltar no marca completado ni guarda nada: el pre-test vuelve a
+    // aparecer en la próxima lección del tema.
   };
 
   return {
     topic,
     hasTopic,
     preTestCompleted,
+    preTestResult,
     questions,
     handleSubmit,
     handleSkip,

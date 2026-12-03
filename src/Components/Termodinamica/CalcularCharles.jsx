@@ -22,13 +22,29 @@ const formulas = {
       T2: "T2 = (V2 * T1) / V1",
     },
     example: {
-      V2: "Si un gas tiene un volumen inicial de 2 m³ y una temperatura inicial de 300 K, y luego la temperatura aumenta a 600 K, ¿cuál es el volumen final?\nV2 = (2 m³ * 600 K) / 300 K = 4 m³",
+      V2: "Si un gas tiene un volumen inicial de 2000 L y una temperatura inicial de 300 K, y luego la temperatura aumenta a 600 K, ¿cuál es el volumen final?\nV2 = (2000 L * 600 K) / 300 K = 4 m³",
       V1: "Si un gas tiene un volumen final de 4 m³ y una temperatura inicial de 300 K con una temperatura final de 600 K, ¿cuál era el volumen inicial?\nV1 = (4 m³ * 300 K) / 600 K = 2 m³",
       T1: "Si un gas tiene un volumen inicial de 2 m³ y un volumen final de 4 m³ con una temperatura final de 600 K, ¿cuál era la temperatura inicial?\nT1 = (2 m³ * 600 K) / 4 m³ = 300 K",
       T2: "Si un gas tiene un volumen inicial de 2 m³ y una temperatura inicial de 300 K, ¿cuál será la temperatura final si el volumen final es de 4 m³?\nT2 = (4 m³ * 300 K) / 2 m³ = 600 K",
     },
   },
 };
+
+// Factores de conversión a la unidad SI (m³): valor en SI = valor * factor.
+const conversionFactors = {
+  V1: { "m³": 1, L: 0.001 },
+  V2: { "m³": 1, L: 0.001 },
+};
+
+// Unidad SI de cada variable: la fórmula se aplica siempre en SI.
+const siUnit = {
+  V1: "m³",
+  V2: "m³",
+};
+
+// Convierte un valor entre dos unidades de la misma magnitud.
+const convertirUnidades = (value, variable, fromUnit, toUnit) =>
+  (value * conversionFactors[variable][fromUnit]) / conversionFactors[variable][toUnit];
 
 const unitOptions = {
   V1: ["m³", "L"],
@@ -69,17 +85,52 @@ export function CalcularCharles() {
     const valores = vars[selectedVariable].map((varName) => {
       const unit = unitsState[varName];
       const value = variables[varName];
-      return varName.startsWith("T") ? convertToKelvin(value, unit) : value;
+      // Las temperaturas van a kelvin; los volúmenes, a m³.
+      return varName.startsWith("T")
+        ? convertToKelvin(value, unit)
+        : convertirUnidades(value, varName, unit, siUnit[varName]);
     });
     
     if (valores.some(isNaN)) {
       setResultado("Por favor, ingrese todos los valores necesarios.");
       return;
     }
+    const inputs = {};
+    vars[selectedVariable].forEach((varName, i) => {
+      inputs[varName] = valores[i];
+    });
+    if (
+      (inputs.T1 !== undefined && inputs.T1 < 0) ||
+      (inputs.T2 !== undefined && inputs.T2 < 0)
+    ) {
+      setResultado("La temperatura no puede ser menor que 0 K.");
+      return;
+    }
+    if (
+      (inputs.V1 !== undefined && inputs.V1 < 0) ||
+      (inputs.V2 !== undefined && inputs.V2 < 0)
+    ) {
+      setResultado("El volumen no puede ser negativo.");
+      return;
+    }
+    const denominador =
+      selectedVariable === "V2" ? inputs.T1
+      : selectedVariable === "V1" ? inputs.T2
+      : selectedVariable === "T1" ? inputs.V2
+      : inputs.V1;
+    if (denominador === 0) {
+      setResultado("No se puede dividir entre cero.");
+      return;
+    }
     
     const result = solve[selectedVariable](...valores);
     const resultUnit = unitsState[selectedVariable];
-    const displayedValue = resultUnit === "°C" ? result - 273.15 : result;
+    // El resultado vuelve a la unidad elegida: m³ o L para el volumen,
+    // kelvin o °C para la temperatura.
+    const inSelectedUnit = selectedVariable.startsWith("V")
+      ? convertirUnidades(result, selectedVariable, siUnit[selectedVariable], resultUnit)
+      : result;
+    const displayedValue = resultUnit === "°C" ? inSelectedUnit - 273.15 : inSelectedUnit;
     const formattedResult = `${displayedValue.toFixed(2)} ${resultUnit}`;
     setResultado(formattedResult);
     agregarAHistorial(formulas.charles.formulaDisplay[selectedVariable], formattedResult);

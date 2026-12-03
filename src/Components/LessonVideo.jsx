@@ -131,7 +131,7 @@ export function LessonVideo({ fileId, lessonId }) {
         </button>
       </div>
 
-      {transcript?.segments && transcript?.segments.length > 0 && (
+      {transcript?.segments && transcript?.segments.length > 0 ? (
         <div className="mt-4 bg-gray-800 text-white rounded-lg p-4">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm">Transcripción</span>
@@ -170,6 +170,10 @@ export function LessonVideo({ fileId, lessonId }) {
               </button>
             ))}
           </div>
+        </div>
+      ) : (
+        <div className="mt-4 bg-gray-100 text-gray-600 rounded-lg p-4">
+          <span className="text-sm">Transcripción no disponible para esta lección.</span>
         </div>
       )}
     </Card>

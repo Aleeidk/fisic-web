@@ -22,13 +22,29 @@ const formulas = {
       T2: "T2 = (P2 * T1) / P1",
     },
     example: {
-      P2: "Si un gas tiene una presión inicial de 2 atm y una temperatura inicial de 300 K, y luego la temperatura aumenta a 600 K, ¿cuál es la presión final?\nP2 = (2 atm * 600 K) / 300 K = 4 atm",
+      P2: "Si un gas tiene una presión inicial de 202650 Pa y una temperatura inicial de 300 K, y luego la temperatura aumenta a 600 K, ¿cuál es la presión final?\nP2 = (202650 Pa * 600 K) / 300 K = 4 atm",
       P1: "Si un gas tiene una presión final de 4 atm y una temperatura inicial de 300 K con una temperatura final de 600 K, ¿cuál era la presión inicial?\nP1 = (4 atm * 300 K) / 600 K = 2 atm",
       T1: "Si un gas tiene una presión inicial de 2 atm y una presión final de 4 atm con una temperatura final de 600 K, ¿cuál era la temperatura inicial?\nT1 = (2 atm * 600 K) / 4 atm = 300 K",
       T2: "Si un gas tiene una presión inicial de 2 atm y una temperatura inicial de 300 K, ¿cuál será la temperatura final si la presión final es de 4 atm?\nT2 = (4 atm * 300 K) / 2 atm = 600 K",
     },
   },
 };
+
+// Factores de conversión a la unidad SI (Pa): valor en SI = valor * factor.
+const conversionFactors = {
+  P1: { atm: 101325, Pa: 1, bar: 100000 },
+  P2: { atm: 101325, Pa: 1, bar: 100000 },
+};
+
+// Unidad SI de cada variable: la fórmula se aplica siempre en SI.
+const siUnit = {
+  P1: "Pa",
+  P2: "Pa",
+};
+
+// Convierte un valor entre dos unidades de la misma magnitud.
+const convertirUnidades = (value, variable, fromUnit, toUnit) =>
+  (value * conversionFactors[variable][fromUnit]) / conversionFactors[variable][toUnit];
 
 const unitOptions = {
   P1: ["atm", "Pa", "bar"],
@@ -69,17 +85,52 @@ export function CalcularGayLussac() {
     const valores = vars[selectedVariable].map((varName) => {
       const unit = unitsState[varName];
       const value = variables[varName];
-      return varName.startsWith("T") ? convertToKelvin(value, unit) : value;
+      // Las temperaturas van a kelvin; las presiones, a pascales.
+      return varName.startsWith("T")
+        ? convertToKelvin(value, unit)
+        : convertirUnidades(value, varName, unit, siUnit[varName]);
     });
 
     if (valores.some(isNaN)) {
       setResultado("Por favor, ingrese todos los valores necesarios.");
       return;
     }
+    const inputs = {};
+    vars[selectedVariable].forEach((varName, i) => {
+      inputs[varName] = valores[i];
+    });
+    if (
+      (inputs.T1 !== undefined && inputs.T1 < 0) ||
+      (inputs.T2 !== undefined && inputs.T2 < 0)
+    ) {
+      setResultado("La temperatura no puede ser menor que 0 K.");
+      return;
+    }
+    if (
+      (inputs.P1 !== undefined && inputs.P1 < 0) ||
+      (inputs.P2 !== undefined && inputs.P2 < 0)
+    ) {
+      setResultado("La presión no puede ser negativa.");
+      return;
+    }
+    const denominador =
+      selectedVariable === "P2" ? inputs.T1
+      : selectedVariable === "P1" ? inputs.T2
+      : selectedVariable === "T1" ? inputs.P2
+      : inputs.P1;
+    if (denominador === 0) {
+      setResultado("No se puede dividir entre cero.");
+      return;
+    }
 
     const result = solve[selectedVariable](...valores);
     const resultUnit = unitsState[selectedVariable];
-    const displayedValue = resultUnit === "°C" ? result - 273.15 : result;
+    // El resultado vuelve a la unidad elegida: atm, Pa o bar para la presión,
+    // kelvin o °C para la temperatura.
+    const inSelectedUnit = selectedVariable.startsWith("P")
+      ? convertirUnidades(result, selectedVariable, siUnit[selectedVariable], resultUnit)
+      : result;
+    const displayedValue = resultUnit === "°C" ? inSelectedUnit - 273.15 : inSelectedUnit;
     const formattedResult = `${displayedValue.toFixed(2)} ${resultUnit}`;
     setResultado(formattedResult);
     agregarAHistorial(formulas.gayLussac.formulaDisplay[selectedVariable], formattedResult);
