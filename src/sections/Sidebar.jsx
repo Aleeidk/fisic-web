@@ -33,6 +33,15 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
       { topic: "Termodinámica", lessonIds: ["conceptosfundamentales", "primeraley", "segundaley", "terceraley"] },
       { topic: "Aplicaciones", lessonIds: ["medicina", "tecnologia"] },
     ];
+    // Títulos visibles de los acordeones (el orden lo da topicsLessons, que
+    // sigue el orden canónico de la ruta: Mecánica → Electromagnetismo →
+    // Termodinámica → Aplicaciones).
+    const TOPIC_TITLES = {
+      "Mecánica": "Mecánica Clásica",
+      "Electromagnetismo": "Electromagnetismo",
+      "Termodinámica": "Termodinámica",
+      "Aplicaciones": "Aplicaciones de la Física en la Vida Cotidiana",
+    };
     const topicProgress = topicsLessons.map(({ topic, lessonIds }) => ({
       topic,
       total: lessonIds.length,
@@ -93,251 +102,51 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
           </div>
         </div>
         <List>
-          <Accordion
-            open={open === 1}
-            icon={
-              <ChevronDownIcon
-                strokeWidth={2.5}
-                className={`mx-auto h-4 w-4 transition-transform ${
-                  open === 1 ? "rotate-180" : ""
-                }`}
-              />
-            }
-          >
-            <ListItem className="p-2" selected={open === 1}>
-              <AccordionHeader
-                onClick={() => handleOpen(1)}
-                className="border-b-0 p-3"
-              >
-                <Typography color="blue-gray" className="mr-auto font-normal line-clamp-2">
-                  Mecánica Clásica
-                </Typography>
-              </AccordionHeader>
-            </ListItem>
+          {topicsLessons.map(({ topic, lessonIds }, topicIndex) => (
+            <Accordion
+              key={topic}
+              open={open === topicIndex + 1}
+              icon={
+                <ChevronDownIcon
+                  strokeWidth={2.5}
+                  className={`mx-auto h-4 w-4 transition-transform ${
+                    open === topicIndex + 1 ? "rotate-180" : ""
+                  }`}
+                />
+              }
+            >
+              <ListItem className="p-2" selected={open === topicIndex + 1}>
+                <AccordionHeader
+                  onClick={() => handleOpen(topicIndex + 1)}
+                  className="border-b-0 p-3"
+                >
+                  <Typography color="blue-gray" className="mr-auto font-normal line-clamp-2">
+                    {TOPIC_TITLES[topic]}
+                  </Typography>
+                </AccordionHeader>
+              </ListItem>
 
-            <AccordionBody className={`py-1 ${open !== 1 ? "hidden" : ""}`}>
-              <List className="p-0">
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/Cinematica" className="line-clamp-2">Cinemática</Link>
-                    {isLessonCompleted("cinematica") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500 ml-2">{getLessonData("cinematica").duration} {getLessonData("cinematica").questionCount}</span>
-                  </div>
-                </ListItem>
-
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/Dinamica" className="line-clamp-2">Dinámica</Link>
-                    {isLessonCompleted("dinamica") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500 ml-2">{getLessonData("dinamica").duration} {getLessonData("dinamica").questionCount}</span>
-                  </div>
-                </ListItem>
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/EnergiayTrabajo" className="line-clamp-2">Trabajo y Energía</Link>
-                    {isLessonCompleted("energiaytrabajo") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500 ml-2">{getLessonData("energiaytrabajo").duration} {getLessonData("energiaytrabajo").questionCount}</span>
-                  </div>
-                </ListItem>
-              </List>
-            </AccordionBody>
-          </Accordion>
-          <Accordion
-            open={open === 2}
-            icon={
-              <ChevronDownIcon
-                strokeWidth={2.5}
-                className={`mx-auto h-4 w-4 transition-transform ${
-                  open === 2 ? "rotate-180" : ""
-                }`}
-              />
-            }
-          >
-            <ListItem className="p-2" selected={open === 2}>
-              <AccordionHeader
-                onClick={() => handleOpen(2)}
-                className="border-b-0 p-3"
-              >
-                <Typography color="blue-gray" className="mr-auto font-normal line-clamp-2">
-                  Termodinámica
-                </Typography>
-              </AccordionHeader>
-            </ListItem>
-
-            <AccordionBody className={`py-1 ${open !== 2 ? "hidden" : ""}`}>
-              <List className="p-0">
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/ConceptoFundamentales" className="line-clamp-2">Conceptos Fundamentales</Link>
-                    {isLessonCompleted("conceptosfundamentales") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500">{getLessonData("conceptosfundamentales").duration} {getLessonData("conceptosfundamentales").questionCount}</span>
-                  </div>
-                </ListItem>
-
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/PrimeraLeyDeLaTermodinamica" className="line-clamp-2">
-                      Primera Ley de la Termodinámica
-                    </Link>
-                    {isLessonCompleted("primeraley") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500">{getLessonData("primeraley").duration} {getLessonData("primeraley").questionCount}</span>
-                  </div>
-                </ListItem>
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/SegundaLeyDeLaTermodinamica" className="line-clamp-2">
-                      Segunda Ley de la Termodinámica
-                    </Link>
-                    {isLessonCompleted("segundaley") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500">{getLessonData("segundaley").duration} {getLessonData("segundaley").questionCount}</span>
-                  </div>
-                </ListItem>
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/TerceraLeyDeLaTermodinamica" className="line-clamp-2">Tercera Ley de la Termodinámica</Link>
-                    {isLessonCompleted("terceraley") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500">{getLessonData("terceraley").duration} {getLessonData("terceraley").questionCount}</span>
-                  </div>
-                </ListItem>
-              </List>
-            </AccordionBody>
-          </Accordion>
-          <Accordion
-            open={open === 3}
-            icon={
-              <ChevronDownIcon
-                strokeWidth={2.5}
-                className={`mx-auto h-4 w-4 transition-transform ${
-                  open === 3 ? "rotate-180" : ""
-                }`}
-              />
-            }
-          >
-            <ListItem className="p-2" selected={open === 3}>
-              <AccordionHeader
-                onClick={() => handleOpen(3)}
-                className="border-b-0 p-3"
-              >
-                <Typography color="blue-gray" className="mr-auto font-normal line-clamp-2">
-                  Electromagnetismo
-                </Typography>
-              </AccordionHeader>
-            </ListItem>
-
-            <AccordionBody className={`py-1 ${open !== 3 ? "hidden" : ""}`}>
-              <List className="p-0">
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/CargaElectrica" className="line-clamp-2">Carga Eléctrica</Link>
-                    {isLessonCompleted("cargaelectrica") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500">{getLessonData("cargaelectrica").duration} {getLessonData("cargaelectrica").questionCount}</span>
-                  </div>
-                </ListItem>
-
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/LeydeCoulomb" className="line-clamp-2">Ley de Coulomb</Link>
-                    {isLessonCompleted("leydecoulomb") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500">{getLessonData("leydecoulomb").duration} {getLessonData("leydecoulomb").questionCount}</span>
-                  </div>
-                </ListItem>
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/PotencialElectrico" className="line-clamp-2">Potencial Eléctrico</Link>
-                    {isLessonCompleted("potencialelectrico") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500">{getLessonData("potencialelectrico").duration} {getLessonData("potencialelectrico").questionCount}</span>
-                  </div>
-                </ListItem>
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/LeyDeOhm" className="line-clamp-2">Ley de Ohm</Link>
-                    {isLessonCompleted("leydeohm") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500">{getLessonData("leydeohm").duration} {getLessonData("leydeohm").questionCount}</span>
-                  </div>
-                </ListItem>
-              </List>
-            </AccordionBody>
-          </Accordion>
-
-          <Accordion
-            open={open === 4}
-            icon={
-              <ChevronDownIcon
-                strokeWidth={2.5}
-                className={`mx-auto h-4 w-4 transition-transform ${
-                  open === 4 ? "rotate-180" : ""
-                }`}
-              />
-            }
-          >
-            <ListItem className="p-2" selected={open === 4}>
-              <AccordionHeader
-                onClick={() => handleOpen(4)}
-                className="border-b-0 p-3"
-              >
-                <Typography color="blue-gray" className="mr-auto font-normal line-clamp-2">
-                  Aplicaciones de la Física en la Vida Cotidiana
-                </Typography>
-              </AccordionHeader>
-            </ListItem>
-            <AccordionBody className={`py-1 ${open !== 4 ? "hidden" : ""}`}>
-              <List className="p-0">
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/AplicacionMed" className="line-clamp-2">Medicina</Link>
-                    {isLessonCompleted("medicina") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500">{getLessonData("medicina").duration} {getLessonData("medicina").questionCount}</span>
-                  </div>
-                </ListItem>
-                <ListItem className="min-h-[2.5rem] items-start">
-                  <ListItemPrefix>
-                    <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
-                  </ListItemPrefix>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <Link to="/AplicacionTec" className="line-clamp-2">Tecnología</Link>
-                    {isLessonCompleted("tecnologia") ? <span className="text-green-700 font-bold">✓</span> : null}
-                    <span className="text-xs text-gray-500">{getLessonData("tecnologia").duration} {getLessonData("tecnologia").questionCount}</span>
-                  </div>
-                </ListItem>
-              </List>
-            </AccordionBody>
-          </Accordion>
+              <AccordionBody className={`py-1 ${open !== topicIndex + 1 ? "hidden" : ""}`}>
+                <List className="p-0">
+                  {lessonIds.map((lessonId) => {
+                    const lesson = lessonsById[lessonId];
+                    return (
+                      <ListItem key={lessonId} className="min-h-[2.5rem] items-start">
+                        <ListItemPrefix>
+                          <ChevronRightIcon strokeWidth={2.5} className="h-4 w-4" />
+                        </ListItemPrefix>
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <Link to={lesson.path} className="line-clamp-2">{lesson.title}</Link>
+                          {isLessonCompleted(lessonId) ? <span className="text-green-700 font-bold">✓</span> : null}
+                          <span className="text-xs text-gray-500 ml-2">{getLessonData(lessonId).duration} {getLessonData(lessonId).questionCount}</span>
+                        </div>
+                      </ListItem>
+                    );
+                  })}
+                </List>
+              </AccordionBody>
+            </Accordion>
+          ))}
           <ListItem className="min-h-[2.5rem] items-start">
             <ListItemPrefix>
               <AcademicCapIcon className="h-5 w-5" />

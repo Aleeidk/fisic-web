@@ -25,6 +25,10 @@ test("un comentario demasiado largo es rechazado", () => {
 });
 
 test("el comentario recorta espacios y expone el error de dominio", () => {
+  // Sin esto, si el constructor dejara de lanzar, el test seguiría en verde:
+  // el test hace 4 afirmaciones (2 de recorte + 2 del error), así que con
+  // el constructor sin lanzar solo se cumplirían 2.
+  expect.assertions(4);
   const comment = new Comment({ authorName: "  Alex ", text: "  Hola  " });
   expect(comment.text).toBe("Hola");
   expect(comment.authorName).toBe("Alex");
@@ -138,14 +142,17 @@ test("UserProfile exige identificador y UpdateUserProfile guarda el perfil", asy
 });
 
 test("SearchContent ignora consultas vacías y normaliza acentos", () => {
+  // El índice real (SearchIndex.js) usa `route`, no `path`: el fixture debe
+  // tener la forma real de los datos o el test no cubre lo que consume la UI.
   const index = [
-    { title: "Cinemática", path: "/Cinematica", keywords: ["movimiento"] },
-    { title: "Ley de Ohm", path: "/LeyDeOhm", keywords: ["electricidad"] },
+    { title: "Cinemática", route: "/Cinematica", keywords: ["movimiento"] },
+    { title: "Ley de Ohm", route: "/LeyDeOhm", keywords: ["electricidad"] },
   ];
   const useCase = new SearchContent({ index });
 
   expect(useCase.execute("   ")).toEqual([]);
   expect(useCase.execute("cinematica")).toHaveLength(1);
-  expect(useCase.execute("CINEMÁTICA")[0].path).toBe("/Cinematica");
-  expect(useCase.execute("electricidad")[0].path).toBe("/LeyDeOhm");
+  expect(useCase.execute("CINEMÁTICA")[0].route).toBe("/Cinematica");
+  expect(useCase.execute("electricidad")[0].route).toBe("/LeyDeOhm");
+  expect(useCase.execute("cinematica")[0]).not.toHaveProperty("path");
 });

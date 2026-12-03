@@ -33,12 +33,17 @@ export function TermsAndConditions(){
           El uso de Fisic Web también está regido por nuestra Política de Privacidad, que se incorpora por referencia a estos términos.
         </p>
 
-        <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>6. Limitación de Responsabilidad</h2>
+        <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>6. Servicios de terceros</h2>
+        <p>
+          Fisic Web se apoya en servicios de terceros para prestar el servicio: Firebase (autenticación y base de datos), Google Drive (videos de las lecciones), DiceBear (avatares con iniciales) y Formspree (formulario de contacto). El tratamiento de sus datos por parte de estos servicios se describe en nuestra Política de Privacidad.
+        </p>
+
+        <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>7. Limitación de Responsabilidad</h2>
         <p>
           En ningún caso Fisic Web, ni sus directores, empleados, socios, agentes, proveedores o afiliados, serán responsables por daños indirectos, incidentales, especiales, consecuenciales o punitivos, incluidos sin limitación, pérdida de beneficios, datos, uso, buena voluntad u otras pérdidas intangibles.
         </p>
 
-        <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>7. Ley Aplicable</h2>
+        <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>8. Ley Aplicable</h2>
         <p>
           Estos términos se regirán e interpretarán de acuerdo con las leyes de México, sin tener en cuenta sus conflictos de disposiciones legales.
         </p>

@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { LearningPath } from "../domain/learningPath/LearningPath.js";
 import { learningPath } from "../domain/learningPath/index.js";
 import { FinalExam, ExamAttempt } from "../domain/finalExam/index.js";
+import { Quiz } from "../domain/quiz/Quiz.js";
 import { StartFinalExam } from "../application/finalExam/StartFinalExam.js";
 import { SubmitFinalExam } from "../application/finalExam/SubmitFinalExam.js";
 
@@ -30,6 +31,16 @@ function makeQuestion(id) {
     correctIndex: 0,
     explanation: "Explicación.",
   };
+}
+
+// Un Quiz real de dominio (el constructor exige 2-4 preguntas y las
+// convierte en QuizQuestion): el mock del repositorio debe devolver
+// lo mismo que el InMemoryQuizRepository real, no un objeto plano.
+function makeQuiz(lessonId) {
+  return new Quiz({
+    lessonId,
+    questions: [makeQuestion(lessonId), makeQuestion(`${lessonId}-segunda`)],
+  });
 }
 
 describe("LearningPath", () => {
@@ -105,7 +116,7 @@ describe("ExamAttempt", () => {
 describe("StartFinalExam", () => {
   it("arma un examen con una pregunta por lección, en orden", async () => {
     const quizRepository = {
-      findByLessonId: vi.fn(async (lessonId) => ({ questions: [makeQuestion(lessonId)] })),
+      findByLessonId: vi.fn(async (lessonId) => makeQuiz(lessonId)),
     };
     const examRepository = {
       saveAttempt: vi.fn(async (attempt) => attempt),
@@ -116,6 +127,14 @@ describe("StartFinalExam", () => {
     const { exam, attempt } = await start.execute({ lessonId: null, userId: null });
 
     expect(exam.questions).toHaveLength(13);
+    // StartFinalExam copia la pregunta con spread ({ ...first }), así que el
+    // examen lleva objetos planos, no instancias de QuizQuestion: se afirma la
+    // forma (campos y correctIndex en rango), no la clase.
+    expect(exam.questions[0].id).toBe("cinematica-q1");
+    expect(exam.questions[0].options).toHaveLength(4);
+    expect(exam.questions[0].correctIndex).toBeGreaterThanOrEqual(0);
+    expect(exam.questions[0].correctIndex).toBeLessThan(4);
+    expect(exam.questions[0].explanation).toBeTruthy();
     expect(exam.questions.map((q) => q.id)).toEqual(SIDEBAR_ORDER.map((id) => `${id}-q1`));
     expect(exam.lessonIds).toEqual(SIDEBAR_ORDER);
     expect(attempt.status).toBe("in-progress");
@@ -124,7 +143,7 @@ describe("StartFinalExam", () => {
 
   it("reutiliza un intento en curso sin crear otro", async () => {
     const quizRepository = {
-      findByLessonId: vi.fn(async (lessonId) => ({ questions: [makeQuestion(lessonId)] })),
+      findByLessonId: vi.fn(async (lessonId) => makeQuiz(lessonId)),
     };
     const inProgress = new ExamAttempt({ id: "exam-viejo", status: "in-progress" });
     const examRepository = {
@@ -143,7 +162,7 @@ describe("StartFinalExam", () => {
 
   it("rechaza con cooldown si el último intento reprobado es reciente", async () => {
     const quizRepository = {
-      findByLessonId: vi.fn(async (lessonId) => ({ questions: [makeQuestion(lessonId)] })),
+      findByLessonId: vi.fn(async (lessonId) => makeQuiz(lessonId)),
     };
     const failedRecently = new ExamAttempt({
       id: "exam-reprobado",
@@ -164,7 +183,7 @@ describe("StartFinalExam", () => {
 
   it("rechaza con cooldown si el último intento aprobado es reciente", async () => {
     const quizRepository = {
-      findByLessonId: vi.fn(async (lessonId) => ({ questions: [makeQuestion(lessonId)] })),
+      findByLessonId: vi.fn(async (lessonId) => makeQuiz(lessonId)),
     };
     const completedRecently = new ExamAttempt({
       id: "exam-aprobado",
@@ -185,7 +204,7 @@ describe("StartFinalExam", () => {
 
   it("crea un intento nuevo si el cooldown ya expiró", async () => {
     const quizRepository = {
-      findByLessonId: vi.fn(async (lessonId) => ({ questions: [makeQuestion(lessonId)] })),
+      findByLessonId: vi.fn(async (lessonId) => makeQuiz(lessonId)),
     };
     const failedLongAgo = new ExamAttempt({
       id: "exam-viejo",

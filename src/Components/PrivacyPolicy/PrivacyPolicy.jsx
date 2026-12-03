@@ -36,24 +36,36 @@ export function PrivacyPolicy () {
                 <li>Con su consentimiento explícito.</li>
                 <li>Para cumplir con leyes o procesos legales aplicables.</li>
                 <li>Para proteger la seguridad, los derechos y la propiedad de Fisic Web y sus usuarios.</li>
+                <li>Con los proveedores de servicios descritos en la sección 4, que nos ayudan a prestar el servicio.</li>
               </ul>
 
-              <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>4. Seguridad de la Información</h2>
+              <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>4. Servicios de terceros</h2>
+              <p>
+                Para prestar el servicio utilizamos los siguientes servicios de terceros, que reciben únicamente los datos necesarios para su función:
+              </p>
+              <ul className='list-disc list-inside'>
+                <li>Firebase (Google): gestiona la autenticación y guarda su progreso, sus intentos de examen y sus certificados.</li>
+                <li>Google Drive: reproduce los videos de las lecciones.</li>
+                <li>DiceBear: genera el avatar con sus iniciales a partir de su nombre.</li>
+                <li>Formspree: envía el mensaje que usted escribe en el formulario de contacto.</li>
+              </ul>
+
+              <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>5. Seguridad de la Información</h2>
               <p>
                 Implementamos medidas de seguridad adecuadas para proteger su información personal contra el acceso, la alteración, la divulgación o la destrucción no autorizados.
               </p>
 
-              <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>5. Derechos del Usuario</h2>
+              <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>6. Derechos del Usuario</h2>
               <p>
                 Usted tiene derecho a acceder, corregir o eliminar su información personal en cualquier momento. Puede ejercer estos derechos contactándonos directamente.
               </p>
 
-              <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>6. Cambios en la Política de Privacidad</h2>
+              <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>7. Cambios en la Política de Privacidad</h2>
               <p>
                 Podemos actualizar nuestra política de privacidad de vez en cuando. Notificaremos cualquier cambio publicando la nueva política de privacidad en esta página.
               </p>
 
-              <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>7. Contacto</h2>
+              <h2 className='text-xl sm:text-2xl font-bold mt-4 mb-2'>8. Contacto</h2>
               <p>
                 Si tiene alguna pregunta sobre nuestra política de privacidad, no dude en contactarnos a través de nuestro sitio web.
               </p>

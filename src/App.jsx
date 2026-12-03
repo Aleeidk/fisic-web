@@ -22,22 +22,7 @@ const CalculadoraMecanica = lazyNamed(() => import("./page/Calculadoras/Calculad
 const CalculadoraElectromagnetismo = lazyNamed(() => import("./page/Calculadoras/CalculadoraElectromagnetismo.jsx"), "CalculadoraElectromagnetismo");
 const CalculadoraTermodinamica = lazyNamed(() => import("./page/Calculadoras/CalculadoraTermodinamica.jsx"), "CalculadoraTermodinamica");
 
-const Cinematica = lazyNamed(() => import("./page/Lecciones/Mecanica/Cinematica.jsx"), "Cinematica");
-const Dinamica = lazyNamed(() => import("./page/Lecciones/Mecanica/Dinamica.jsx"), "Dinamica");
-const EnergiayTrabajo = lazyNamed(() => import("./page/Lecciones/Mecanica/EnergiayTrabajo.jsx"), "EnergiayTrabajo");
-
-const ConceptosFundamentales = lazyNamed(() => import("./page/Lecciones/Termodinamica/ConceptosFundamentales.jsx"), "ConceptosFundamentales");
-const PrimeraLeyDeLaTermodinamica = lazyNamed(() => import("./page/Lecciones/Termodinamica/PrimeraLeyDeLaTermodinamica.jsx"), "PrimeraLeyDeLaTermodinamica");
-const SegundaLeyDeLaTermodinamica = lazyNamed(() => import("./page/Lecciones/Termodinamica/SegundaLeyDeLaTermodinamica.jsx"), "SegundaLeyDeLaTermodinamica");
-const TerceraLeyDeLaTermodinamica = lazyNamed(() => import("./page/Lecciones/Termodinamica/TerceraLeyDeLaTermodinamica.jsx"), "TerceraLeyDeLaTermodinamica");
-
-const Medicina = lazyNamed(() => import("./page/Lecciones/Aplicaciones/Medicina.jsx"), "Medicina");
-const Tecnologia = lazyNamed(() => import("./page/Lecciones/Aplicaciones/Tecnologia.jsx"), "Tecnologia");
-
-const CargaElectrica = lazyNamed(() => import("./page/Lecciones/Electromagnetismo/CargaElectrica.jsx"), "CargaElectrica");
-const LeydeCoulomb = lazyNamed(() => import("./page/Lecciones/Electromagnetismo/LeydeCoulomb.jsx"), "LeydeCoulomb");
-const LeyDeOhm = lazyNamed(() => import("./page/Lecciones/Electromagnetismo/LeyDeOhm.jsx"), "LeyDeOhm");
-const PotencialElectrico = lazyNamed(() => import("./page/Lecciones/Electromagnetismo/PotencialElectrico.jsx"), "PotencialElectrico");
+const LessonPage = lazy(() => import("./page/Lecciones/LessonPage.jsx"));
 
 const ExamenFinal = lazy(() => import("./Components/FinalExam/FinalExam.jsx").then((module) => ({ default: module.default })));
 
@@ -164,20 +149,20 @@ function App() {
                   <Dashboard />
                 </PrivateRoute>
               } />
-              <Route path="/Dinamica" element={<Dinamica />} />
-              <Route path="/Cinematica" element={<Cinematica />} />
-              <Route path="/EnergiayTrabajo" element={<EnergiayTrabajo />} />
-              <Route path="/ConceptoFundamentales" element={<ConceptosFundamentales />} />
-              <Route path="/PrimeraLeyDeLaTermodinamica" element={<PrimeraLeyDeLaTermodinamica />} />
-              <Route path="/SegundaLeyDeLaTermodinamica" element={<SegundaLeyDeLaTermodinamica />} />
-              <Route path="/TerceraLeyDeLaTermodinamica" element={<TerceraLeyDeLaTermodinamica />} />
-              <Route path="/AplicacionMed" element={<Medicina />} />
-              <Route path="/AplicacionTec" element={<Tecnologia />} />
+              <Route path="/Dinamica" element={<LessonPage lessonId="dinamica" />} />
+              <Route path="/Cinematica" element={<LessonPage lessonId="cinematica" />} />
+              <Route path="/EnergiayTrabajo" element={<LessonPage lessonId="energiaytrabajo" />} />
+              <Route path="/ConceptoFundamentales" element={<LessonPage lessonId="conceptosfundamentales" />} />
+              <Route path="/PrimeraLeyDeLaTermodinamica" element={<LessonPage lessonId="primeraley" />} />
+              <Route path="/SegundaLeyDeLaTermodinamica" element={<LessonPage lessonId="segundaley" />} />
+              <Route path="/TerceraLeyDeLaTermodinamica" element={<LessonPage lessonId="terceraley" />} />
+              <Route path="/AplicacionMed" element={<LessonPage lessonId="medicina" />} />
+              <Route path="/AplicacionTec" element={<LessonPage lessonId="tecnologia" />} />
               <Route path="/examen-final" element={<ExamenFinal />} />
-              <Route path="/CargaElectrica" element={<CargaElectrica />} />
-              <Route path="/LeydeCoulomb" element={<LeydeCoulomb />} />
-              <Route path="/LeyDeOhm" element={<LeyDeOhm />} />
-              <Route path="/PotencialElectrico" element={<PotencialElectrico />} />
+              <Route path="/CargaElectrica" element={<LessonPage lessonId="cargaelectrica" />} />
+              <Route path="/LeydeCoulomb" element={<LessonPage lessonId="leydecoulomb" />} />
+              <Route path="/LeyDeOhm" element={<LessonPage lessonId="leydeohm" />} />
+              <Route path="/PotencialElectrico" element={<LessonPage lessonId="potencialelectrico" />} />
               <Route path="/Comentarios" element={<Feedback />} />
               <Route path="/certificado/:code" element={<CertificateDisplay />} />
             </Routes>

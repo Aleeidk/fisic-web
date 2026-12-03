@@ -25,6 +25,23 @@ export class LearningPath {
   }
 
   validate() {
+    if (!Array.isArray(this.lessons)) {
+      throw new DomainError(
+        "learning-path-invalid",
+        "Orden de lecciones inválido: se esperaba una lista de IDs.",
+      );
+    }
+
+    const duplicates = this.lessons.filter(
+      (id, index) => this.lessons.indexOf(id) !== index,
+    );
+    if (duplicates.length > 0) {
+      throw new DomainError(
+        "learning-path-invalid",
+        `Orden de lecciones con IDs duplicados: ${[...new Set(duplicates)].join(", ")}.`, 
+      );
+    }
+
     const missing = REQUIRED_LESSON_IDS.filter((id) => !this.lessons.includes(id));
 
     if (missing.length > 0) {
