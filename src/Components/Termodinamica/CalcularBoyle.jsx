@@ -11,7 +11,16 @@ const conversionFactors = {
 
 const formulas = {
   boyle: {
-    formula: (P1, V1, P2) => (P1 * V1) / P2,
+    // Una fórmula por variable: la fórmula única (P1 * V1) / P2 era
+    // correcta para V2, P1 y P2 según el orden de sus argumentos, pero
+    // invertía V1 (P1·V1 = P2·V2 → V1 = P2·V2/P1). Cada solve recibe los
+    // argumentos en el orden de `variables` de su modo.
+    solve: {
+      V2: (P1, V1, P2) => (P1 * V1) / P2,
+      P1: (V2, P2, V1) => (V2 * P2) / V1,
+      V1: (P1, V2, P2) => (P2 * V2) / P1,
+      P2: (P1, V1, V2) => (P1 * V1) / V2,
+    },
     variables: {
       V2: ["P1", "V1", "P2"],
       P1: ["V2", "P2", "V1"],
@@ -21,13 +30,13 @@ const formulas = {
     formulaDisplay: {
       V2: "V2 = (P1 * V1) / P2",
       P1: "P1 = (P2 * V2) / V1",
-      V1: "V1 = (P1 * V2) / P2",
+      V1: "V1 = (P2 * V2) / P1",
       P2: "P2 = (P1 * V1) / V2",
     },
     example: {
       V2: "Si un gas tiene un volumen inicial de 2 m³ y una presión inicial de 1 atm, y luego la presión aumenta a 2 atm, ¿cuál es el volumen final?\nV2 = (1 atm * 2 m³) / 2 atm = 1 m³",
       P1: "Si un gas tiene un volumen inicial de 2 m³ y una presión final de 2 atm con un volumen final de 1 m³, ¿cuál era la presión inicial?\nP1 = (2 atm * 1 m³) / 2 m³ = 1 atm",
-      V1: "Si un gas tiene una presión inicial de 1 atm y un volumen final de 1 m³ con una presión final de 2 atm, ¿cuál era el volumen inicial?\nV1 = (1 atm * 1 m³) / 2 atm = 2 m³",
+      V1: "Si un gas tiene una presión inicial de 1 atm y un volumen final de 1 m³ con una presión final de 2 atm, ¿cuál era el volumen inicial?\nV1 = (2 atm * 1 m³) / 1 atm = 2 m³",
       P2: "Si un gas tiene una presión inicial de 1 atm y un volumen inicial de 2 m³, ¿cuál será la presión final si el volumen final es de 1 m³?\nP2 = (1 atm * 2 m³) / 1 m³ = 2 atm",
     },
   },
@@ -65,7 +74,7 @@ export function CalcularBoyle() {
   };
 
   const calcular = () => {
-    const { formula, variables: vars } = formulas.boyle;
+    const { solve, variables: vars } = formulas.boyle;
     const valores = vars[selectedVariable].map((varName) => {
       const value = variables[varName];
       const fromUnit = unitsState[varName];
@@ -81,7 +90,7 @@ export function CalcularBoyle() {
       return;
     }
 
-    const result = formula(...valores);
+    const result = solve[selectedVariable](...valores);
     const resultUnit = unitsState[selectedVariable];
     const finalResult = convertirUnidades(result, "Pa", resultUnit);
     const formattedResult = `${finalResult.toFixed(2)} ${resultUnit}`;
@@ -146,7 +155,7 @@ export function CalcularBoyle() {
 
         <button
           onClick={calcular}
-          className="mt-4 w-full bg-blue-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700"
+          className="mt-4 w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700"
         >
           Calcular
         </button>

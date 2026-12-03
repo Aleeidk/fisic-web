@@ -1,7 +1,10 @@
 export class CertificateGenerator {
   generateCode() {
     const timestamp = Date.now().toString(36);
-    const random = Math.random().toString(36).substr(2, 6);
+    const random =
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : Math.random().toString(36).substr(2, 9);
     return `cert-${timestamp}-${random}`;
   }
 

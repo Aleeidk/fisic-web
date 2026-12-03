@@ -15,6 +15,12 @@ export const SearchIndex = [
   { title: "Registro", route: "/register", keywords: ["registro", "crear cuenta", "registrarse"] },
   { title: "Panel de usuario", route: "/Dashboard", keywords: ["dashboard", "perfil", "usuario", "cuenta"] },
 
+  // Examen, certificado, quiz e insignias
+  { title: "Examen final", route: "/examen-final", keywords: ["examen", "final", "evaluacion", "prueba", "aprobar"] },
+  { title: "Certificado", route: "/examen-final", keywords: ["certificado", "diploma", "aprobar"] },
+  { title: "Quiz", route: "/Aprendizaje", keywords: ["quiz", "preguntas", "lecciones", "evaluacion"] },
+  { title: "Insignias", route: "/Principal", keywords: ["insignias", "logros", "medallas", "progreso"] },
+
   // Calculadoras
   { title: "Calculadora principal", route: "/CalculadoraPrincipal", keywords: ["calculadora", "herramientas", "fisica"] },
   { title: "Calculadora de mecánica", route: "/CalculadoraMecanica", keywords: ["mecanica", "clasica", "cinematica", "dinamica"] },

@@ -29,7 +29,7 @@ export function CardLearning8() {
             Una unidad de Coulomb se define como la cantidad de carga que transporta una corriente eléctrica de un amperio por un conductor eléctrico en un segundo. Un amperio corresponde a 6,242 x 10^18 electrones libres.
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
-            Las cargas eléctricas interactúan entre sí de acuerdo a su tipo: pueden ser positivas o negativas, como las llamó Benjamín Franklin. Estas denominaciones son arbitrarias, es decir, no hay nada que distinga a la positiva de la negativa, pero se las piensa igual que a un dipolo magnético, como una batería, que posee un polo positivo (o norte) y un polo negativo (o sur).
+            Las cargas eléctricas interactúan entre sí de acuerdo a su tipo: pueden ser positivas o negativas, como las llamó Benjamín Franklin. Estas denominaciones son arbitrarias, es decir, no hay nada que distinga a la positiva de la negativa. Una batería, por ejemplo, posee un polo positivo y un polo negativo.
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
             La positiva se denota con el signo + y la negativa con el signo -, convencionalmente. Las cargas eléctricas de signos iguales se repelen. Las cargas eléctricas de signos opuestos se atraen.
@@ -72,7 +72,7 @@ export function CardLearning8() {
           </Typography>
           <a
             href="https://concepto.de/carga-electrica/#ixzz8gMD6GKr9"
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
           >
             Leskow, E. C. (2021, 15 julio). Carga Eléctrica - Concepto, tipos, propiedades y Ley de Coulomb. Concepto.
           </a>

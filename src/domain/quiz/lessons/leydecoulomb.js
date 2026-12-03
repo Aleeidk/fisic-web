@@ -30,7 +30,7 @@ export const leydecoulomb = {
       },
       {
         id: "leydecoulomb-q2",
-        question: "¿Cuánta fuerza ejerce una carga de 1 Coulomb sobre otra a una distancia de 1 metro?",
+        question: "¿Cuánta fuerza ejerce una carga de 1 Coulomb sobre otra carga de 1 Coulomb a una distancia de 1 metro?",
         options: [
           "Aproximadamente 8.99 x 10⁹ N",
           "1 N",

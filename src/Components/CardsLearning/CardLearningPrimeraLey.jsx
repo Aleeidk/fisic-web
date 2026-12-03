@@ -8,10 +8,10 @@ export function CardLearningPrimeraLey() {
           Primera Ley de la Termodinámica
         </Typography>
         <Typography color="gray" className="mb-4 text-justify">
-          La Primera Ley de la Termodinámica, también conocida como el principio de conservación de la energía, establece que la energía no puede ser creada ni destruida, solo puede ser transformada de una forma a otra. En términos de un sistema cerrado, la cantidad total de energía permanece constante.
+          La Primera Ley de la Termodinámica, también conocida como el principio de conservación de la energía, establece que la energía no puede ser creada ni destruida, solo puede ser transformada de una forma a otra. En términos de un sistema aislado, la cantidad total de energía permanece constante.
         </Typography>
         <Typography color="gray" className="mb-4 text-justify">
-          Matemáticamente, esta ley se expresa como: ΔU = Q - W, donde ΔU es el cambio en la energía interna del sistema, Q es el calor añadido al sistema, y W es el trabajo realizado por el sistema. Esta ecuación implica que cualquier cambio en la energía interna de un sistema es igual a la suma del calor añadido menos el trabajo realizado.
+          Matemáticamente, esta ley se expresa como: ΔU = Q - W, donde ΔU es el cambio en la energía interna del sistema, Q es el calor añadido al sistema, y W es el trabajo realizado por el sistema. Esta ecuación implica que cualquier cambio en la energía interna de un sistema es igual a la diferencia entre el calor añadido y el trabajo realizado.
         </Typography>
         <Typography color="gray" className="mb-4 text-justify">
           Esta ley es fundamental para comprender cómo la energía se transfiere y transforma en procesos físicos y químicos. Tiene aplicaciones cruciales en diversas áreas, como la ingeniería, la química y la física, ayudando a diseñar motores térmicos, refrigeradores y entender reacciones químicas.

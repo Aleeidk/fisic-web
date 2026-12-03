@@ -48,7 +48,7 @@ export function CardLearning2() {
           </Typography>
           <a
             href="https://concepto.de/dinamica/"
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
           >
             Leskow, E. C. (2021, 15 julio). Dinámica - Concepto, elementos y ejemplos. Concepto.
           </a>

@@ -29,7 +29,7 @@ export function LessonVideo({ fileId, lessonId }) {
       const newTime = Math.max(0, start - 10);
       playerRef.current?.seekTo(newTime);
     } else {
-      playerRef.current?.seekTo(0);
+      playerRef.current?.seekTo(Math.max(0, (playerRef.current?.getCurrentTime() || 0) - 10));
     }
   };
 
@@ -160,7 +160,7 @@ export function LessonVideo({ fileId, lessonId }) {
                 type="button"
                 className={`w-full text-left rounded px-2 py-1 text-xs transition-colors ${
                   i === transcript.currentSegmentIndex
-                    ? "bg-blue-500 text-white"
+                    ? "bg-blue-600 text-white"
                     : "bg-gray-700 text-white hover:bg-blue-400"
                 }`}
                 onClick={() => handleSegmentClick(s.start)}

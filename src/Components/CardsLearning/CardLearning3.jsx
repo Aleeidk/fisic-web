@@ -45,7 +45,7 @@ export function CardLearning3() {
             La energía cinética es la energía del movimiento, y se suele designar con los signos K, T o Ec, ya que es sumamente importante para los diversos campos de la física. Un cuerpo que se desplaza a una velocidad determinada poseerá una energía cinética asociada.
           </Typography>
           <Typography color="gray" className="font-normal text-justify mb-4">
-            La energía cinética es clave en el concepto de temperatura, de hecho la temperatura es la energía cinética de las partículas que componen una sustancia u objeto. La fórmula tradicional de cálculo de la energía cinética de un cuerpo que se mueve a una velocidad (v), es la siguiente: Ec = (1/2) * m * v<sup>2</sup>.
+            La energía cinética es clave en el concepto de temperatura, de hecho la temperatura es proporcional a la energía cinética media de las partículas que componen una sustancia u objeto. La fórmula tradicional de cálculo de la energía cinética de un cuerpo que se mueve a una velocidad (v), es la siguiente: Ec = (1/2) * m * v<sup>2</sup>.
           </Typography>
 
           <Typography variant="h4" color="blue-gray" className="mt-8">
@@ -82,13 +82,13 @@ export function CardLearning3() {
           </Typography>
           <a
             href="https://energyeducation.ca/Enciclopedia_de_Energia/index.php/Trabajo"
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
           >
             Trabajo - Enciclopedia de Energia. (s. f.). https://energyeducation.ca/Enciclopedia_de_Energia/index.php/Trabajo
           </a>
           <a
             href="https://concepto.de/energia-en-fisica/"
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
           >
             Leskow, E. C. (2022, 2 febrero). Concepto de Energía – potencial, cinética, trabajo y fuerza. Concepto.
           </a>

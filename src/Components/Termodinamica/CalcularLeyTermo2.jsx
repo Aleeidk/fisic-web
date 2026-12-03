@@ -4,49 +4,49 @@ import { useOutletContext } from "react-router-dom";
 const formulas = {
   leyTermo2: {
     solve: {
-      dS: (S, Q, T) => S + Q / T,
-      S: (dS, Q, T) => dS - Q / T,
-      Q: (dS, S, T) => (dS - S) * T,
-      T: (dS, S, Q) => Q / (dS - S),
+      S_final: (S, Q, T) => S + Q / T,
+      S_inicial: (Sf, Q, T) => Sf - Q / T,
+      Q: (Sf, Si, T) => (Sf - Si) * T,
+      T: (Sf, Si, Q) => Q / (Sf - Si),
     },
     variables: {
-      dS: ["S", "Q", "T"],
-      S: ["dS", "Q", "T"],
-      Q: ["dS", "S", "T"],
-      T: ["dS", "S", "Q"],
+      S_final: ["S_inicial", "Q", "T"],
+      S_inicial: ["S_final", "Q", "T"],
+      Q: ["S_final", "S_inicial", "T"],
+      T: ["S_final", "S_inicial", "Q"],
     },
     formulaDisplay: {
-      dS: "ΔS = S + Q / T",
-      S: "S = ΔS - Q / T",
-      Q: "Q = ΔS * T - S * T",
-      T: "T = Q / (ΔS - S)",
+      S_final: "S final = S inicial + Q / T",
+      S_inicial: "S inicial = S final − Q / T",
+      Q: "Q = (S final − S inicial) * T",
+      T: "T = Q / (S final − S inicial)",
     },
     example: {
-      dS: "Si la entropía inicial de un sistema es de 20 J/K y se añade 100 J de calor a una temperatura de 300 K, ¿cuál es el cambio de entropía?\nΔS = 20 J/K + 100 J / 300 K = 20.33 J/K",
-      S: "Si el cambio de entropía de un sistema es de 20.33 J/K y se añade 100 J de calor a una temperatura de 300 K, ¿cuál es la entropía inicial?\nS = 20.33 J/K - 100 J / 300 K = 20 J/K",
-      Q: "Si el cambio de entropía de un sistema es de 20.33 J/K y la entropía inicial es de 20 J/K a una temperatura de 300 K, ¿cuánto calor se añadió?\nQ = (20.33 J/K - 20 J/K) * 300 K = 100 J",
-      T: "Si el cambio de entropía de un sistema es de 20.33 J/K y la entropía inicial es de 20 J/K y se añadió 100 J de calor, ¿cuál fue la temperatura?\nT = 100 J / (20.33 J/K - 20 J/K) = 300 K",
+      S_final: "Si la entropía inicial de un sistema es de 20 J/K y se añade 90 J de calor a una temperatura de 300 K, ¿cuál es la entropía final?\nS final = 20 J/K + 90 J / 300 K = 20.30 J/K (el cambio de entropía es ΔS = 0.30 J/K)",
+      S_inicial: "Si la entropía final es de 20.30 J/K y se añadieron 90 J a 300 K, ¿cuál era la entropía inicial?\nS inicial = 20.30 J/K − 90 J / 300 K = 20 J/K",
+      Q: "Si la entropía final es de 20.30 J/K y la inicial de 20 J/K a 300 K, ¿cuánto calor se añadió?\nQ = (20.30 J/K − 20 J/K) * 300 K = 90 J",
+      T: "Si la entropía final es de 20.30 J/K y la inicial de 20 J/K y se añadieron 90 J de calor, ¿cuál fue la temperatura?\nT = 90 J / (20.30 J/K − 20 J/K) = 300 K",
     },
   },
 };
 
 const unitOptions = {
-  S: ["J/K"],
+  S_final: ["J/K"],
+  S_inicial: ["J/K"],
   Q: ["J"],
   T: ["K", "°C"],
-  dS: ["J/K"],
 };
 
 export function CalcularLeyTermo2() {
   const { agregarAHistorial } = useOutletContext();
   const [variables, setVariables] = useState({});
   const [resultado, setResultado] = useState(null);
-  const [selectedVariable, setSelectedVariable] = useState("dS");
+  const [selectedVariable, setSelectedVariable] = useState("S_final");
   const [unitsState, setUnitsState] = useState({
-    S: "J/K",
+    S_final: "J/K",
+    S_inicial: "J/K",
     Q: "J",
     T: "K",
-    dS: "J/K",
   });
 
   const handleChange = (e, variable) => {
@@ -132,7 +132,7 @@ export function CalcularLeyTermo2() {
 
         <button
           onClick={calcular}
-          className="mt-4 w-full bg-blue-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700"
+          className="mt-4 w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700"
         >
           Calcular
         </button>

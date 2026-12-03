@@ -103,7 +103,7 @@ const Contact = () => {
           </div>
           <div className="flex justify-center">
             <button
-              className="bg-blue-500 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+              className="bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-2 px-4 rounded-lg transition duration-300"
               type="submit"
               disabled={!isConfigured || sending}
             >
@@ -116,7 +116,7 @@ const Contact = () => {
             role="status"
             aria-live="polite"
             className={`mt-4 text-center text-lg ${
-              status.type === "error" ? "text-red-600" : "text-green-600"
+              status.type === "error" ? "text-red-600" : "text-green-700"
             }`}
           >
             {status.message}

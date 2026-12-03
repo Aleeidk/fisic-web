@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Typography, List, ListItem, ListItemPrefix, Accordion, AccordionHeader, AccordionBody } from "@material-tailwind/react";
 import { ChevronRightIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
-import { UserCircleIcon, InboxIcon, PowerIcon } from "@heroicons/react/24/solid";
+import { UserCircleIcon, InboxIcon, PowerIcon, AcademicCapIcon } from "@heroicons/react/24/solid";
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from "../Context/AuthContext.jsx";
 import { useProgress } from "../presentation/hooks/useProgress";
@@ -123,7 +123,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/Cinematica" className="line-clamp-2">Cinemática</Link>
-                    {isLessonCompleted("cinematica") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("cinematica") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500 ml-2">{getLessonData("cinematica").duration} {getLessonData("cinematica").questionCount}</span>
                   </div>
                 </ListItem>
@@ -134,7 +134,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/Dinamica" className="line-clamp-2">Dinámica</Link>
-                    {isLessonCompleted("dinamica") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("dinamica") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500 ml-2">{getLessonData("dinamica").duration} {getLessonData("dinamica").questionCount}</span>
                   </div>
                 </ListItem>
@@ -144,7 +144,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/EnergiayTrabajo" className="line-clamp-2">Trabajo y Energía</Link>
-                    {isLessonCompleted("energiaytrabajo") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("energiaytrabajo") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500 ml-2">{getLessonData("energiaytrabajo").duration} {getLessonData("energiaytrabajo").questionCount}</span>
                   </div>
                 </ListItem>
@@ -181,7 +181,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/ConceptoFundamentales" className="line-clamp-2">Conceptos Fundamentales</Link>
-                    {isLessonCompleted("conceptosfundamentales") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("conceptosfundamentales") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500">{getLessonData("conceptosfundamentales").duration} {getLessonData("conceptosfundamentales").questionCount}</span>
                   </div>
                 </ListItem>
@@ -194,7 +194,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                     <Link to="/PrimeraLeyDeLaTermodinamica" className="line-clamp-2">
                       Primera Ley de la Termodinámica
                     </Link>
-                    {isLessonCompleted("primeraley") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("primeraley") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500">{getLessonData("primeraley").duration} {getLessonData("primeraley").questionCount}</span>
                   </div>
                 </ListItem>
@@ -206,7 +206,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                     <Link to="/SegundaLeyDeLaTermodinamica" className="line-clamp-2">
                       Segunda Ley de la Termodinámica
                     </Link>
-                    {isLessonCompleted("segundaley") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("segundaley") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500">{getLessonData("segundaley").duration} {getLessonData("segundaley").questionCount}</span>
                   </div>
                 </ListItem>
@@ -216,7 +216,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/TerceraLeyDeLaTermodinamica" className="line-clamp-2">Tercera Ley de la Termodinámica</Link>
-                    {isLessonCompleted("terceraley") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("terceraley") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500">{getLessonData("terceraley").duration} {getLessonData("terceraley").questionCount}</span>
                   </div>
                 </ListItem>
@@ -253,7 +253,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/CargaElectrica" className="line-clamp-2">Carga Eléctrica</Link>
-                    {isLessonCompleted("cargaelectrica") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("cargaelectrica") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500">{getLessonData("cargaelectrica").duration} {getLessonData("cargaelectrica").questionCount}</span>
                   </div>
                 </ListItem>
@@ -264,7 +264,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/LeydeCoulomb" className="line-clamp-2">Ley de Coulomb</Link>
-                    {isLessonCompleted("leydecoulomb") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("leydecoulomb") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500">{getLessonData("leydecoulomb").duration} {getLessonData("leydecoulomb").questionCount}</span>
                   </div>
                 </ListItem>
@@ -274,7 +274,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/PotencialElectrico" className="line-clamp-2">Potencial Eléctrico</Link>
-                    {isLessonCompleted("potencialelectrico") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("potencialelectrico") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500">{getLessonData("potencialelectrico").duration} {getLessonData("potencialelectrico").questionCount}</span>
                   </div>
                 </ListItem>
@@ -284,7 +284,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/LeyDeOhm" className="line-clamp-2">Ley de Ohm</Link>
-                    {isLessonCompleted("leydeohm") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("leydeohm") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500">{getLessonData("leydeohm").duration} {getLessonData("leydeohm").questionCount}</span>
                   </div>
                 </ListItem>
@@ -321,7 +321,7 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/AplicacionMed" className="line-clamp-2">Medicina</Link>
-                    {isLessonCompleted("medicina") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("medicina") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500">{getLessonData("medicina").duration} {getLessonData("medicina").questionCount}</span>
                   </div>
                 </ListItem>
@@ -331,13 +331,19 @@ export function Sidebar({ className, isOpen, toggleSidebar }) {
                   </ListItemPrefix>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link to="/AplicacionTec" className="line-clamp-2">Tecnología</Link>
-                    {isLessonCompleted("tecnologia") ? <span className="text-green-500 font-bold">✓</span> : null}
+                    {isLessonCompleted("tecnologia") ? <span className="text-green-700 font-bold">✓</span> : null}
                     <span className="text-xs text-gray-500">{getLessonData("tecnologia").duration} {getLessonData("tecnologia").questionCount}</span>
                   </div>
                 </ListItem>
               </List>
             </AccordionBody>
           </Accordion>
+          <ListItem className="min-h-[2.5rem] items-start">
+            <ListItemPrefix>
+              <AcademicCapIcon className="h-5 w-5" />
+            </ListItemPrefix>
+            <Link to="/examen-final" className="line-clamp-2">Examen final</Link>
+          </ListItem>
           <hr className="my-8 border-blue-gray-50" />
           <ListItem className="min-h-[2.5rem] items-start">
             <ListItemPrefix>

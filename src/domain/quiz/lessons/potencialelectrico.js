@@ -19,7 +19,7 @@ export const potencialelectrico = {
         id: "potencialelectrico-q1",
         question: "¿Qué es el potencial eléctrico?",
         options: [
-          "El trabajo necesario para mover una carga en un campo eléctrico",
+          "El trabajo necesario para mover una carga unitaria en un campo eléctrico",
           "La fuerza de una carga en un campo",
           "La resistencia de un conductor",
           "La energía cinética de una carga",

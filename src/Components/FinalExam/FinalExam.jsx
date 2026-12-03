@@ -76,7 +76,10 @@ export function FinalExam() {
   }, [startFinalExam]);
 
   const handleAnswer = (questionId, optionIndex) => {
-    setUserAnswers((prev) => ({ ...prev, [questionId]: optionIndex }));
+    setUserAnswers((prev) => {
+      if (prev[questionId] !== undefined) return prev;
+      return { ...prev, [questionId]: optionIndex };
+    });
   };
 
   const allAnswered =
@@ -180,20 +183,36 @@ export function FinalExam() {
             Necesitabas {required} para aprobar (70%)
           </Typography>
         </div>
-        {results.map((result) => (
-          <div key={result.questionId} className="mb-6 bg-gray-100 p-4 rounded-lg">
-            <Typography color="blue-gray" className="font-normal mb-2">
-              {result.question}
-            </Typography>
-            <Typography color="gray" className="font-normal text-justify">
-              {result.isCorrect ? "¡Correcto! " : "Incorrecto. "}
-              {result.explanation}
-            </Typography>
-          </div>
-        ))}
+        {results.map((result) => {
+          const question = exam.questions.find((q) => q.id === result.questionId);
+          const userText =
+            question && result.userAnswer !== null && result.userAnswer !== undefined
+              ? question.options[result.userAnswer]
+              : "Sin responder";
+          const correctText = question ? question.options[result.correctIndex] : null;
+          return (
+            <div key={result.questionId} className="mb-6 bg-gray-100 p-4 rounded-lg">
+              <Typography color="blue-gray" className="font-normal mb-2">
+                {result.question}
+              </Typography>
+              <Typography color="gray" className="font-normal text-justify">
+                {result.isCorrect ? "¡Correcto! " : "Incorrecto. "}
+                {result.explanation}
+              </Typography>
+              <Typography color="gray" className="font-normal mt-2">
+                Tu respuesta: {userText}
+              </Typography>
+              {!result.isCorrect && correctText ? (
+                <Typography color="gray" className="font-normal">
+                  Respuesta correcta: {correctText}
+                </Typography>
+              ) : null}
+            </div>
+          );
+        })}
         {passed ? (
           <div>
-            <Typography className="text-green-500 text-2xl font-bold mb-4">
+            <Typography className="text-green-700 text-2xl font-bold mb-4">
               ¡Aprobaste el examen final!
             </Typography>
             {certificate ? (
@@ -203,7 +222,7 @@ export function FinalExam() {
                 </Typography>
                 <Link
                   to={`/certificado/${certificate.code}`}
-                  className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out inline-block"
+                  className="bg-green-700 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out inline-block"
                 >
                   Ver certificado
                 </Link>
@@ -248,7 +267,6 @@ export function FinalExam() {
       {exam.questions.map((question) => {
         const selectedOption = userAnswers[question.id];
         const isAnswered = selectedOption !== undefined;
-        const isCorrect = isAnswered && selectedOption === question.correctIndex;
         return (
           <div key={question.id} className="mb-8">
             <Typography variant="h5" color="blue-gray" className="mb-4">
@@ -257,27 +275,22 @@ export function FinalExam() {
             <div className="flex flex-col gap-2">
               {question.options.map((option, optionIndex) => {
                 let className =
-                  "w-full text-left bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105";
+                  "w-full text-left bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105";
                 if (isAnswered) {
-                  if (optionIndex === question.correctIndex) {
+                  if (optionIndex === selectedOption) {
                     className =
-                      "w-full text-left bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out";
-                  } else if (optionIndex === selectedOption) {
-                    className =
-                      "w-full text-left bg-gray-200 hover:bg-gray-300 text-slate-800 font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out";
+                      "w-full text-left bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out";
                   } else {
                     className =
                       "w-full text-left bg-gray-100 text-gray-600 font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out";
                   }
-                } else if (optionIndex === selectedOption) {
-                  className =
-                    "w-full text-left bg-blue-700 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out";
                 }
                 return (
                   <button
                     key={optionIndex}
                     type="button"
                     onClick={() => handleAnswer(question.id, optionIndex)}
+                    disabled={isAnswered}
                     className={className}
                   >
                     {option}
@@ -285,13 +298,6 @@ export function FinalExam() {
                 );
               })}
             </div>
-            {isAnswered ? (
-              <div className="mt-4 bg-gray-100 p-4 rounded-lg">
-                <Typography color="gray" className="font-normal text-justify">
-                  {isCorrect ? "¡Correcto! " : "Incorrecto. "}{question.explanation}
-                </Typography>
-              </div>
-            ) : null}
           </div>
         );
       })}

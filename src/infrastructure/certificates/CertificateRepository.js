@@ -1,6 +1,7 @@
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db, isFirebaseConfigured } from "../firebase/firebaseClient.js";
 import { firebaseAuthService } from "../auth/FirebaseAuthService.js";
+import { DomainError } from "../../domain/errors/DomainError.js";
 
 const LOCAL_KEY = "fisic-web:certificates";
 
@@ -26,6 +27,17 @@ function writeLocal(list) {
 
 export class CertificateRepository {
   async save(certificate) {
+    // Control de colisiones: un código ya guardado no se sobrescribe.
+    // Con crypto.randomUUID() la colisión es prácticamente imposible,
+    // pero si ocurriera, el llamador (FinalExam) ya captura el error.
+    const existing = await this.findByCode(certificate.code);
+    if (existing) {
+      throw new DomainError(
+        "certificate-code-collision",
+        "El código del certificado ya existe."
+      );
+    }
+
     const list = readLocal();
     const next = [...list.filter((c) => c.code !== certificate.code), certificate];
     writeLocal(next);

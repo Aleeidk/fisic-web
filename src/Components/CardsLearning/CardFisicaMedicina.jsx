@@ -24,13 +24,13 @@ export function CardFisicaMedicina() {
           </Typography>
           <a
             href="https://www.cancer.org/cancer/cervical-cancer/treating/radiation.html"
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
           >
             American Cancer Society. (2021). Radiation Therapy for Cervical Cancer.
           </a>
           <a
             href="https://www.radiologyinfo.org/en/info.cfm?pg=bhct"
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
           >
             RadiologyInfo.org. (2021). MRI of the Body.
           </a>

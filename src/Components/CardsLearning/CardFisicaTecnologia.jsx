@@ -24,13 +24,13 @@ export function CardFisicaTecnologia() {
           </Typography>
           <a
             href="https://www.photonics.com/Articles/Fiber_Optics_The_Backbone_of_Internet/a64256"
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
           >
             Photonics.com. (2019). Fiber Optics: The Backbone of Internet.
           </a>
           <a
             href="https://www.sciencedirect.com/science/article/abs/pii/S1369702102003646"
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4 block"
           >
             ScienceDirect. (2002). Semiconductor Physics and Devices.
           </a>

@@ -1,5 +1,5 @@
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Footer } from "./sections/Footer.jsx";
 import { Navegation } from "./sections/Navegation.jsx";
 import { PageSkeleton } from "./Components/PageSkeleton.jsx";
@@ -69,10 +69,47 @@ const CalcularPotenciaElectrica = lazyNamed(() => import("./Components/Electroma
 const CalcularCampoElectrico = lazyNamed(() => import("./Components/Electromagnetismo/CalcularCampoElectrico.jsx"), "CalcularCampoElectrico");
 const CalcularPotencialElectrico = lazyNamed(() => import("./Components/Electromagnetismo/CalcularPotencialElectrico.jsx"), "CalcularPotencialElectrico");
 
+const PAGE_TITLES = {
+  "/Cinematica": "Cinemática · Fisic Web",
+  "/Dinamica": "Dinámica · Fisic Web",
+  "/EnergiayTrabajo": "Energía y Trabajo · Fisic Web",
+  "/CargaElectrica": "Carga Eléctrica · Fisic Web",
+  "/LeydeCoulomb": "Ley de Coulomb · Fisic Web",
+  "/PotencialElectrico": "Potencial Eléctrico · Fisic Web",
+  "/LeyDeOhm": "Ley de Ohm · Fisic Web",
+  "/ConceptoFundamentales": "Conceptos Fundamentales · Fisic Web",
+  "/PrimeraLeyDeLaTermodinamica": "Primera Ley de la Termodinámica · Fisic Web",
+  "/SegundaLeyDeLaTermodinamica": "Segunda Ley de la Termodinámica · Fisic Web",
+  "/TerceraLeyDeLaTermodinamica": "Tercera Ley de la Termodinámica · Fisic Web",
+  "/AplicacionMed": "Aplicación en Medicina · Fisic Web",
+  "/AplicacionTec": "Aplicación en Tecnología · Fisic Web",
+  "/examen-final": "Examen final · Fisic Web",
+  "/Aprendizaje": "Aprendizaje · Fisic Web",
+  "/Dashboard": "Dashboard · Fisic Web",
+  "/Login": "Iniciar sesión · Fisic Web",
+  "/register": "Registrarse · Fisic Web",
+  "/Comentarios": "Comentarios · Fisic Web",
+  "/contact": "Contacto · Fisic Web",
+};
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (pathname.startsWith("/Calculadora")) {
+      document.title = "Calculadoras · Fisic Web";
+    } else {
+      document.title = PAGE_TITLES[pathname] || "Fisic Web";
+    }
+  }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
       <AuthProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <div className="flex min-h-screen flex-col">
             <Navegation />
             <div className="flex flex-1 flex-col">

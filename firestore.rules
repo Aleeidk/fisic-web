@@ -27,8 +27,36 @@ service cloud.firestore {
       }
 
       // Intentos de examen final: cada usuario solo puede leer y escribir sus propios intentos.
+      // create: el intento nace en curso, sin nota ni fecha de fin.
+      // update: solo un intento en curso puede cambiar (a en curso, completado o fallido);
+      // un intento completado o fallido ya no se puede modificar. Sin borrado.
       match /examAttempts/{attemptId} {
-        allow read, write: if request.auth != null && request.auth.uid == userId;
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null && request.auth.uid == userId
+          && request.resource.data.keys().hasOnly(['id', 'lessonId', 'startedAt', 'completedAt', 'score', 'answers', 'grade', 'status'])
+          && request.resource.data.id == attemptId
+          && request.resource.data.id is string
+          && (request.resource.data.lessonId == null || request.resource.data.lessonId is string)
+          && request.resource.data.startedAt is string
+          && request.resource.data.completedAt == null
+          && request.resource.data.score is int
+          && request.resource.data.score == 0
+          && request.resource.data.answers is map
+          && request.resource.data.grade == null
+          && request.resource.data.status == 'in-progress';
+        allow update: if request.auth != null && request.auth.uid == userId
+          && resource.data.status == 'in-progress'
+          && request.resource.data.keys().hasOnly(['id', 'lessonId', 'startedAt', 'completedAt', 'score', 'answers', 'grade', 'status'])
+          && request.resource.data.id == attemptId
+          && request.resource.data.id is string
+          && (request.resource.data.lessonId == null || request.resource.data.lessonId is string)
+          && request.resource.data.startedAt is string
+          && (request.resource.data.completedAt == null || request.resource.data.completedAt is string)
+          && request.resource.data.score is int
+          && request.resource.data.score >= 0
+          && request.resource.data.answers is map
+          && (request.resource.data.grade == null || request.resource.data.grade is map)
+          && request.resource.data.status in ['in-progress', 'completed', 'failed'];
       }
     }
 
@@ -36,11 +64,28 @@ service cloud.firestore {
     // CertificateRepository: certificates/{codigo}). Lectura pública
     // para que cualquiera pueda verificar un certificado con su
     // código; creación solo por el propio usuario (el uid del
-    // documento debe coincidir con el uid autenticado); sin
+    // documento debe coincidir con el uid autenticado) y solo con
+    // los campos exactos que escribe CertificateRepository, con
+    // nota aprobada (grade 10..13, required 10, passed true); sin
     // actualización ni borrado.
     match /certificates/{codigo} {
       allow read: if true;
-      allow create: if request.auth != null && request.auth.uid == request.resource.data.uid;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['code', 'uid', 'name', 'date', 'grade', 'required', 'passed'])
+        && request.resource.data.code == codigo
+        && request.resource.data.code is string
+        && request.resource.data.uid is string
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 254
+        && request.resource.data.date is string
+        && request.resource.data.date.size() > 0
+        && request.resource.data.grade is int
+        && request.resource.data.grade >= 10
+        && request.resource.data.grade <= 13
+        && request.resource.data.required == 10
+        && request.resource.data.passed == true;
       allow update, delete: if false;
     }
   }

@@ -21,7 +21,7 @@ export function SidebarRightTermo({ onSelectFormula, isOpen, toggleSidebar }) {
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("LeyTermo1")}
-              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-600 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Primera Ley de la Termodinámica
             </button>
@@ -29,7 +29,7 @@ export function SidebarRightTermo({ onSelectFormula, isOpen, toggleSidebar }) {
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("Boyle")}
-              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-600 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Ley de Boyle
             </button>
@@ -37,7 +37,7 @@ export function SidebarRightTermo({ onSelectFormula, isOpen, toggleSidebar }) {
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("Charles")}
-              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-600 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Ley de Charles
             </button>
@@ -45,7 +45,7 @@ export function SidebarRightTermo({ onSelectFormula, isOpen, toggleSidebar }) {
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("GayLussac")}
-              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-600 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Ley de Gay-Lussac
             </button>
@@ -53,7 +53,7 @@ export function SidebarRightTermo({ onSelectFormula, isOpen, toggleSidebar }) {
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("LeyTermo2")}
-              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-600 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Segunda Ley de la Termodinámica
             </button>
@@ -61,7 +61,7 @@ export function SidebarRightTermo({ onSelectFormula, isOpen, toggleSidebar }) {
           <ListItem className="p-2">
             <button
               onClick={() => onSelectFormula("Entropia")}
-              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
+              className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-600 text-white font-bold py-2 px-4 rounded mb-2 hover:bg-blue-700"
             >
               Entropía
             </button>

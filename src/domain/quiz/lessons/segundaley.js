@@ -19,7 +19,7 @@ export const segundaley = {
         id: "segundaley-q1",
         question: "¿Qué dice la Segunda Ley de la Termodinámica?",
         options: [
-          "La entropía de un sistema tiende a aumentar con el tiempo",
+          "La entropía de un sistema aislado tiende a aumentar con el tiempo",
           "La entropía siempre disminuye",
           "La energía siempre se destruye",
           "La temperatura nunca cambia",

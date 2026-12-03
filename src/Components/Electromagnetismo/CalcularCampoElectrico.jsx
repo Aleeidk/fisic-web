@@ -122,7 +122,7 @@ export function CalcularCampoElectrico() {
 
         <button
           onClick={calcular}
-          className="mt-4 w-full bg-blue-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700"
+          className="mt-4 w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700"
         >
           Calcular
         </button>

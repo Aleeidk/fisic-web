@@ -75,12 +75,12 @@ export function Quiz({ lessonId, title }) {
                 <div className="flex flex-col gap-2">
                   {question.options.map((option, optionIndex) => {
                     let className =
-                      "w-full text-left bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out";
+                      "w-full text-left bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out";
 
                     if (isAnswered) {
                       if (optionIndex === question.correctIndex) {
                         className =
-                          "w-full text-left bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out";
+                          "w-full text-left bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out";
                       } else if (optionIndex === selectedOption) {
                         className =
                           "w-full text-left bg-gray-200 hover:bg-gray-300 text-slate-800 font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out";
@@ -125,7 +125,7 @@ export function Quiz({ lessonId, title }) {
             type="button"
             onClick={handleMarkComplete}
             disabled={completed}
-            className="bg-green-500 hover:bg-green-700 disabled:opacity-60 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
+            className="bg-green-700 hover:bg-green-700 disabled:opacity-60 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
           >
             Marcar lección como completada
           </button>

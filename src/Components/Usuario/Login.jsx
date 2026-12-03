@@ -79,7 +79,7 @@ function Login() {
             <label htmlFor="password" className="block text-sm font-medium text-gray-700">Contraseña</label>
             <input type="password" id="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required />
           </div>
-          <button type="submit" className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700">Iniciar sesión</button>
+          <button type="submit" className="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded hover:bg-blue-700">Iniciar sesión</button>
           <div className="text-center mt-4">
             <p className="text-sm">¿No tienes cuenta?</p>
             <Link to="/register" className="text-blue-500 hover:underline">Regístrate</Link>

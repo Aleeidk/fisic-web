@@ -18,7 +18,7 @@ export function NextLessonButton({ lessonId }) {
         <button
           type="button"
           onClick={() => navigate("/examen-final")}
-          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
+          className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
         >
           Ir al examen final
         </button>
@@ -33,7 +33,7 @@ export function NextLessonButton({ lessonId }) {
       <button
         type="button"
         onClick={() => navigate(nextLesson.path)}
-        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
+        className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
       >
         Siguiente lección: {nextLesson.title}
       </button>

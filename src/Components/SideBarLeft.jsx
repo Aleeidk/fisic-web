@@ -22,19 +22,19 @@ export function SidebarLeft({ isOpen, toggleSidebar }) {
       <div className="flex flex-col space-y-4">
         <Link
           to="/CalculadoraMecanica"
-          className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700"
+          className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-600 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700"
         >
           Calculadora Mecánica
         </Link>
         <Link
           to="/CalculadoraElectromagnetismo"
-          className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700"
+          className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-600 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700"
         >
           Calculadora Electromagnetismo
         </Link>
         <Link
           to="/CalculadoraTermodinamica"
-          className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-500 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700"
+          className="w-full min-h-[3rem] flex items-center justify-center text-center leading-tight bg-blue-600 text-white font-bold py-2 px-4 rounded-lg shadow-md hover:bg-blue-700"
         >
           Calculadora Termodinámica
         </Link>
